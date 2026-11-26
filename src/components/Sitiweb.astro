@@ -5,6 +5,8 @@ const products = [
   {
     title: 'Sito Leggero',
     price: 'A partire da 400 €',
+    priceFrom: 400, // usato solo nei dati strutturati
+    serviceType: 'Sito web vetrina e landing page', // usato solo nei dati strutturati
     desc: 'Per chi vuole essere online e ottenere credibilità senza complicazioni. Una o due pagine ordinate e rapide da consultare.',
     ideal: 'consulenti indipendenti, associazioni, piccole realtà locali e landing page.',
     cta: 'Richiedi un sito vetrina',
@@ -13,6 +15,8 @@ const products = [
   {
     title: 'Sito Professionale',
     price: 'A partire da 1.300 €',
+    priceFrom: 1300,
+    serviceType: 'Sito web professionale con SEO e ottimizzazione per assistenti IA',
     desc: "Per farti trovare dai clienti su Google e farti suggerire da assistenti IA come ChatGPT e Gemini. Fai conoscere il tuo valore e trasforma l'interesse in vendite.",
     ideal: 'professionisti, studi e aziende che vogliono acquisire clienti online.',
     cta: 'Richiedi un sito web professionale',
@@ -21,21 +25,64 @@ const products = [
   {
     title: 'Negozio Online',
     price: 'A partire da 1.500 €',
+    priceFrom: 1500,
+    serviceType: 'Creazione e-commerce',
     desc: 'Aperto 24 ore su 24, aggiornato e semplice da gestire.',
     ideal: 'negozi, artigiani e chi desidera vendere online.',
     cta: 'Scopri la creazione e-commerce',
-    href: '/creazione-ecommerce',
+    href: '/realizzazione-ecommerce',
   },
   {
     title: 'Assistenza e Restyling',
     price: 'A partire da 50 €',
+    priceFrom: 50,
+    serviceType: 'Manutenzione e restyling siti web',
     desc: 'Manutenzione continua, risoluzione bug e restyling su misura del tuo sito web.',
     ideal: 'chi ha già un sito da aggiornare, velocizzare o rinnovare.',
     cta: 'Richiedi assistenza per il sito',
     href: '#contatti',
   },
 ];
+
+/* ================= DATI STRUTTURATI DEI PACCHETTI =================
+   Generati dall'elenco qui sopra: se cambi un testo o un prezzo, si aggiornano da soli.
+   L'attività (nome, telefono, città...) è già descritta nel Layout:
+   qui la richiamo solo con la sua etichetta '#business'. */
+
+const SITE = 'https://alessandrodifa.com';
+const BUSINESS_ID = 'https://alessandrodifa.com/#business'; // identica a quella nel Layout
+const pageUrl = new URL(Astro.url.pathname, SITE).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  '@id': `${pageUrl}#pacchetti`,
+  name: 'Pacchetti per la creazione di siti web ed e-commerce',
+  itemListElement: products.map((p, i) => ({
+    '@type': 'Offer',
+    position: i + 1,
+    // Solo l'e-commerce ha una pagina dedicata; gli altri pacchetti sono su questa pagina
+    url: p.href.startsWith('/') ? new URL(p.href, SITE).href : pageUrl,
+    priceCurrency: 'EUR',
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: p.priceFrom, // "A partire da": prezzo minimo, non fisso
+      priceCurrency: 'EUR',
+    },
+    seller: { '@id': BUSINESS_ID },
+    itemOffered: {
+      '@type': 'Service',
+      name: p.title,
+      serviceType: p.serviceType,
+      description: `${p.desc} Ideale per: ${p.ideal}`,
+      provider: { '@id': BUSINESS_ID },
+    },
+  })),
+};
 ---
+
+<!-- Dati strutturati dei pacchetti: Google li legge anche fuori dall'<head> -->
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
 <div class="servizi">
 

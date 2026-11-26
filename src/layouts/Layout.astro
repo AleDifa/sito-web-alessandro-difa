@@ -5,63 +5,120 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Nodi schema.org specifici della pagina (es. WebPage, OfferCatalog, FAQPage).
+   *  Vengono uniti allo schema globale in un unico @graph. */
+  schema?: Record<string, unknown>[];
 }
 
 const {
-  // 53 caratteri 
+  // 53 caratteri
   title = "NUOVO: realizzazione siti web ed e-commerce ad Ancona",
-  
+
   // 136 caratteri
   description = "Creazione siti web ed e-commerce ad Ancona, Macerata, Pesaro e Ascoli: servizio fotografico, gestione social e reputazione online a 360°.",
+
+  image = "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
+  schema: pageSchema = [],
 } = Astro.props;
+
+const SITE = 'https://alessandrodifa.com';
+const canonical = new URL(Astro.url.pathname, SITE).href;
+
+// Identificativi delle entità: le pagine usano gli stessi indirizzi per richiamarle
+const SCHEMA_IDS = {
+  website: 'https://alessandrodifa.com/#website',
+  business: 'https://alessandrodifa.com/#business',
+  person: 'https://alessandrodifa.com/#alessandro',
+};
+
+/* ================= SCHEMA GLOBALE (uguale su tutte le pagine) ================= */
+const globalSchema = [
+  {
+    "@type": "WebSite",
+    "@id": SCHEMA_IDS.website,
+    "url": `${SITE}/`,
+    "name": "Alessandro DiFa",
+    "inLanguage": "it-IT",
+    "publisher": { "@id": SCHEMA_IDS.business },
+  },
+  {
+    "@type": "ProfessionalService",
+    "@id": SCHEMA_IDS.business,
+    "name": "Alessandro DiFa - realizzazione siti",
+    "image": "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
+    // Descrizione FISSA dell'attività: non usare la meta description della pagina,
+    // altrimenti l'attività avrebbe una descrizione diversa su ogni pagina.
+    "description": "Creazione siti web ed e-commerce ad Ancona e nelle Marche: SEO e ottimizzazione per assistenti IA, servizio fotografico e video, gestione social e reputazione online.",
+    "url": `${SITE}/`,
+    "telephone": "+39 392 4588449",
+    "email": "alessandro.difa93@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ancona",
+      "addressRegion": "Marche",
+      "addressCountry": "IT",
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Ancona" },
+      { "@type": "City", "name": "Ascoli Piceno" },
+      { "@type": "City", "name": "Fermo" },
+      { "@type": "City", "name": "Pesaro" },
+      { "@type": "City", "name": "Macerata" },
+      { "@type": "City", "name": "San Benedetto del Tronto" },
+      { "@type": "City", "name": "Civitanova Marche" },
+      { "@type": "City", "name": "Fabriano" },
+      { "@type": "State", "name": "Marche" },
+    ],
+    // `serviceType` non è una proprietà valida per ProfessionalService (vale solo per Service):
+    // per elencare le competenze si usa `knowsAbout`.
+    "knowsAbout": [
+      "Realizzazione siti web",
+      "Realizzazione e-commerce",
+      "Strategia di marketing",
+      "Gestione social media",
+      "Servizi fotografici e video",
+      "Gestione e manutenzione siti web",
+      "SEO",
+      "GEO (Generative Engine Optimization)",
+      "Google Business Profile",
+      "Gestione della reputazione online locale",
+    ],
+    "priceRange": "€€",
+    "vatID": "IT03054620426", // P.IVA (dal footer): conferma l'identità dell'attività
+    "founder": { "@id": SCHEMA_IDS.person },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+39 392 4588449",
+      "email": "alessandro.difa93@gmail.com",
+      "url": "https://wa.me/393924588449",
+      "availableLanguage": ["Italian"],
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/alessandro-difa/",
+      "https://www.instagram.com/alessandro_difa/",
+      "https://www.facebook.com/profile.php?id=61596210490903",
+    ],
+  },
+  {
+    "@type": "Person",
+    "@id": SCHEMA_IDS.person,
+    "name": "Alessandro DiFa",
+    "jobTitle": "Web designer e marketing specialist",
+    "image": "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
+    "url": `${SITE}/`,
+    "worksFor": { "@id": SCHEMA_IDS.business },
+    "sameAs": [
+      "https://www.linkedin.com/in/alessandro-difa/",
+      "https://www.instagram.com/alessandro_difa/",
+      "https://www.facebook.com/profile.php?id=61596210490903",
+    ],
+  },
+];
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Alessandro DiFa - realizzazione siti",
-  "image": "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
-  "description": description,
-  "url": "https://alessandrodifa.com",
-  "telephone": "+39 392 4588449",
-  "email": "alessandro.difa93@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Ancona",
-    "addressRegion": "Marche",
-    "addressCountry": "IT"
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Ancona"},
-    { "@type": "City", "name": "Ascoli Piceno"},
-    { "@type": "City", "name": "Fermo"},
-    { "@type": "City", "name": "Pesaro"},
-    { "@type": "City", "name": "Macerata"},
-    { "@type": "City", "name": "San Benedetto del Tronto"},
-    { "@type": "City", "name": "Civitanova Marche"},
-    { "@type": "City", "name": "Fabriano"},
-    { "@type": "State", "name": "Marche"}
-  ],
-  "serviceType": [
-    "realizzazione Siti Web",
-    "realizzazione e-commerce",
-    "strategia marketing",
-    "gestione social media",
-    "social media manager",
-    "servizi fotografici",
-    "servizi foto e video",
-    "marketing specialist",
-    "gestione sito web",
-    "manutenzione sito web",
-    "SEO",
-    "GEO (Generative Engine Optimization)",
-    "creazione profilo google Business Profile",
-    "gestione Reputazione Online Locale"
-  ],
-  "priceRange": "€€",
-  "sameAs": [
-    "https://www.linkedin.com/in/alessandro-difa/",
-    "https://www.instagram.com/alessandro_difa/"
-  ]
+  "@graph": [...globalSchema, ...pageSchema],
 };
 ---
 <!doctype html>
@@ -76,14 +133,13 @@ const schema = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
-
-    <meta property="og:url" content={Astro.url.href} />
-    <meta property="og:image" content="https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
 
     <!-- Canonical -->
-    <link rel="canonical" href={new URL(Astro.url.pathname, 'https://alessandrodifa.com').href} />
+    <link rel="canonical" href={canonical} />
 
-    <!-- Schema.org -->
+    <!-- Schema.org: un unico blocco con entità globali + entità della pagina -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
@@ -91,14 +147,13 @@ const schema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
     <!-- Google tag (gtag.js) -->
-     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BB91F3XBC6"></script>
-     <script is:inline>
-       window.dataLayer = window.dataLayer || [];
-       function gtag(){dataLayer.push(arguments);}
-       gtag('js', new Date());
-       gtag('config', 'G-BB91F3XBC6');
-  </script>
- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BB91F3XBC6"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BB91F3XBC6');
+    </script>
   </head>
   <body>
     <slot />
