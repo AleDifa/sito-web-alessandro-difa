@@ -4,29 +4,35 @@ import '../styles/global.css';
 const products = [
   {
     title: 'Sito Leggero',
-    price: 'A partire da 400',
-    desc: 'Per chi vuole essere online per ottenere credibilità, senza impelagarsi. Una o due pagine ordinate e rapide da consultare.',
-    ideal: 'consulenti indipendenti, associazioni e piccole realtà locali, landing-page una sola pagina.',
-    cta: 'Light',
+    price: 'A partire da 400 €',
+    desc: 'Per chi vuole essere online e ottenere credibilità senza complicazioni. Una o due pagine ordinate e rapide da consultare.',
+    ideal: 'consulenti indipendenti, associazioni, piccole realtà locali e landing page.',
+    cta: 'Richiedi un sito vetrina',
+    href: '#contatti',
   },
   {
     title: 'Sito Professionale',
-    price: 'A partire da 1.300',
-    ideal: "Per chi vuole farsi trovare dai clienti e suggerire dall'intelligenza artificiale come Chatgpt e Gemini. Fai conoscere il tuo valore e trasforma l'interesse in vendite." ,
-    cta: 'Professional',
+    price: 'A partire da 1.300 €',
+    desc: "Per farti trovare dai clienti su Google e farti suggerire da assistenti IA come ChatGPT e Gemini. Fai conoscere il tuo valore e trasforma l'interesse in vendite.",
+    ideal: 'professionisti, studi e aziende che vogliono acquisire clienti online.',
+    cta: 'Richiedi un sito web professionale',
+    href: '#contatti',
   },
   {
-    title: 'Negozio online',
-    price: 'A partire da 1.500',
-    desc: 'Aperto 24 ore su 24, aggiornato e semplice da usare.',
+    title: 'Negozio Online',
+    price: 'A partire da 1.500 €',
+    desc: 'Aperto 24 ore su 24, aggiornato e semplice da gestire.',
     ideal: 'negozi, artigiani e chi desidera vendere online.',
-    cta: 'E-commerce',
+    cta: 'Scopri la creazione e-commerce',
+    href: '/creazione-ecommerce',
   },
   {
-    title: 'Assistenza, Manutenzione e Gestione del sito web, Restyling e bug',
-    price: 'A partire da 50',
-    desc: 'Risoluzione bug, manutenzione continua e restyling su misura.',
-    cta: 'Restyle',
+    title: 'Assistenza e Restyling',
+    price: 'A partire da 50 €',
+    desc: 'Manutenzione continua, risoluzione bug e restyling su misura del tuo sito web.',
+    ideal: 'chi ha già un sito da aggiornare, velocizzare o rinnovare.',
+    cta: 'Richiedi assistenza per il sito',
+    href: '#contatti',
   },
 ];
 ---
@@ -38,13 +44,12 @@ const products = [
       <div class="hero-inner">
 
         <h1 class="hero-title">
-          CREAZIONE <br> SITI WEB
+          Creazione <br> siti web
         </h1>
 
-        <h2 class="hero-tagline">
-          Creatività, Marketing e Strategia
-        </h2>
-
+        <p class="hero-tagline">
+          Creatività, marketing e strategia
+        </p>
 
       </div>
     </div>
@@ -52,27 +57,37 @@ const products = [
 
   <section class="products section section--tight-top">
     <div class="container container--wide">
+      <h2 class="visually-hidden">Pacchetti per la creazione di siti web ed e-commerce</h2>
+
       <div class="products-grid">
         {products.map((p) => (
           <article class="card">
             <div class="card-top">
               <p class="card-price">{p.price}</p>
               <h3 class="card-title">{p.title}</h3>
-              <p class="card-desc">{p.desc}</p>
-              <p class="card-ideal"><span aria-hidden="true">✦</span> Ideale per: {p.ideal}</p>
+              {p.desc && <p class="card-desc">{p.desc}</p>}
+              {p.ideal && (
+                <p class="card-ideal"><span aria-hidden="true">✦</span> Ideale per: {p.ideal}</p>
+              )}
             </div>
-            <a class="card-btn" href="#contatti">{p.cta}</a>
+            <a class="card-btn" href={p.href}>{p.cta}</a>
           </article>
         ))}
       </div>
-       
-      <div class="scritta-sotto-servizi" style="margin: 15px; text-align: center;">
-        <p>Parliamo della tua idea, del tuo progetto prenota una chiamata di conoscenza</p>
 
+      <div class="scritta-sotto-servizi" style="margin: 15px; text-align: center;">
+        <p>Parliamo della tua idea: prenota una chiamata conoscitiva gratuita.</p>
       </div>
+
       <div class="cta-wrap">
-        <a class="cta-main" href="https://wa.me/393924588449">
-          Call gratuita di 30 minuti
+        <a
+          class="cta-main"
+          href="https://wa.me/393924588449"
+          target="_blank"
+          rel="noopener"
+          title="Apre la chat WhatsApp"
+        >
+          Prenota una consulenza gratuita su WhatsApp
         </a>
       </div>
     </div>
@@ -82,6 +97,15 @@ const products = [
 
 <style>
   /* ================= TOKEN ================= */
+
+  .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
   .servizi {
     --bg: #090203;
     --ink: #f5f3ee;

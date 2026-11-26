@@ -4,18 +4,22 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
 const {
-  title = "Web Design, siti Web SEO ad Ancona | Reputazione Online 360° - Alessandro DiFa",
-  description = "Realizzo siti web, unendo nella creazione strategie marketing, posizionamento del brand e analisi dei competitors portando a valorizzare la presenza online a 360°",
+  // 53 caratteri 
+  title = "NUOVO: realizzazione siti web ed e-commerce ad Ancona",
+  
+  // 136 caratteri
+  description = "Creazione siti web ed e-commerce ad Ancona, Macerata, Pesaro e Ascoli: servizio fotografico, gestione social e reputazione online a 360°.",
 } = Astro.props;
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Alessandro DiFa - web designer freelance, creazione Siti Web, web marketing & contenuti ad Ancona",
-  "image": "https://alessandrodifa.com/immagine-profilo.jpg",
+  "name": "Alessandro DiFa - realizzazione siti",
+  "image": "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
   "description": description,
   "url": "https://alessandrodifa.com",
   "telephone": "+39 392 4588449",
@@ -27,16 +31,31 @@ const schema = {
     "addressCountry": "IT"
   },
   "areaServed": [
-    { "@type": "City", "name": "Ancona" },
-    { "@type": "State", "name": "Marche" }
+    { "@type": "City", "name": "Ancona"},
+    { "@type": "City", "name": "Ascoli Piceno"},
+    { "@type": "City", "name": "Fermo"},
+    { "@type": "City", "name": "Pesaro"},
+    { "@type": "City", "name": "Macerata"},
+    { "@type": "City", "name": "San Benedetto del Tronto"},
+    { "@type": "City", "name": "Civitanova Marche"},
+    { "@type": "City", "name": "Fabriano"},
+    { "@type": "State", "name": "Marche"}
   ],
   "serviceType": [
-    "Sviluppo Siti Web",
-    "strategie marketing",
+    "realizzazione Siti Web",
+    "realizzazione e-commerce",
+    "strategia marketing",
+    "gestione social media",
+    "social media manager",
+    "servizi fotografici",
+    "servizi foto e video",
+    "marketing specialist",
+    "gestione sito web",
+    "manutenzione sito web",
     "SEO",
     "GEO (Generative Engine Optimization)",
-    "Google Business Profile",
-    "Gestione Reputazione Online Locale"
+    "creazione profilo google Business Profile",
+    "gestione Reputazione Online Locale"
   ],
   "priceRange": "€€",
   "sameAs": [
@@ -56,9 +75,14 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="it_IT" />   
+    <meta property="og:locale" content="it_IT" />
+
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:image" content="https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp" />
+
     <!-- Canonical -->
-    <link rel="canonical" href="https://alessandrodifa.com/" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, 'https://alessandrodifa.com').href} />
+
     <!-- Schema.org -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -72,7 +96,6 @@ const schema = {
        window.dataLayer = window.dataLayer || [];
        function gtag(){dataLayer.push(arguments);}
        gtag('js', new Date());
-      
        gtag('config', 'G-BB91F3XBC6');
   </script>
  
@@ -81,7 +104,3 @@ const schema = {
     <slot />
   </body>
 </html>
-
-<style is:global>
-  @import '../styles/global.css';
-</style>

@@ -4,34 +4,33 @@ const services = [
     title: "Realizzazione Siti Web Artigianali",
     desc: "Sviluppo siti web su misura tramite codice o CMS (WordPress). Garantisco il massimo controllo su prestazioni, indicizzazione sulle ricerche Google e posizionamento sui motori di ricerca e assistenti IA come ChatGPT.",
     tags: ["Sviluppo Siti Web", "SEO e Posizionamento", "Landing Page Efficaci"], 
-    link: "/creazione-siti-web/",
+    link: "/realizzazione-siti-web",
   },
   {
     title: "Realizzazione E-Commerce",
     desc: "Sviluppo di e-commerce professionali su WooCommerce, Shopify o codice su misura. Vendi i tuoi prodotti e servizi 24/7 con piattaforme veloci, sicure e ottimizzate per la conversione su Google e AI.",
     tags: ["E-Commerce WooCommerce", "Shopify Store", "Vendita Online"],
-    link: "/creazione-ecommerce/",
+    link: "/realizzazione-ecommerce",
   },
   {
-    title: "Servizi Fotografici e Video per Aziende",
+    title: "Servizio Fotografico e Video",
     desc: "Produzione di foto e video aziendali. Creo contenuti visivi su misura per sito web, social media e materiale pubblicitario.",
     tags: ["Foto Aziendali", "Video Making", "Content Creation"],
-    link: "/servizio-foto-video/",
+    link: "/servizio-fotografico",
   },
   {
     title: "Gestione Social Media",
     desc: "Gestione professionale di Instagram, Facebook e LinkedIn. Dalla strategia e piano editoriale alla redazione dei testi: trasformo i social in canali attivi per acquisire clienti.",
     tags: ["Social Media Marketing", "Piano Editoriale"],
     color: "#771818",
-    link: "/analisi-dati-social-media/",
+    link: "/gestione-social-media",
   },
-  {
-    title: "Scheda Google Business Profile",
-    desc: "Ottimizzazione della scheda Google Maps per far trovare la tua attività ai clienti di zona. connessione con sito, foto, orari e recensioni per apparire nelle ricerche locali.",
-    tags: ["Google Maps"],
-    color: "#771818",
-    link: "/ottimizzazione-google-business-profile/",
-  }
+{
+  title: "Ottimizzazione Google Business Profile",
+  desc: "Ottimizzazione della scheda Google Maps per far trovare la tua attività ai clienti di zona. Collegamento con il sito, foto, orari e recensioni per apparire nelle ricerche locali.",
+  tags: ["Google Maps"],
+  link: "/ottimizzazione-profilo-google-business",
+}
 ];
 ---
 
@@ -39,7 +38,7 @@ const services = [
   <div class="container">
 
     <div class="text-center" style="margin-bottom: 16px;">
-      <h2 class="section-title">Tutti i Servizi</h2>
+      <h2 class="section-title">Servizi di web design e marketing ad Ancona</h2>
     </div>
 
     <div class="section-subtitle text-center">
@@ -72,14 +71,13 @@ const services = [
       class="mio-bottone"
       onclick="gtag('event', 'click_bottone_servizi'); window.location.href='/servizi/';"
     >
-      Scopri Tutti i Servizi
+  Tutti i servizi di web design e marketing
     </button>
 
   </div>
 
   <!-- Striscia di chiusura -->
 </section>
-  <div class="texture-finale" aria-hidden="true"></div>
 
 <style>
   /* ── Sezione ── */
@@ -204,22 +202,25 @@ const services = [
   }
 
   /* ── Bottone ── */
-  .mio-bottone {
-    display: block;
-    margin: 48px auto 0;
-    padding: 14px 36px;
-    border: none;
-    border-radius: 22px;
-    font-size: 17px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: filter 0.2s ease, transform 0.2s ease;
-  }
+.mio-bottone {
+  display: block;
+  width: fit-content;
+  margin: 48px auto 0;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 22px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
 
-  .mio-bottone:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-  }
+.mio-bottone:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
 
   /* ── Mobile ── */
   @media (max-width: 640px) {

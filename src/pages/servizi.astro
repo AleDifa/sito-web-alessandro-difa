@@ -1,58 +1,62 @@
 ---
 import FluidBackground from '../components/FluidBackground.astro';
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro'; 
-import Footer from '../components/Footer.astro'; 
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Servizi di web design e marketing ad Ancona | Alessandro DiFa";
+const seoDescription = "Siti web, e-commerce, foto e video, gestione social, Google Maps, analisi di mercato e Power BI per aziende di Ancona e delle Marche.";
 
 const services = [
   {
     title: "Realizzazione Siti Web Artigianali",
-    desc: "Sviluppo siti web su misura tramite codice o CMS (WordPress). Garantisco il massimo controllo su prestazioni , indicizzazioni sulle ricerche Google e posizionamento sui motori di ricerca e assistenti IA come ChatGPT.",
+    desc: "Sviluppo siti web su misura tramite codice o CMS (WordPress). Garantisco il massimo controllo su prestazioni, indicizzazione sulle ricerche Google e posizionamento sui motori di ricerca e assistenti IA come ChatGPT.",
     tags: ["Web Design", "Sviluppo Web", "Landing Page"],
-    link: '/creazione-siti-web/'
+    link: '/realizzazione-siti-web'
   },
   {
     title: "Sviluppo E-Commerce su Misura",
-    desc: "Progettazione di e-commerce performanti su WordPress, Shopify o custom code. Aperto 24h su 24h per vendere i tuoi prodotti e servizi a qualsiasi target, ovunque.",
+    desc: "Progettazione di e-commerce performanti su WordPress, Shopify o codice su misura. Aperto 24 ore su 24 per vendere i tuoi prodotti e servizi a qualsiasi target, ovunque.",
     tags: ["WordPress", "Shopify", "E-Commerce"],
-    link: '/creazione-ecommerce/'
+    link: '/realizzazione-ecommerce'
   },
   {
     title: "Servizi Fotografici e Video",
     desc: "Riprese e foto professionali fatte da me, per raccontare la tua attività e valorizzare il tuo sito, i social e il materiale promozionale.",
     tags: ["Fotografia", "Video Making", "Brand Content"],
-    link: '/servizio-foto-video/'
+    link: '/servizio-fotografico'
   },
   {
     title: "Gestione Social Media",
-    desc: "Gestisco Facebook, Instagram e LinkedIn al posto tuo. Mi occupo di tutto il processo: dalla strategia di marketing alla definizione del piano editoriale, fino alla redazione dei testi. Trasformo la tua presenza online in un canale attivo e coerente per raggiungere i tuoi obiettivi",
+    desc: "Gestisco Facebook, Instagram e LinkedIn al posto tuo. Mi occupo di tutto il processo: dalla strategia di marketing alla definizione del piano editoriale, fino alla redazione dei testi. Trasformo la tua presenza online in un canale attivo e coerente per raggiungere i tuoi obiettivi.",
     tags: ["Social Media", "Analytics", "Performance"],
-    link: '/social-media/'
-  },
-    {
-    title: "La tua attività su Google Maps",
-    desc: "Quando qualcuno cerca un negozio come il tuo su Google o Google Maps, devono trovare te. Curo la tua scheda con foto, orari e servizi, così ti trovano i clienti che hanno bisogno di te proprio qui vicino.",
-    tags: ["Google Maps", "Local SEO", "Local Marketing"],
-    link: '/ottimizzazione-google-business-profile/'
+    link: '/gestione-social-media'
   },
   {
-  title: "Analisi di mercato: concorrenti, prezzi e come farti scegliere",
-  desc: "Studio il tuo settore e guardo cosa fanno i tuoi concorrenti: quali prodotti vendono, a che prezzi e dove sono forti o deboli. Poi ti mostro come differenziarti e presentarti ai clienti, così ti scelgono al posto degli altri.",
-  tags: ["Studio dei Concorrenti", "Prezzi", "Come Distinguerti"],
+    title: "Ottimizzazione Google Business Profile",
+    desc: "Quando qualcuno cerca un'attività come la tua su Google o Google Maps, deve trovare te. Curo la tua scheda con foto, orari e servizi, così ti trovano i clienti che hanno bisogno di te proprio qui vicino.",
+    tags: ["Google Maps", "Local SEO", "Local Marketing"],
+    link: '/ottimizzazione-profilo-google-business'
+  },
+  {
+    title: "Analisi di mercato: concorrenti, prezzi e come farti scegliere",
+    desc: "Studio il tuo settore e guardo cosa fanno i tuoi concorrenti: quali prodotti vendono, a che prezzi e dove sono forti o deboli. Poi ti mostro come differenziarti e presentarti ai clienti, così ti scelgono al posto degli altri.",
+    tags: ["Studio dei Concorrenti", "Prezzi", "Come Distinguerti"],
     color: "#771818",
-  link: '/analisi-di-mercato-e-strategia-360/'
-},
+    link: '/analisi-di-mercato-e-strategia-360'
+  },
   {
     title: "Analisi Dati con Power BI",
-    desc: "Trasforma i dati grezzi della tua azienda in dashboard interattive e chiari report visivi per prendere decisioni di business strategiche e informate.",
+    desc: "Trasformo i dati grezzi della tua azienda in dashboard interattive e report visivi chiari, per prendere decisioni di business strategiche e informate.",
     tags: ["Power BI", "Data Analysis", "Business Intelligence"],
     color: "#771818",
-    link: '/analisi-dati-powerbi/'
+    link: '/analisi-dati-powerbi'
   },
 ];
 ---
 
-<Layout>
+<Layout title={seoTitle} description={seoDescription}>
   <Navbar />
 
   <main>
@@ -67,7 +71,7 @@ const services = [
         <div class="fade-bottom"></div>
 
         <div class="text-center" style="margin-bottom: 16px;">
-          <h2 class="section-title">Che cosa faccio</h2>
+          <h1 class="section-title">Servizi di web design e marketing ad Ancona</h1>
         </div>
 
         <div class="section-subtitle text-center">
@@ -75,6 +79,8 @@ const services = [
           <p>Analisi di mercato e piani di marketing: scopri i tuoi punti di forza e debolezza per conquistare il tuo spazio nel settore di riferimento.</p>
           <p>Il risultato è un ecosistema digitale completo che dà alla tua azienda una presenza online forte e strutturata a 360°.</p>
         </div>
+
+        <h2 class="visually-hidden">Elenco dei servizi</h2>
 
         <div class="services-list">
           {services.map((s, i) => (
@@ -143,6 +149,16 @@ const services = [
       rgba(0, 0, 0, 0.6) 75%,
       #000 100%
     );
+  }
+
+  /* Titolo visibile solo a Google e ai lettori di schermo */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   /* ===== Intestazione ===== */

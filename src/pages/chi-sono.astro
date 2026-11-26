@@ -4,7 +4,6 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
-// ⚠️ Verifica nome e cognome: vengono usati in title, testi e dati strutturati
 const nome = "Alessandro DiFa";
 const citta = "Ancona";
 const linkedin = "https://www.linkedin.com/in/alessandro-difa/";
@@ -14,19 +13,20 @@ const pageUrl = `${siteUrl}/chi-sono`;
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = `Chi sono | ${nome}, Web Designer e SEO ad ${citta}`;
-const seoDescription = `Sono ${nome}, web designer e consulente SEO ad ${citta}. Creo siti web veloci e faccio trovare la tua attività su Google, unendo creatività e dati.`;
+const seoDescription = `Sono ${nome}, web designer e consulente SEO ad ${citta}. Creo siti web su misura e faccio trovare la tua attività su Google, Google Maps e ChatGPT.`;
 
 const foto = [
   { src: "/img/foto-profilo-alessandro-difa.webp", alt: `${nome}, web designer e consulente SEO ad ${citta}`, w: 600, h: 800 },
-  { src: "/img/foto-profilo-alessandro.difa-moto.webp", alt: `${nome} in moto`, w: 400, h: 200 },
-  { src: "/img/alessandro-difa-foto.webp", alt: `${nome} a fuerteventura`, w: 600, h: 400 },
+  // Se rinomini il file in "alessandro-difa-moto.webp", aggiorna anche questo percorso
+  { src: "/img/foto-profilo-alessandro.difa-moto.webp", alt: `${nome} in moto a Portonovo`, w: 400, h: 200 },
+  { src: "/img/alessandro-difa-foto.webp", alt: `${nome} a Fuerteventura`, w: 600, h: 400 },
 ];
 
 const competenze = [
   {
     icon: "🖥️",
-    titolo: "Realiazzione di Siti web ad Ancona e nelle Marche",
-    testo: "Costruiti per trasformare i visitatori in richieste di contatto.",
+    titolo: "Realizzazione siti web nelle Marche",
+    testo: "Ad Ancona, Pesaro, Macerata, Fermo e Ascoli: siti costruiti per trasformare i visitatori in richieste di contatto.",
   },
   {
     icon: "🔎",
@@ -35,20 +35,20 @@ const competenze = [
   },
   {
     icon: "📊",
-    titolo: "Gestione Social Media e concorrenza",
+    titolo: "Gestione social media e analisi della concorrenza",
     testo: "Studio cosa fanno i tuoi concorrenti e misuro i risultati, così ogni scelta si basa sui numeri e non sulle sensazioni.",
   },
 ];
 
-const brand = ["Toyota", "Stellantis", "Ford", "Alpitour", "Ministero della Sicurezza Energetica"];
+const brand = ["Toyota", "Stellantis", "Alpitour", "Ministero dell'Ambiente e della Sicurezza Energetica"];
 
 const metodo = [
-  { n: "01", titolo: "Ascolto e analisi", testo: "Capisco la tua attività, i tuoi clienti e cosa cercano su Google." },
-  { n: "02", titolo: "Strategia e sviluppo", testo: "Progetto e realizzo il sito con struttura, contenuti e parole chiave giuste." },
-  { n: "03", titolo: "Misura e crescita", testo: "Monitoro posizionamento e conversioni e miglioro nel tempo." },
+  { n: "01", titolo: "Analisi del mercato", testo: "Capisco la tua attività, i tuoi clienti e cosa cercano su Google." },
+  { n: "02", titolo: "Creazione del sito", testo: "Progetto e realizzo il sito con struttura e contenuti pensati per farti trovare su Google." },
+  { n: "03", titolo: "Manutenzione e supporto", testo: "Aggiornamenti, ottimizzazione e gestione continua del sito web." },
 ];
 
-// Dati strutturati: ProfilePage + Person (aiuta Google a capire chi sei)
+// Dati strutturati: ProfilePage + Person
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -85,15 +85,14 @@ const schema = {
         <div class="intro-block">
           <p class="eyebrow">Chi sono</p>
           <h1 class="section-title" id="titolo-chi-sono">
-            Ciao, sono {nome.split(" ")[0]}:
-            <span class="accent">web designer e consulente SEO</span> ad {citta}
+            Ciao, sono {nome}:
+            <span class="accent">web designer e SEO Freelance</span> ad {citta}
           </h1>
           <p class="lead">
-            Strategia di marketing, creatività e tecnologia in un'unica figura. Creo siti web
+            Strategia di marketing, fotografia e tecnologia in un'unica figura. Creo siti web
             che funzionano e faccio in modo che la tua attività compaia su Google quando i
             clienti cercano i tuoi servizi.
           </p>
-
         </div>
 
         <!-- FOTO BENTO -->
@@ -129,11 +128,10 @@ const schema = {
         </ul>
         <p>
           Il mio approccio unisce creatività e numeri: studio i tuoi concorrenti, analizzo i dati
-          e ottimizzo il sito per trasformare le visite in <strong>clienti veri</strong> e
-          decisioni concrete.
+          e ottimizzo il sito per trasformare le visite in <strong>clienti veri</strong>.
         </p>
         <div class="cta-wrap left">
-          <a href={linkedin} target="_blank" rel="noopener noreferrer me" class="button ghost" style= "margin-top: 30px;">
+          <a href={linkedin} target="_blank" rel="noopener noreferrer me" class="button ghost" style="margin-top: 30px;">
             Vedi il mio profilo LinkedIn ↗
           </a>
         </div>
@@ -143,7 +141,7 @@ const schema = {
     <!-- COSA FACCIO -->
     <section class="section" aria-labelledby="titolo-servizi">
       <div class="container">
-        <h2 id="titolo-servizi" class="h2 center">Di cosa mi occupo</h2>
+        <h2 id="titolo-servizi" class="h2 center">Di cosa mi occupo: siti web, SEO e social media</h2>
         <div class="cards">
           {competenze.map((c) => (
             <article class="card">
@@ -156,6 +154,21 @@ const schema = {
       </div>
     </section>
 
+    <!-- METODO -->
+    <section class="section" aria-labelledby="titolo-metodo">
+      <div class="container">
+        <h2 id="titolo-metodo" class="h2 center">Il mio metodo di lavoro</h2>
+        <ol class="steps">
+          {metodo.map((m) => (
+            <li class="step">
+              <span class="step-n" aria-hidden="true">{m.n}</span>
+              <h3>{m.titolo}</h3>
+              <p>{m.testo}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
     <!-- CTA -->
     <section class="section" aria-labelledby="titolo-cta">
@@ -165,13 +178,13 @@ const schema = {
           <p>Scopri come posso aiutarti con un sito web professionale e una strategia marketing su misura.</p>
           <div class="cta-row">
             <a href="/servizi" class="button">Scopri i servizi di web design e SEO</a>
-            <a href="#contatti" class="button ghost">Chiamata gratis conoscitiva</a>
+            <a href="#contatti" class="button ghost">Prenota una chiamata conoscitiva gratuita</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTATTI -->
+    <!-- CONTATTI (controlla che dentro Contact il titolo sia un H2, non un H1) -->
     <div id="contatti">
       <Contact />
     </div>
