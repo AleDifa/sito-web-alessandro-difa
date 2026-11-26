@@ -1,0 +1,423 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+
+// ===== Dati dell'articolo =====
+const title = "Come farsi trovare su Google Maps: guida per attività locali";
+const description = "Come ottimizzare la scheda Google Business Profile per comparire tra i primi risultati di Google Maps: categoria, recensioni, foto e sito web.";
+const h1 = "Come farsi trovare su Google Maps";
+const date = "2026-09-29";
+const tag = "SEO locale";
+const readTime = "4 min";
+const summary = "Per comparire tra i primi risultati di Google Maps servono una scheda Google Business Profile completa e verificata, la categoria giusta, recensioni costanti e un sito web con gli stessi dati della scheda. Google ordina i risultati locali in base a pertinenza, distanza e notorietà.";
+
+const faq = [
+  {
+    q: "La scheda Google Business Profile è gratuita?",
+    a: "Sì, creare e gestire la scheda è gratuito. Si paga solo se scegli di fare pubblicità con Google Ads.",
+  },
+  {
+    q: "Quanto tempo serve per salire su Google Maps?",
+    a: "Dipende dalla concorrenza in zona. Con una scheda completa e recensioni costanti, i primi miglioramenti si vedono spesso nel giro di alcune settimane.",
+  },
+  {
+    q: "Serve un sito web per comparire su Google Maps?",
+    a: "Non è obbligatorio, ma aiuta molto: un sito con gli stessi dati della scheda conferma a Google chi sei, dove sei e cosa offri.",
+  },
+];
+
+const cta = { text: "Scopri l'ottimizzazione Google Business Profile", href: "/ottimizzazione-profilo-google-business" };
+
+
+const SITE = 'https://alessandrodifa.com';
+const url = new URL(Astro.url.pathname, SITE).href;
+
+const fmt = new Intl.DateTimeFormat('it-IT', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Rome',
+});
+
+const schema: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: h1,
+    description,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: "it-IT",
+    mainEntityOfPage: url,
+    image: `${SITE}/img/foto-profilo-alessandro-difa.webp`,
+    author: {
+      "@type": "Person",
+      name: "Alessandro DiFa",
+      url: `${SITE}/chi-sono`,
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Alessandro DiFa",
+      url: SITE,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+      { "@type": "ListItem", position: 3, name: h1, item: url },
+    ],
+  },
+];
+
+if (faq.length) {
+  schema.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  });
+}
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Navbar />
+
+  <main>
+    <article class="post">
+      <nav class="crumbs" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+      </nav>
+
+      <header class="post-head">
+        <span class="post-tag">{tag}</span>
+        <h1 class="post-title">{h1}</h1>
+        <p class="post-meta">
+          Di <a href="/chi-sono">Alessandro DiFa</a>
+          <span aria-hidden="true">·</span>
+          <time datetime={date}>{fmt.format(new Date(date))}</time>
+          <span aria-hidden="true">·</span>
+          Lettura: {readTime}
+        </p>
+      </header>
+
+      <div class="summary">
+        <p class="summary-label">In breve</p>
+        <p>{summary}</p>
+      </div>
+
+      <div class="content">
+          <h2>Come Google sceglie chi mostrare su Maps</h2>
+          <p>Google usa tre criteri principali per ordinare i risultati locali:</p>
+          <ul>
+            <li><strong>Pertinenza:</strong> quanto la tua scheda corrisponde a ciò che la persona sta cercando.</li>
+            <li><strong>Distanza:</strong> quanto sei vicino a chi cerca o alla zona indicata nella ricerca.</li>
+            <li><strong>Notorietà:</strong> quanto sei conosciuto, online e offline: recensioni, citazioni su altri siti, presenza sul web.</li>
+          </ul>
+          <p>Sulla distanza puoi fare poco. Su pertinenza e notorietà puoi lavorare molto.</p>
+
+          <h2>5 azioni che fanno la differenza</h2>
+          <ol>
+            <li><strong>Completa e verifica la scheda.</strong> Indirizzo, telefono, orari, sito, servizi e descrizione: ogni campo vuoto è un'occasione persa.</li>
+            <li><strong>Scegli la categoria principale giusta.</strong> È uno dei fattori più importanti. Scegli quella più precisa (es. "Pizzeria" e non "Ristorante") e aggiungi le secondarie.</li>
+            <li><strong>Chiedi recensioni e rispondi a tutte.</strong> Conta la costanza nel tempo, non solo il numero. Rispondi anche a quelle negative, con calma e cortesia.</li>
+            <li><strong>Pubblica foto reali e aggiornamenti.</strong> Locale, prodotti, team. Una scheda attiva ispira più fiducia di una ferma da mesi.</li>
+            <li><strong>Collega un sito con gli stessi dati.</strong> Nome, indirizzo e telefono devono essere identici su scheda, sito, social e directory.</li>
+          </ol>
+
+          <div class="tip">
+            <p><strong>Consiglio:</strong> crea sul sito una pagina per ogni servizio principale, con la città nel titolo (es. "Realizzazione siti web ad Ancona"). Aiuta sia Google Maps sia la ricerca classica.</p>
+          </div>
+
+          <h2>Errori da evitare</h2>
+          <ul>
+            <li>Aggiungere parole chiave al nome dell'attività: è vietato dalle linee guida di Google e la scheda può essere sospesa.</li>
+            <li>Avere orari o telefono diversi tra sito e scheda.</li>
+            <li>Comprare recensioni false: Google le rimuove e può penalizzare la scheda.</li>
+            <li>Lasciare la scheda abbandonata dopo averla creata.</li>
+          </ul>
+      </div>
+
+      {faq.length > 0 && (
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Domande frequenti</h2>
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      )}
+
+      {cta && (
+        <aside class="cta">
+          <p class="cta-text">Vuoi una mano a metterlo in pratica?</p>
+          <a class="cta-btn" href={cta.href}>{cta.text}</a>
+        </aside>
+      )}
+
+      <p class="back"><a href="/blog">← Tutti gli articoli del blog</a></p>
+    </article>
+
+    <!-- Controlla che dentro Contact il titolo sia un H2, non un H1 -->
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .post {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(110px, 14vh, 150px) 20px 80px;
+    color: var(--text, #f5f3ee);
+  }
+
+  /* ===== Breadcrumb ===== */
+  .crumbs {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+    margin-bottom: 28px;
+  }
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .crumbs a:hover { color: #60a5fa; }
+
+  /* ===== Intestazione ===== */
+  .post-tag {
+    display: inline-block;
+    font-size: 13px;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  .post-title {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+    margin: 0 0 36px;
+  }
+  .post-meta a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ===== Box "In breve" ===== */
+  .summary {
+    padding: 22px 24px;
+    border-left: 3px solid #3b82f6;
+    border-radius: 0 var(--radius, 14px) var(--radius, 14px) 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(167, 139, 250, 0.08));
+    margin-bottom: 44px;
+  }
+  .summary-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin: 0 0 8px;
+  }
+  .summary p:last-child {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ===== Contenuto dell'articolo =====
+*/
+  .content h2 {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+    margin: 48px 0 14px;
+  }
+  .content h3 {
+    font-size: 19px;
+    margin: 28px 0 10px;
+  }
+  .content p,
+  .content li {
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: var(--text, #f5f3ee);
+    opacity: 0.88;
+  }
+  .content p { margin: 0 0 18px; }
+  .content ul,
+  .content ol {
+    padding-left: 22px;
+    margin: 0 0 22px;
+  }
+  .content li { margin-bottom: 8px; }
+  .content li::marker { color: #60a5fa; }
+  .content strong { color: #fff; opacity: 1; }
+  .content a {
+    color: #60a5fa;
+    text-underline-offset: 3px;
+  }
+
+  .content pre {
+    background: var(--bg-card, #131315);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: 10px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+  }
+  .content code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Tabelle di confronto */
+  .content .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 26px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+  }
+  .content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .content th,
+  .content td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    vertical-align: top;
+  }
+  .content thead th {
+    background: rgba(59, 130, 246, 0.12);
+    font-weight: 700;
+  }
+  .content tr:last-child td { border-bottom: none; }
+
+  /* Box consiglio */
+  .content .tip {
+    padding: 16px 20px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: var(--radius, 14px);
+    background: rgba(96, 165, 250, 0.06);
+    margin: 0 0 22px;
+  }
+  .content .tip p:last-child { margin: 0; }
+
+  /* ===== FAQ ===== */
+  .faq { margin-top: 56px; }
+  .faq h2 {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(22px, 3vw, 28px);
+    margin: 0 0 18px;
+  }
+  .faq details {
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+    background: var(--bg-card, #131315);
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+  }
+  .faq details[open] { border-color: rgba(96, 165, 250, 0.4); }
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    color: #60a5fa;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p {
+    margin: 0;
+    padding: 0 20px 18px;
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+
+  /* ===== CTA ===== */
+  .cta {
+    margin-top: 56px;
+    padding: 34px 24px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(0, 102, 232, 0.25), rgba(167, 139, 250, 0.15));
+    border: 1px solid rgba(96, 165, 250, 0.3);
+  }
+  .cta-text {
+    font-family: var(--font-display, sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 999px;
+    background: #0066e8;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .cta-btn:hover {
+    background: #0052ba;
+    transform: translateY(-1px);
+  }
+
+  .back {
+    margin-top: 36px;
+    font-size: 15px;
+  }
+  .back a {
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+    text-decoration: none;
+  }
+  .back a:hover { color: #60a5fa; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn, .faq details { transition: none; }
+  }
+</style>

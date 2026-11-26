@@ -4,9 +4,14 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Blog su SEO, siti web e visibilità online | Alessandro DiFa";
+const seoDescription = "Guide pratiche su siti web, SEO, Google Maps e ChatGPT per far crescere la tua attività online. Consigli chiari per imprese e professionisti delle Marche.";
+
+// Gli articoli con href vuoto non vengono mostrati: quando pubblichi la pagina, inserisci il link
 const articles = [
   {
-    title: "Quanto costa un sito web nel 2026?",
+    title: "Quanto costa un sito web?",
     desc: "Prezzi reali, cosa incide sul costo e come evitare di spendere male.",
     date: "2026-09-29",
     href: "/quanto-costa-un-sito-web",
@@ -14,75 +19,81 @@ const articles = [
     image: "/img/barca-scarfo.webp",
   },
   {
-    title: "Come farsi trovare su Google Maps: guida per attività locali",
-    desc: "Cosa fare davvero per comparire tra i primi risultati quando i clienti cercano i tuoi servizi in zona.",
+    title: "Come farsi trovare su Google Maps",
+    desc: "Come comparire nei primi risultati quando i clienti cercano un'attività come la tua in zona.",
     date: "2026-09-29",
-    href: "",
+    href: "/come-farsi-trovare-su-google-maps", 
     tag: "SEO locale",
   },
   {
-    title: "Perché un sito su misura converte più di un template",
-    desc: "Le differenze concrete tra un sito vetrina standard e uno progettato per trasformare visitatori in clienti.",
+    title: "WooCommerce o Shopify: quale scegliere?",
+    desc: "Le differenze tra un e-commerce su WordPress e uno su Shopify: costi, gestione e flessibilità.",
     date: "2026-09-15",
-    href: "",
-    tag: "Siti web",
+    href: "/woocommerce-o-shopify",  
+    tag: "E-commerce",
   },
   {
-    title: "Farsi consigliare da ChatGPT: da dove iniziare",
-    desc: "Come ottimizzare la tua attività per gli assistenti AI e vocali.",
+    title: "Come posizionare il tuo sito tra i primi risultati su Google",
+    desc: "Parole chiave, struttura delle pagine e ottimizzazione SEO per farti trovare da chi cerca i tuoi servizi.",
     date: "2026-09-01",
-    href: "",
-    tag: "AI",
+    href: "/posizionamento-sito-google", 
+    tag: "SEO",
   },
   {
-    title: "Recensioni online: come chiederle e come rispondere",
-    desc: "Un metodo semplice per costruire reputazione e fiducia.",
+    title: "Come apparire nelle risposte di ChatGPT",
+    desc: "SEO tradizionale, ottimizzazione per l'intelligenza artificiale (GEO/AEO), autorevolezza e accessibilità del tuo sito.",
     date: "2026-08-18",
-    href: "",
-    tag: "Reputazione",
+    href: "/come-apparire-su-chatgpt", 
+    tag: "AI",
   },
 ];
 
-const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+const sorted = articles
+  .filter((a) => a.href)
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 const fmt = new Intl.DateTimeFormat('it-IT', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
+  timeZone: 'Europe/Rome',
 });
 ---
-<Layout title="Blog | SEO, siti web e visibilità online" description="Articoli su SEO, siti web su misura e visibilità online per attività locali.">
+<Layout title={seoTitle} description={seoDescription}>
   <Navbar />
 
-  <section class="section" id="blog">
-    <div class="container">
-      <div class="text-center" style="margin-bottom: 16px;">
-        <h1 class="section-title">Blog</h1>
-      </div>
-      <p class="section-subtitle text-center" style="margin-bottom: 64px;">
-        Organizzio Articoli sui temi digitali.
-      </p>
+  <main>
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 16px;">
+          <h1 class="section-title">Blog: SEO, siti web e visibilità online</h1>
+        </div>
+        <p class="section-subtitle text-center" style="margin-bottom: 64px;">
+          Guide pratiche per far crescere la tua attività su Google, Google Maps e ChatGPT.
+        </p>
 
-      <div class="bento">
-        {sorted.map((a) => (
-          <a
-            href={a.href}
-            class:list={["tile", { "has-image": a.image }]}
-            style={a.image ? `--bg-img: url('${a.image}')` : undefined}
-          >
-            <span class="tile-tag">{a.tag}</span>
-            <div>
-              <h2 class="tile-title">{a.title}</h2>
-              <p class="tile-desc">{a.desc}</p>
-            </div>
-            <time class="tile-date" datetime={a.date}>{fmt.format(new Date(a.date))}</time>
-          </a>
-        ))}
+        <div class="bento">
+          {sorted.map((a) => (
+            <a
+              href={a.href}
+              class:list={["tile", { "has-image": a.image }]}
+              style={a.image ? `--bg-img: url('${a.image}')` : undefined}
+            >
+              <span class="tile-tag">{a.tag}</span>
+              <div>
+                <h2 class="tile-title">{a.title}</h2>
+                <p class="tile-desc">{a.desc}</p>
+              </div>
+              <time class="tile-date" datetime={a.date}>{fmt.format(new Date(a.date))}</time>
+            </a>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <Contact />
+    <Contact />
+  </main>
+
   <Footer />
 </Layout>
 
