@@ -5,6 +5,10 @@ export default defineConfig({
   site: 'https://alessandrodifa.com',
   trailingSlash: 'never',
 
+  build: {
+    format: 'file'
+  },
+
   vite: {
     server: {
       allowedHosts: true
