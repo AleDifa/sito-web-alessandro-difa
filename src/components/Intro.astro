@@ -2,15 +2,29 @@
 import ScrollReveal from './ScrollReveal.jsx';
 
 const introLines = [
-  "Realizzo siti web ed E-commerce pensati per scalare il mercato per PMI e professionisti.",
-  { text: "quando una persona chiede consiglio a Google e all'intelligenza artificiale (ChatGpt, Gemini) consigli te e non i competitor", italic: true },
-  "Strategia Marketing, Contenuti Social, Servizi fotografici, strategie di comunicazione e analisi dati."
+  // leaf: true -> dopo il testo compare la scritta SVG "Regione Marche"
+  { text: "Opero in tutta la", leaf: true },
+  { text: "creazione siti web,", tag: "h2", bold: true },
+  { text: "creazione e-commerce,", tag: "h2", bold: true },
+  { text: "servizi fotografici,", tag: "h2", bold: true },
+  { text: "gestione social media.", tag: "h2", bold: true },
+
+  // leafStart: true -> da qui la scritta si gira e mostra il picchio
+  { text: "Quando una persona chiede consiglio a Google e all'intelligenza artificiale (ChatGpt, Perplexity, Gemini) trova te o i tuoi competitor ?", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
+    icons: {
+      ChatGpt: "/img/icons/chatgpt.svg",
+      Perplexity: "/img/icons/perplexity.svg",
+      Gemini: "/img/icons/gemini.svg",
+    } },
+  
 ];
 ---
 
 <section class="intro-section">
   <div class="intro-content">
-    <ScrollReveal client:load lines={introLines} />
+    <ScrollReveal client:load lines={introLines} leafSrc="/img/regione-marche.svg" leafAlt="Regione Marche"
+      leafBackSrc="/img/picchio-marche.svg"
+      leafBackAlt="" />
   </div>
 </section>
 
@@ -18,7 +32,14 @@ const introLines = [
 .intro-section {
   position: relative;
   padding: 0;
-  background: transparent;
+  /* velo scuro che attenua lo sfondo animato solo nella intro
+     (sfuma in alto per non creare uno stacco netto con la hero) */
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0) 0,
+    rgba(10, 10, 10, 0.72) 30vh,
+    rgba(10, 10, 10, 0.72) 100%
+  );
   padding-bottom: 120px;
 mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
 }

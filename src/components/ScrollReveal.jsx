@@ -5,7 +5,7 @@ import './ScrollReveal.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ScrollReveal = ({ lines }) => {
+const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt }) => {
   const wrapperRef = useRef(null);
 
   const defaultLines = [
@@ -33,11 +33,40 @@ const ScrollReveal = ({ lines }) => {
         },
       });
 
+      const STAGGER = 0.1;
+      const CHAR_DUR = 0.5;
+
       tl.fromTo(
         chars,
         { opacity: 0.15 },
-        { opacity: 1, ease: 'none', stagger: 0.1 }
+        { opacity: 1, duration: CHAR_DUR, ease: 'none', stagger: STAGGER }
       );
+
+      // Grafica dentro il testo: si accende insieme alla sua riga
+      const leaf = wrapperRef.current.querySelector('.reveal-leaf');
+      const allChars = Array.from(chars);
+
+      if (leaf) {
+        const leafLineChars = leaf.closest('.line').querySelectorAll('.char');
+        const lastChar = leafLineChars[leafLineChars.length - 1];
+        const revealAt = lastChar ? (allChars.indexOf(lastChar) + 1) * STAGGER : 0;
+        tl.fromTo(
+          leaf,
+          { opacity: 0.15 },
+          { opacity: 1, duration: CHAR_DUR, ease: 'none' },
+          revealAt
+        );
+      }
+
+      // Dalla riga con leafStart la grafica si gira come una carta (asse Y)
+      // e sul retro compare il secondo simbolo (es. il picchio)
+      const card = leaf && leaf.querySelector('.reveal-leaf__card');
+      const startLine = wrapperRef.current.querySelector('.line--leaf-start .char');
+      if (card && startLine) {
+        const startAt = allChars.indexOf(startLine) * STAGGER;
+        tl.to(card, { rotationY: 180, duration: 1.4, ease: 'power2.inOut' }, startAt);
+      }
+
       tl.to({}, { duration: 1 }); // pausa finale a testo completo
     }, wrapperRef);
 
@@ -50,26 +79,72 @@ const ScrollReveal = ({ lines }) => {
         {textLines.map((line, lineKey) => {
           const lineText = typeof line === 'string' ? line : line.text;
           const isItalic = typeof line === 'object' && line.italic;
+          const isBold = typeof line === 'object' && line.bold;
+          const hasGap = typeof line === 'object' && line.gapBefore;
+          const isLeafStart = typeof line === 'object' && line.leafStart;
+          const hasLeaf = typeof line === 'object' && line.leaf && leafSrc;
+          const lineColor = typeof line === 'object' && line.color;
+          const Tag = (typeof line === 'object' && line.tag) || 'div';
           const words = lineText.split(' ');
 
           return (
-            <div
-              className={`line${isItalic ? ' line--italic' : ''}`}
+            <Tag
+              className={`line${isItalic ? ' line--italic' : ''}${isBold ? ' line--bold' : ''}${hasGap ? ' line--gap' : ''}${isLeafStart ? ' line--leaf-start' : ''}`}
               key={lineKey}
+              style={lineColor ? { '--char-color': lineColor } : undefined}
             >
-              {words.map((wordText, wordKey) => (
-                <React.Fragment key={wordKey}>
-                  <span className="word">
-                    {wordText.split('').map((char, charKey) => (
-                      <span className="char" key={charKey}>
-                        {char}
-                      </span>
-                    ))}
+              {words.map((wordText, wordKey) => {
+                // icone: { "ChatGpt": "/img/icons/chatgpt.svg" } -> l'icona va
+                // subito dopo la parola, prima della punteggiatura finale
+                const [, core, punct] = wordText.match(/^(.*?)([,.;:!?)]*)$/);
+                const iconSrc =
+                  typeof line === 'object' && line.icons && line.icons[core.replace(/^\(/, '')];
+                const renderChars = (str, prefix) =>
+                  str.split('').map((char, charKey) => (
+                    <span className="char" key={prefix + charKey}>
+                      {char}
+                    </span>
+                  ));
+
+                return (
+                  <React.Fragment key={wordKey}>
+                    <span className="word">
+                      {iconSrc ? (
+                        <>
+                          {renderChars(core, 'c')}
+                          <span
+                            className="char char-icon"
+                            aria-hidden="true"
+                            style={{ '--icon': `url("${iconSrc}")` }}
+                          />
+                          {renderChars(punct, 'p')}
+                        </>
+                      ) : (
+                        renderChars(wordText, 'w')
+                      )}
+                    </span>
+                    {wordKey < words.length - 1 && ' '}
+                  </React.Fragment>
+                );
+              })}
+              {hasLeaf && (
+                <>
+                  {' '}
+                  <span className="reveal-leaf">
+                    <span className="reveal-leaf__card">
+                      <img className="reveal-leaf__face" src={leafSrc} alt={leafAlt || ''} />
+                      {leafBackSrc && (
+                        <img
+                          className="reveal-leaf__face reveal-leaf__face--back"
+                          src={leafBackSrc}
+                          alt={leafBackAlt || ''}
+                        />
+                      )}
+                    </span>
                   </span>
-                  {wordKey < words.length - 1 && ' '}
-                </React.Fragment>
-              ))}
-            </div>
+                </>
+              )}
+            </Tag>
           );
         })}
       </div>
