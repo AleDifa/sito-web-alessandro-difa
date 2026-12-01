@@ -1,0 +1,119 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: "Devo essere presente su tutti i social?",
+    a: "No. Meglio due canali curati che cinque abbandonati. Scegli quelli dove si trovano davvero i tuoi clienti.",
+  },
+  {
+    q: "Quante volte a settimana bisogna pubblicare?",
+    a: "Non esiste un numero giusto per tutti: conta la costanza. Meglio un ritmo sostenibile, per esempio due o tre post a settimana, che dieci post in un mese e poi il silenzio.",
+  },
+  {
+    q: "Servono le sponsorizzate?",
+    a: "Non sempre. I contenuti organici costruiscono fiducia nel tempo; le sponsorizzate servono quando vuoi raggiungere velocemente persone nuove in una zona o con interessi precisi.",
+  },
+  {
+    q: "I social sostituiscono il sito web?",
+    a: "No. Il profilo social appartiene alla piattaforma, il sito è tuo. I social portano persone, il sito le trasforma in richieste di contatto.",
+  },
+];
+
+const terms = [
+  {
+    id: "piano-editoriale",
+    name: "Piano editoriale",
+    description: "Calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo.",
+  },
+  {
+    id: "engagement-rate",
+    name: "Tasso di engagement",
+    description: "Percentuale di persone che interagiscono con un contenuto (like, commenti, condivisioni, salvataggi) rispetto a quelle che lo vedono o ai follower.",
+  },
+];
+
+const sources = [
+  { label: "Meta, \"Meta Business Suite\"", href: "https://www.facebook.com/business/tools/meta-business-suite" },
+  { label: "LinkedIn, \"LinkedIn Pages\"", href: "https://business.linkedin.com/marketing-solutions/linkedin-pages" },
+];
+
+const toc = [
+  { id: "come-si-gestiscono", label: "Come si gestiscono i social di un'azienda?" },
+  { id: "quali-social", label: "Quali social scegliere?" },
+  { id: "piano-editoriale-cos-e", label: "Cos'è un piano editoriale?" },
+  { id: "cosa-pubblicare", label: "Cosa pubblicare?" },
+  { id: "misurare", label: "Come misurare i risultati?" },
+];
+---
+
+<ArticleLayout
+  title="Come gestire i social aziendali: piano editoriale e risultati"
+  description="Come gestire Instagram, Facebook e LinkedIn di un'azienda: quali canali scegliere, come fare un piano editoriale, cosa pubblicare e come misurare i risultati."
+  h1="Come gestire i social di un'azienda"
+  datePublished="2026-11-17"
+  tag="Social media"
+  readTime="6 min"
+  summary="Per gestire i social di un'azienda servono un obiettivo chiaro, pochi canali scelti bene, un piano editoriale con un ritmo sostenibile e la misurazione dei risultati. Contano la costanza e la coerenza con il sito, non il numero di post."
+  toc={toc}
+  faq={faq}
+  terms={terms}
+  sources={sources}
+  service={{ href: "/gestione-social-media", name: "Gestione social media: Instagram, Facebook e LinkedIn", cta: "Scopri la gestione social" }}
+>
+  <section aria-labelledby="come-si-gestiscono">
+    <h2 id="come-si-gestiscono">Come si gestiscono i social di un'azienda?</h2>
+    <p class="answer">In cinque passaggi: obiettivo, scelta dei canali, piano editoriale, pubblicazione costante e misurazione dei risultati.</p>
+    <ol>
+      <li><strong>Obiettivo</strong>: più contatti, più visite in negozio, più notorietà? Ogni scelta dipende da qui.</li>
+      <li><strong>Canali</strong>: solo quelli dove ci sono i tuoi clienti.</li>
+      <li><strong>Piano editoriale</strong>: cosa pubblicare e quando.</li>
+      <li><strong>Pubblicazione</strong>: con strumenti come Meta Business Suite puoi programmare i post di Facebook e Instagram in anticipo.</li>
+      <li><strong>Misurazione</strong>: ogni mese guardi cosa ha funzionato e correggi.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="quali-social">
+    <h2 id="quali-social">Quali social scegliere?</h2>
+    <p class="answer">Dipende da chi sono i tuoi clienti: Instagram per attività visive e locali, Facebook per un pubblico più ampio e di zona, LinkedIn per i servizi alle aziende.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Social</th><th scope="col">Adatto a</th><th scope="col">Contenuti che funzionano</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Instagram</th><td>Ristoranti, negozi, turismo, benessere, artigiani</td><td>Foto, reel, storie</td></tr>
+          <tr><th scope="row">Facebook</th><td>Attività locali, eventi, associazioni</td><td>Post, eventi, gruppi</td></tr>
+          <tr><th scope="row">LinkedIn</th><td>Professionisti e servizi B2B</td><td>Articoli, casi studio, novità aziendali</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="piano-editoriale-cos-e">
+    <h2 id="piano-editoriale-cos-e">Cos'è un piano editoriale?</h2>
+    <p class="answer">Il <dfn id="piano-editoriale">piano editoriale</dfn> è il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo.</p>
+    <p>Evita l'ansia del "cosa posto oggi?" e garantisce varietà: non solo offerte, ma anche lavoro dietro le quinte, clienti soddisfatti e consigli utili. Si prepara di solito un mese alla volta.</p>
+  </section>
+
+  <section aria-labelledby="cosa-pubblicare">
+    <h2 id="cosa-pubblicare">Cosa pubblicare?</h2>
+    <p class="answer">Contenuti che mostrano chi sei e che sono utili a chi ti segue, alternando quattro tipi.</p>
+    <ul>
+      <li><strong>Dietro le quinte</strong>: il laboratorio, il team, la preparazione.</li>
+      <li><strong>Prova sociale</strong>: recensioni, lavori consegnati, clienti contenti.</li>
+      <li><strong>Consigli</strong>: risposte alle domande che ti fanno più spesso.</li>
+      <li><strong>Offerte e novità</strong>: sì, ma non solo quelle.</li>
+    </ul>
+    <p>Le foto vere della tua attività rendono molto di più delle immagini generiche: vedi <a href="/foto-aziendali-per-il-sito-web">perché servono foto aziendali vere</a>.</p>
+  </section>
+
+  <section aria-labelledby="misurare">
+    <h2 id="misurare">Come misurare i risultati?</h2>
+    <p class="answer">Guarda poche metriche legate all'obiettivo: interazioni, messaggi ricevuti e visite al sito, non solo il numero di follower.</p>
+    <p>Il <dfn id="engagement-rate">tasso di engagement</dfn> è la percentuale di persone che interagiscono con un contenuto (like, commenti, condivisioni, salvataggi) rispetto a quelle che lo vedono. Dice quali contenuti interessano davvero.</p>
+    <div class="tip">
+      <p><strong>Consiglio pratico:</strong> ogni mese segna in una tabella i tre post con più interazioni e i messaggi o le chiamate arrivate dai social. Dopo tre mesi saprai cosa pubblicare di più.</p>
+    </div>
+  </section>
+</ArticleLayout>

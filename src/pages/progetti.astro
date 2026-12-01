@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro'; 
 import Footer from '../components/Footer.astro'; 
+import Contact from '../components/Contact.astro';
 
 
 const projects = [
@@ -22,31 +23,117 @@ const projects = [
     link: 'https://conerosurfclub.it/'
   }
 ];
----
-<Layout title="I nostri servizi - Nome Azienda">
-  <Navbar />
-<section class="section" id="Progetti">
-  <div class="container">
-    <div class="text-center">
-      <h2 class="section-title" style="margin-bottom: 20px;">Portfolio</h2>
-     
-    </div>
 
-    <div class="projects-grid">
-      {projects.map((project) => (
-        <a href={project.link} class="project-card" target="_blank" rel="noopener noreferrer">
-          <div class="image-wrapper">
-            <img src={project.image} alt={project.title} loading="lazy" />
-          </div>
-          <div class="project-info">
-            <h4 class="project-title">{project.title}</h4>
-            <p class="project-description" set:html={project.description} />
-          </div>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Progetti e portfolio siti web | Alessandro DiFa";
+const seoDescription = "Siti web, strategie di visibilità su Google e IA e campagne social realizzati per aziende e associazioni delle Marche: guarda i progetti di Alessandro DiFa.";
+
+// Testo introduttivo visibile (usato anche come description dello schema)
+const intro = "Alcuni dei siti web e dei progetti di marketing che ho realizzato. Clicca su un progetto per visitare il sito.";
+
+const SITE = Astro.site?.origin ?? "https://alessandrodifa.com";
+const pageUrl = `${SITE}/progetti`;
+const PERSON_ID = `${SITE}/#alessandro`;
+
+// La descrizione dei progetti contiene HTML (<strong>): nello schema va solo testo
+const toPlainText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+/* =====================================================================
+   SCHEMA / JSON-LD (dati invisibili per Google e le IA)
+
+   Riassume cosa mostra la pagina: una CollectionPage (pagina che raccoglie
+   più lavori) il cui contenuto principale è un ItemList di progetti.
+   - Ogni progetto è un WebSite (il sito realizzato per il cliente) con
+     creator = Alessandro DiFa, cioè la stessa Person (@id) dello schema
+     globale in Layout.astro.
+   - Ogni proprietà corrisponde a qualcosa di VISIBILE qui sotto:
+     name → <h1>, description → paragrafo introduttivo,
+     progetti → card (titolo, descrizione, screenshot, link al sito).
+   Il Layout unisce questi nodi allo schema globale in un unico @graph.
+   ===================================================================== */
+const schema = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#pagina`,
+    url: pageUrl,
+    name: seoTitle,
+    description: intro,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": PERSON_ID },
+    mainEntity: { "@id": `${pageUrl}#progetti` },
+  },
+  {
+    "@type": "ItemList",
+    "@id": `${pageUrl}#progetti`,
+    name: "Progetti realizzati da Alessandro DiFa",
+    numberOfItems: projects.length,
+    itemListElement: projects.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "WebSite",
+        name: p.title,
+        url: p.link,
+        description: toPlainText(p.description),
+        image: `${SITE}${p.image}`,
+        creator: { "@id": PERSON_ID },
+      },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Progetti", item: pageUrl },
+    ],
+  },
+];
+---
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
+  <Navbar />
+
+  <!-- =====================================================================
+       MARKUP SEMANTICO (HTML)
+       ---------------------------------------------------------------------
+       <main> contenuto principale · <h1> unico, titolo della pagina ·
+       <ul>/<li> l'elenco dei progetti · <article> ogni progetto, che ha
+       senso anche da solo · <h2> il nome del progetto · alt descrittivo
+       sugli screenshot. Lo schema JSON-LD in alto conferma questi contenuti.
+       ===================================================================== -->
+  <main>
+    <section class="section" id="Progetti" aria-labelledby="titolo-progetti">
+      <div class="container">
+        <!-- Intestazione: <h1> + intro (Schema: CollectionPage.name / description) -->
+        <header class="text-center projects-head">
+          <h1 class="section-title" id="titolo-progetti">Portfolio: siti web e progetti realizzati</h1>
+          <p class="projects-intro">{intro}</p>
+        </header>
+
+        <!-- Elenco progetti: <ul> + <article> (Schema: ItemList → WebSite) -->
+        <ul class="projects-grid">
+          {projects.map((project) => (
+            <li>
+              <article class="project-item">
+                <a href={project.link} class="project-card" target="_blank" rel="noopener noreferrer">
+                  <div class="image-wrapper">
+                    <img src={project.image} alt={`Homepage del sito web di ${project.title}`} loading="lazy" decoding="async" />
+                  </div>
+                  <div class="project-info">
+                    <h2 class="project-title">{project.title}</h2>
+                    <p class="project-description" set:html={project.description} />
+                  </div>
+                </a>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contatti: la <section> dentro Contact ha già id="contatti" (link "Contatti" della navbar) -->
+    <Contact />
+  </main>
 
   <Footer />
 </Layout>
@@ -76,8 +163,22 @@ const projects = [
   }
 
 
-  /* Grid 2 colonne */
+  /* Intestazione */
+  .projects-head { margin-bottom: 40px; }
+  .projects-head .section-title { margin-bottom: 16px; }
+  .projects-intro {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    opacity: 0.8;
+  }
+
+  /* Grid 2 colonne (è una <ul>: niente puntini né rientro) */
   .projects-grid {
+    list-style: none;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 32px;
@@ -85,8 +186,17 @@ const projects = [
     margin: 0 auto;
   }
 
+  /* <li> e <article> si allungano: le card restano alte uguali */
+  .projects-grid > li,
+  .project-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
   /* Card singolo progetto */
   .project-card {
+    flex: 1;
     display: flex;
     flex-direction: column;
     text-decoration: none;
@@ -125,7 +235,7 @@ const projects = [
 
   /* Quando vai in hover sulla card, l'immagine slitta verso l'alto */
   .project-card:hover .image-wrapper img {
-   transform: translateY(calc(-100% + 480px));
+   transform: translateY(calc(-200% + 480px));
   }
   /* ------------------------------------------- */
 

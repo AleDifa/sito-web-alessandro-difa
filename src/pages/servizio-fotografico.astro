@@ -5,9 +5,72 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
 import '../styles/global.css';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Servizio fotografico aziendale e video ad Ancona";
+const seoDescription = "Foto e video professionali per aziende ad Ancona: prodotti, cataloghi, brochure, siti web e social. Dal briefing alla consegna di file pronti per il web.";
+const path = '/servizio-fotografico';
+
+// Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
+const article = {
+  href: "/foto-aziendali-per-il-sito-web",
+  title: "Foto aziendali per il sito web: perché servono e come farle",
+  desc: "Quali foto servono a un sito aziendale, perché le foto vere battono quelle stock e come ottimizzarle per Google.",
+};
+
+// FAQ sulla tematica del servizio: mostrate in pagina (ServiceFaq) e nello schema (FAQPage).
+// Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
+const faq: Faq[] = [
+  {
+    q: "Che tipo di foto e video realizzi?",
+    a: "Foto per campionari, cataloghi, brochure, siti web e pubblicità, e video brevi pensati per Instagram, Facebook, TikTok e per il sito.",
+  },
+  {
+    q: "Quanto costa un servizio fotografico aziendale?",
+    a: "Ogni progetto ha un preventivo personalizzato: dipende dal numero di scatti, dai luoghi, dalla durata delle riprese e dalla post-produzione.",
+  },
+  {
+    q: "In che formato ricevo foto e video?",
+    a: "In file pronti all'uso: ottimizzati per il web (leggeri, per non rallentare il sito), in alta risoluzione per la stampa e nei formati adatti ai social.",
+  },
+  {
+    q: "Come mi preparo al servizio?",
+    a: "Basta una lista delle pagine e dei materiali in cui userai le foto, ambienti in ordine e persone pronte. Trovi una checklist completa in <a href=\"/foto-aziendali-per-il-sito-web\">foto aziendali per il sito web</a>.",
+  },
+  {
+    q: "Posso usare le foto anche su Google Maps e sui social?",
+    a: "Sì: le foto della tua attività sono utili ovunque, dalla scheda Google ai post. Durante gli scatti prevedo formati orizzontali, verticali e quadrati.",
+  },
+];
+
+// Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
+const terms: Term[] = [
+
+];
+
+/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
+   Descrive solo ciò che è visibile: titolo, descrizione, FAQ, termini definiti. */
+const schema = [
+  serviceSchema({
+    path,
+    name: "Servizi fotografici e video",
+    description: seoDescription,
+    serviceType: "Servizio fotografico aziendale",
+    article: article.href,
+  }),
+  faqSchema(faq, path),
+  ...(terms.length ? termsSchema(terms, path, "Glossario: Servizi fotografici e video") : []),
+  breadcrumbSchema([
+    { name: 'Servizi', path: '/servizi' },
+    { name: "Servizi fotografici e video", path },
+  ]),
+];
 ---
 
-<Layout>
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
   <main>
@@ -30,13 +93,13 @@ import '../styles/global.css';
             <span class="title-line">SERVIZI FOTOGRAFICI E VIDEO</span>
           </h1>
 
-          <h2 class="hero-tagline">
+          <p class="hero-tagline">
             Foto e video professionali per siti web ad Ancona
-          </h2>
+          </p>
 
-          <h3 class="hero-desc">
-            <span class="hero-slash">↳</span> Servizi fotografici per campionari, cataloghi, brochure, siti internet o pubblicità per aziende, imprese e attività commerciali.
-          </h3>
+          <p class="hero-desc">
+            <span class="hero-slash" aria-hidden="true">↳</span> Servizi fotografici per campionari, cataloghi, brochure, siti internet o pubblicità per aziende, imprese e attività commerciali.
+          </p>
 
         </div>
       </div>
@@ -48,7 +111,7 @@ import '../styles/global.css';
       <div class="container">
 
         <div class="section-head">
-          <span class="section-kicker">Come lavoro</span>
+          <h2 class="section-kicker">Come lavoro</h2>
           <p class="section-intro">
             Realizziamo contenuti video brevi e di impatto, pensati specificamente per i social media (Instagram, Facebook, TikTok) e per valorizzare al massimo il tuo sito web.
           </p>
@@ -58,28 +121,28 @@ import '../styles/global.css';
           <li class="step">
             <span class="step-index">01</span>
             <div class="step-body">
-              <h4 class="step-title">Briefing & Scatti</h4>
+              <h3 class="step-title">Briefing & Scatti</h3>
               <p class="step-text">Pianificazione delle riprese in base all'identità e alle necessità dell'azienda.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">02</span>
             <div class="step-body">
-              <h4 class="step-title">Produzione</h4>
+              <h3 class="step-title">Produzione</h3>
               <p class="step-text">Realizzazione di foto professionali e riprese video in alta definizione.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">03</span>
             <div class="step-body">
-              <h4 class="step-title">Post-Produzione</h4>
+              <h3 class="step-title">Post-Produzione</h3>
               <p class="step-text">Editing, color correction e ottimizzazione dei materiali multimediali.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">04</span>
             <div class="step-body">
-              <h4 class="step-title">Consegna</h4>
+              <h3 class="step-title">Consegna</h3>
               <p class="step-text">Fornitura dei file pronti per l'uso sul web, cataloghi o social.</p>
             </div>
           </li>
@@ -92,13 +155,17 @@ import '../styles/global.css';
     <section class="section price-section">
       <div class="container">
         <div class="price-card">
-          <span class="section-kicker">Prezzi</span>
+          <h2 class="section-kicker">Prezzi</h2>
           <p class="price-amount">Preventivi personalizzati</p>
           <p class="price-note">Ogni progetto visivo viene cucito su misura sulle esigenze specifiche dell'azienda</p>
           <p class="price-note price-note--muted">Pagamenti anche a rate*</p>
         </div>
       </div>
     </section>
+
+    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
+    <ServiceFaq faq={faq} />
+    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   </main>
 
@@ -303,4 +370,5 @@ import '../styles/global.css';
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+  h2.section-kicker { margin-top: 0; line-height: 1.3; }
 </style>

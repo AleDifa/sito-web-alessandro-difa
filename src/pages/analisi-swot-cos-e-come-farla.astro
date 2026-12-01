@@ -1,0 +1,135 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: "Ogni quanto va rifatta l'analisi SWOT?",
+    a: "Almeno una volta l'anno, e ogni volta che cambia qualcosa di importante: un nuovo concorrente, un nuovo servizio, un cambio di prezzi o di mercato.",
+  },
+  {
+    q: "La SWOT serve anche a un libero professionista?",
+    a: "Sì. Anzi, per chi lavora da solo è uno dei modi più rapidi per capire su cosa puntare e cosa delegare.",
+  },
+  {
+    q: "Qual è l'errore più comune?",
+    a: "Scrivere elenchi generici (\"qualità\", \"crisi\") senza trasformarli in azioni. Ogni voce deve portare a una decisione concreta.",
+  },
+  {
+    q: "Che differenza c'è tra SWOT e TOWS?",
+    a: "Usano gli stessi quattro elementi. La SWOT li elenca, la <dfn>matrice TOWS</dfn> li incrocia per ricavare le strategie.",
+  },
+];
+
+const terms = [
+  {
+    id: "swot",
+    name: "Analisi SWOT",
+    description: "Strumento di analisi che elenca punti di forza (Strengths), punti di debolezza (Weaknesses), opportunità (Opportunities) e minacce (Threats) di un'attività.",
+  },
+  {
+    id: "tows",
+    name: "Matrice TOWS",
+    description: "Evoluzione della SWOT che incrocia fattori interni ed esterni per ricavare strategie concrete.",
+  },
+];
+
+const sources = [
+  { label: "Google Trends: andamento delle ricerche nel tempo e per zona", href: "https://trends.google.com/" },
+  { label: "Google Ads, \"Keyword Planner\"", href: "https://ads.google.com/home/tools/keyword-planner/" },
+];
+
+const toc = [
+  { id: "cos-e-swot", label: "Cos'è l'analisi SWOT?" },
+  { id: "quattro-quadranti", label: "Quali sono i quattro elementi?" },
+  { id: "come-farla", label: "Come si fa un'analisi SWOT?" },
+  { id: "esempio", label: "Un esempio pratico" },
+  { id: "dalla-swot-alle-azioni", label: "Come trasformarla in un piano d'azione?" },
+];
+---
+
+<ArticleLayout
+  title="Analisi SWOT: cos'è e come farla per la tua attività"
+  description="Cos'è l'analisi SWOT, come farla passo passo per una piccola impresa, un esempio pratico e come trasformarla in un piano d'azione con la matrice TOWS."
+  h1="Analisi SWOT: cos'è e come farla per la tua attività"
+  datePublished="2026-11-24"
+  tag="Strategia"
+  readTime="7 min"
+  summary="L'analisi SWOT elenca punti di forza, debolezze, opportunità e minacce di un'attività. Si fa in cinque passi, partendo da dati reali (clienti, concorrenti, ricerche online), e diventa utile solo quando si trasforma in azioni concrete con la matrice TOWS."
+  toc={toc}
+  faq={faq}
+  terms={terms}
+  sources={sources}
+  service={{ href: "/analisi-di-mercato-e-strategia-360", name: "Analisi di mercato e strategia 360°", cta: "Scopri l'analisi di mercato" }}
+>
+  <section aria-labelledby="cos-e-swot">
+    <h2 id="cos-e-swot">Cos'è l'analisi SWOT?</h2>
+    <p class="answer">L'<dfn id="swot">analisi SWOT</dfn> è uno strumento che elenca i punti di forza, le debolezze, le opportunità e le minacce di un'attività, per decidere dove puntare.</p>
+    <p>Il nome viene dalle iniziali inglesi: Strengths, Weaknesses, Opportunities, Threats. È semplice, si fa su un foglio, e funziona per un negozio come per un'associazione o un libero professionista.</p>
+  </section>
+
+  <section aria-labelledby="quattro-quadranti">
+    <h2 id="quattro-quadranti">Quali sono i quattro elementi?</h2>
+    <p class="answer">Due dipendono da te (forze e debolezze), due dal mercato (opportunità e minacce).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Positivi</th><th scope="col">Negativi</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Interni (dipendono da te)</th><td><strong>Forze</strong>: cosa fai meglio degli altri</td><td><strong>Debolezze</strong>: cosa ti frena</td></tr>
+          <tr><th scope="row">Esterni (dipendono dal mercato)</th><td><strong>Opportunità</strong>: tendenze e spazi da occupare</td><td><strong>Minacce</strong>: concorrenti, costi, cambiamenti</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="come-farla">
+    <h2 id="come-farla">Come si fa un'analisi SWOT?</h2>
+    <p class="answer">Raccogli dati veri, compila i quattro quadranti con frasi specifiche, poi scegli le priorità.</p>
+    <ol>
+      <li><strong>Raccogli i dati</strong>: recensioni, domande dei clienti, vendite, prezzi dei concorrenti.</li>
+      <li><strong>Guarda cosa cercano le persone</strong>: Google Trends mostra come cambiano le ricerche nel tempo e per regione; il Keyword Planner di Google Ads stima quante ricerche ci sono per una parola.</li>
+      <li><strong>Compila i quadranti</strong> con frasi specifiche e verificabili, non parole generiche.</li>
+      <li><strong>Chiedi a qualcuno di esterno</strong>: un cliente fidato o un consulente vede debolezze che da dentro sfuggono.</li>
+      <li><strong>Scegli tre priorità</strong> e trasformale in azioni con una scadenza.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="esempio">
+    <h2 id="esempio">Un esempio pratico</h2>
+    <p class="answer">Ecco una SWOT di esempio per una gelateria artigianale di Ancona (caso illustrativo).</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Forze</th><td>Ingredienti locali, ricette proprie, ottime recensioni</td></tr>
+          <tr><th scope="row">Debolezze</th><td>Nessun sito, foto vecchie su Google Maps, vendite concentrate in estate</td></tr>
+          <tr><th scope="row">Opportunità</th><td>Turisti estivi che cercano "gelateria vicino a me", richiesta di torte gelato per eventi</td></tr>
+          <tr><th scope="row">Minacce</th><td>Nuove catene in centro, aumento dei costi delle materie prime</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare">
+      <div class="compare-col">
+        <p class="compare-label">Voce generica</p>
+        <p>"Debolezza: poca visibilità."</p>
+      </div>
+      <div class="compare-col compare-col--good">
+        <p class="compare-label">Voce utile</p>
+        <p>"Debolezza: la scheda Google Maps ha 6 foto del 2019 e nessuna risposta alle recensioni."</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dalla-swot-alle-azioni">
+    <h2 id="dalla-swot-alle-azioni">Come trasformarla in un piano d'azione?</h2>
+    <p class="answer">Incrociando i quadranti con la matrice TOWS: ogni incrocio suggerisce un tipo di strategia.</p>
+    <p>La <dfn id="tows">matrice TOWS</dfn> è un'evoluzione della SWOT che incrocia fattori interni ed esterni per ricavare strategie concrete.</p>
+    <ul>
+      <li><strong>Forze + Opportunità</strong>: sfrutta i punti forti per cogliere l'occasione (es. torte gelato per eventi, promosse sul sito).</li>
+      <li><strong>Debolezze + Opportunità</strong>: correggi ciò che ti impedisce di cogliere l'occasione (es. foto nuove su Google Maps prima dell'estate).</li>
+      <li><strong>Forze + Minacce</strong>: usa i punti forti per difenderti (es. raccontare gli ingredienti locali contro le catene).</li>
+      <li><strong>Debolezze + Minacce</strong>: riduci i rischi (es. prodotti invernali per non dipendere dall'estate).</li>
+    </ul>
+    <p>Le azioni legate alla visibilità online partono quasi sempre da Google Maps: ecco <a href="/come-farsi-trovare-su-google-maps">come farsi trovare su Google Maps</a>.</p>
+  </section>
+</ArticleLayout>

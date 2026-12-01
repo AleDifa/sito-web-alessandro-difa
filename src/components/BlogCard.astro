@@ -1,0 +1,245 @@
+---
+/* Card di un articolo nella pagina blog, impaginata come un giornale.
+   Markup semantico: <article> per ogni notizia, titolo come vero heading
+   (h2 per apertura e articolo in evidenza, h3 per le altre), <time> per la data.
+   Tutta la card è cliccabile, ma il link vero è sul titolo: è il testo
+   che leggono Google, le IA e gli screen reader. */
+
+interface Props {
+  article: {
+    title: string;
+    desc: string;
+    date: string;
+    href: string;
+    tag: string;
+    image?: string;
+  };
+  /** hero = apertura · pair = coppia · split = testo a sinistra e immagine a destra
+   *  small = piccole in fila · side = colonna fissa a destra */
+  variant: 'hero' | 'pair' | 'split' | 'small' | 'side';
+}
+
+const { article: a, variant } = Astro.props;
+
+const Heading = variant === 'hero' || variant === 'side' ? 'h2' : 'h3';
+const showDesc = variant !== 'small';
+
+const fmt = new Intl.DateTimeFormat('it-IT', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Rome',
+});
+---
+
+<article class={`news news--${variant}`}>
+  <div class="news-media">
+    {a.image ? (
+      <img
+        src={a.image}
+        alt=""
+        loading={variant === 'hero' ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <span class="news-media-fallback" aria-hidden="true">{a.tag}</span>
+    )}
+  </div>
+
+  <div class="news-body">
+    <p class="news-tag">{a.tag}</p>
+    <Heading class="news-title">
+      <a href={a.href}>{a.title}</a>
+    </Heading>
+    {showDesc && <p class="news-desc">{a.desc}</p>}
+    <time class="news-date" datetime={a.date}>{fmt.format(new Date(a.date))}</time>
+  </div>
+</article>
+
+<style>
+  .news {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text);
+  }
+
+  /* Tutta la card cliccabile tramite il link del titolo */
+  .news-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .news:hover .news-title a,
+  .news-title a:focus-visible {
+    color: #60a5fa;
+  }
+  .news-title a:focus-visible { outline: none; }
+  .news:has(a:focus-visible) {
+    outline: 2px solid var(--blue, #3b82f6);
+    outline-offset: 6px;
+    border-radius: 6px;
+  }
+
+  /* ===== Immagine ===== */
+  .news-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.35), transparent 60%),
+      var(--bg-card, #131315);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  }
+  .news-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .news:hover .news-media img { transform: scale(1.04); }
+
+  /* Senza immagine: il tag dell'articolo come grafica */
+  .news-media-fallback {
+    position: absolute;
+    left: 6%;
+    bottom: 8%;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(245, 243, 238, 0.14);
+  }
+
+  /* ===== Testo ===== */
+  .news-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .news-tag {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+  }
+  .news-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition: color 0.2s ease;
+  }
+  .news-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted, rgba(245, 243, 238, 0.7));
+  }
+  .news-date {
+    font-size: 13px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+  }
+
+  /* ===== Varianti ===== */
+
+  /* Apertura: grande, a tutta larghezza (immagine bassa per non dominare lo schermo) */
+  .news--hero .news-media { aspect-ratio: 21 / 9; }
+  .news--hero .news-title { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; }
+  .news--hero .news-desc { font-size: 17px; max-width: 62ch; }
+
+  /* Testo a sinistra, immagine a destra */
+  .news--split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .news--split .news-media { order: 2; }
+  .news--split .news-body { order: 1; }
+  .news--split .news-title { font-size: clamp(22px, 2.6vw, 30px); }
+
+  /* Piccole */
+  .news--small { gap: 10px; }
+  .news--small .news-media { aspect-ratio: 4 / 3; border-radius: 8px; }
+  .news--small .news-title { font-size: 16px; line-height: 1.3; }
+  .news--small .news-media-fallback { font-size: 20px; }
+
+  /* Colonna destra */
+  .news--side .news-media { aspect-ratio: 4 / 3; }
+  .news--side .news-title { font-size: 24px; }
+
+  /* ===== Mobile: impaginazione da quotidiano =====
+     Notizie grandi (hero, split, side): titolo grande sopra, immagine sotto.
+     Notizie in lista (pair, small): testo a sinistra, miniatura a destra. */
+  @media (max-width: 640px) {
+    .news-desc { display: none; }
+
+    /* Grandi */
+    .news--hero,
+    .news--split,
+    .news--side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .news--hero .news-body,
+    .news--split .news-body,
+    .news--side .news-body { order: 1; }
+    .news--hero .news-media,
+    .news--split .news-media,
+    .news--side .news-media {
+      order: 2;
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+    }
+    .news--hero .news-title,
+    .news--split .news-title,
+    .news--side .news-title {
+      font-size: clamp(28px, 8vw, 34px);
+      line-height: 1.15;
+    }
+
+    /* In lista */
+    .news--pair,
+    .news--small {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 112px;
+      gap: 16px;
+      align-items: start;
+    }
+    .news--pair .news-body,
+    .news--small .news-body { order: 1; gap: 6px; }
+    .news--pair .news-media,
+    .news--small .news-media {
+      order: 2;
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+    }
+    .news--pair .news-title,
+    .news--small .news-title {
+      font-size: 19px;
+      line-height: 1.3;
+    }
+    .news--pair .news-media-fallback,
+    .news--small .news-media-fallback { font-size: 14px; }
+
+    .news-tag { font-size: 11px; letter-spacing: 0.08em; }
+    .news-date { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .news-media img, .news-title { transition: none; }
+  }
+</style>

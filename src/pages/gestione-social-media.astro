@@ -3,19 +3,26 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema } from '../lib/schema';
 
-const nome = "Alessandro Di Fa";
 const citta = "Ancona";
-
-const siteUrl = Astro.site?.origin ?? "";
-const pageUrl = `${siteUrl}/social-media/`;
 
 // SEO: title ~60 caratteri, description ~155 caratteri
 const seoTitle = `Gestione Social Media | Instagram, Facebook, LinkedIn`;
 const seoDescription = `Gestione social media ad ${citta}: strategia, piano editoriale e testi per Instagram, Facebook e LinkedIn. Più visibilità e clienti per la tua attività.`;
+const path = '/gestione-social-media';
 
 const tags = ["Social Media", "Analytics", "Performance"];
 
+// Articolo del blog collegato a questo servizio
+const article = {
+  href: '/come-gestire-i-social-aziendali',
+  title: "Come gestire i social di un'azienda",
+  desc: "Quali canali scegliere, come fare un piano editoriale, cosa pubblicare e come misurare i risultati.",
+};
+
+// FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
 const faq = [
   {
     q: "Quali social gestisci?",
@@ -26,50 +33,41 @@ const faq = [
     a: "No: strategia, piano editoriale e testi li curo io. Ti chiedo solo approvazione e materiale fotografico quando serve.",
   },
   {
+    q: "Cos'è il piano editoriale?",
+    a: "Il <dfn id=\"piano-editoriale\">piano editoriale</dfn> è il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo. Lo preparo ogni mese e te lo faccio approvare prima della pubblicazione.",
+  },
+  {
+    q: "Quante volte a settimana pubblichi?",
+    a: "Dipende dall'attività e dai canali: conta la costanza più della quantità. Ne parlo in <a href=\"/come-gestire-i-social-aziendali\">come gestire i social di un'azienda</a>.",
+  },
+  {
     q: `Lavori solo ad ${citta}?`,
     a: `Ho base ad ${citta}, ma seguo clienti anche da remoto.`,
   },
 ];
 
-// Dati strutturati: Service + FAQPage + Breadcrumb
+/* SCHEMA / JSON-LD: Service (subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
+   Il Layout lo unisce allo schema globale: provider = la stessa attività (#business) del resto del sito. */
 const schema = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Gestione Social Media",
-    serviceType: "Social media management",
-    url: pageUrl,
+  serviceSchema({
+    path,
+    name: "Gestione social media",
     description: seoDescription,
-    provider: {
-      "@type": "Person",
-      name: nome,
-      address: { "@type": "PostalAddress", addressLocality: citta, addressRegion: "Marche", addressCountry: "IT" },
-    },
-    areaServed: { "@type": "City", name: citta },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name: "Servizi", item: `${siteUrl}/servizi` },
-      { "@type": "ListItem", position: 3, name: "Gestione Social Media", item: pageUrl },
-    ],
-  },
+    serviceType: "Gestione social media",
+    article: article.href,
+  }),
+  faqSchema(faq, path),
+  ...termsSchema([
+    { id: "piano-editoriale", name: "Piano editoriale", description: "Calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo." },
+  ], path, "Glossario: gestione social media"),
+  breadcrumbSchema([
+    { name: "Servizi", path: "/servizi" },
+    { name: "Gestione social media", path },
+  ]),
 ];
 ---
 
-<Layout title={seoTitle} description={seoDescription}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
 
   <Navbar />
 
@@ -108,11 +106,14 @@ const schema = [
         {faq.map((f) => (
           <details class="faq">
             <summary><h3>{f.q}</h3></summary>
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </details>
         ))}
       </div>
     </section>
+
+    <!-- Articolo collegato (MARKUP SEMANTICO: <aside>) -->
+    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
     <!-- CTA -->
     <section class="section" aria-labelledby="titolo-cta">
@@ -127,9 +128,7 @@ const schema = [
       </div>
     </section>
 
-    <div id="contatti">
-      <Contact />
-    </div>
+    <Contact />
   </main>
 
   <Footer />

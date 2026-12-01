@@ -5,7 +5,7 @@ import './ScrollReveal.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt }) => {
+const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, children }) => {
   const wrapperRef = useRef(null);
 
   const defaultLines = [
@@ -65,6 +65,16 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt }) => 
       if (card && startLine) {
         const startAt = allChars.indexOf(startLine) * STAGGER;
         tl.to(card, { rotationY: 180, duration: 1.4, ease: 'power2.inOut' }, startAt);
+      }
+
+      // Contenuto extra (es. la risposta sulla GEO): compare dopo l'ultima riga
+      const after = wrapperRef.current.querySelector('.reveal-after');
+      if (after) {
+        tl.fromTo(
+          after,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 1.2, ease: 'power1.out' }
+        );
       }
 
       tl.to({}, { duration: 1 }); // pausa finale a testo completo
@@ -131,13 +141,15 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt }) => 
                 <>
                   {' '}
                   <span className="reveal-leaf">
+                    {leafAlt && <span className="sr-only">{leafAlt}</span>}
                     <span className="reveal-leaf__card">
-                      <img className="reveal-leaf__face" src={leafSrc} alt={leafAlt || ''} />
+                      <img className="reveal-leaf__face" src={leafSrc} alt="" aria-hidden="true" />
                       {leafBackSrc && (
                         <img
                           className="reveal-leaf__face reveal-leaf__face--back"
                           src={leafBackSrc}
-                          alt={leafBackAlt || ''}
+                          alt=""
+                          aria-hidden="true"
                         />
                       )}
                     </span>
@@ -147,6 +159,7 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt }) => 
             </Tag>
           );
         })}
+        {children && <div className="reveal-after">{children}</div>}
       </div>
     </div>
   );

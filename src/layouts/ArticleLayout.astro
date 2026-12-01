@@ -1,0 +1,454 @@
+---
+/* =====================================================================
+   LAYOUT ARTICOLO DEL BLOG
+   ---------------------------------------------------------------------
+   Ogni articolo passa i suoi dati (titolo, FAQ, termini, fonti, servizio
+   collegato) e scrive solo il contenuto nello <slot />.
+
+   MARKUP SEMANTICO (HTML): <article> l'articolo · <nav> breadcrumb e
+   indice · <header> con <h1> unico, autore e <time> · <section> + <h2>
+   per ogni domanda · <details> per le FAQ · <aside> per il servizio
+   collegato. Nel contenuto: <dfn> per i termini definiti, <ol>/<ul>
+   per gli elenchi, <table> per i confronti.
+
+   SCHEMA / JSON-LD: BlogPosting (about → servizio collegato e termini
+   definiti) + DefinedTerm + FAQPage + BreadcrumbList. Ogni nodo
+   descrive contenuti visibili nella pagina.
+   ===================================================================== */
+import Layout from './Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+import {
+  SITE, IDS, pageUrl, faqSchema, breadcrumbSchema, termsSchema,
+  type Faq, type Term,
+} from '../lib/schema';
+
+interface Props {
+  /** Title SEO (~55-60 caratteri) */
+  title: string;
+  /** Meta description (~150-160 caratteri) */
+  description: string;
+  h1: string;
+  datePublished: string;
+  dateModified?: string;
+  tag: string;
+  readTime: string;
+  /** Risposta breve in cima ("In breve") */
+  summary: string;
+  /** Immagine principale (facoltativa), mostrata sotto il titolo */
+  image?: { src: string; alt: string };
+  /** Indice: id degli <h2> del contenuto */
+  toc?: { id: string; label: string }[];
+  faq?: Faq[];
+  /** Termini definiti nel testo con <dfn id="..."> */
+  terms?: Term[];
+  sources?: { label: string; href: string }[];
+  /** Pagina servizio collegata (cluster servizio ↔ articolo) */
+  service: { href: string; name: string; cta: string };
+}
+
+const {
+  title, description, h1, datePublished, dateModified = datePublished,
+  tag, readTime, summary, image, toc = [], faq = [], terms = [], sources = [], service,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const url = pageUrl(path);
+
+const fmt = new Intl.DateTimeFormat('it-IT', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome',
+});
+
+const schema: Record<string, unknown>[] = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#articolo`,
+    headline: h1,
+    description,
+    datePublished,
+    dateModified,
+    inLanguage: 'it-IT',
+    mainEntityOfPage: url,
+    image: `${SITE}${image?.src ?? '/img/foto-profilo-alessandro-difa.webp'}`,
+    author: { '@id': IDS.person },
+    publisher: { '@id': IDS.business },
+    isPartOf: { '@id': `${SITE}/blog#blog` },
+    about: [
+      { '@id': `${pageUrl(service.href)}#servizio` },
+      ...terms.map((t) => ({ '@id': `${url}#${t.id}` })),
+    ],
+    ...(sources.length && { citation: sources.map((s) => s.href) }),
+  },
+  ...(terms.length ? termsSchema(terms, path, `Glossario: ${h1}`) : []),
+  ...(faq.length ? [faqSchema(faq, path)] : []),
+  breadcrumbSchema([
+    { name: 'Blog', path: '/blog' },
+    { name: h1, path },
+  ]),
+];
+---
+
+<Layout title={title} description={description} schema={schema} ogType="article"
+  image={image ? `${SITE}${image.src}` : undefined}>
+  <Navbar />
+
+  <main>
+    <article class="post">
+      <nav class="crumbs" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+      </nav>
+
+      <header class="post-head">
+        <span class="post-tag">{tag}</span>
+        <h1 class="post-title">{h1}</h1>
+        <p class="post-meta">
+          Di <a href="/chi-sono" rel="author">Alessandro DiFa</a>
+          <span aria-hidden="true">·</span>
+          Pubblicato il <time datetime={datePublished}>{fmt.format(new Date(datePublished))}</time>
+          {dateModified !== datePublished && (
+            <>
+              <span aria-hidden="true">·</span>
+              Aggiornato il <time datetime={dateModified}>{fmt.format(new Date(dateModified))}</time>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          Lettura: {readTime}
+        </p>
+      </header>
+
+      {image && (
+        <figure class="post-image">
+          <img src={image.src} alt={image.alt} loading="eager" fetchpriority="high" decoding="async" />
+        </figure>
+      )}
+
+      <div class="summary">
+        <p class="summary-label">In breve</p>
+        <p>{summary}</p>
+      </div>
+
+      {toc.length > 0 && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc-title" id="toc-title">In questa guida</p>
+          <ol>
+            {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+          </ol>
+        </nav>
+      )}
+
+      <div class="content">
+        <slot />
+      </div>
+
+      {faq.length > 0 && (
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Domande frequenti</h2>
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
+        </section>
+      )}
+
+      {sources.length > 0 && (
+        <section class="sources" aria-labelledby="fonti-title">
+          <h2 id="fonti-title">Fonti</h2>
+          <ol>
+            {sources.map((s) => (
+              <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <!-- Collegamento articolo → pagina servizio (Schema: BlogPosting.about) -->
+      <aside class="cta" aria-label="Servizio collegato">
+        <p class="cta-kicker">Il servizio</p>
+        <p class="cta-text">{service.name}</p>
+        <a class="cta-btn" href={service.href}>{service.cta}</a>
+      </aside>
+
+      <p class="back"><a href="/blog">← Tutti gli articoli del blog</a></p>
+    </article>
+
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>
+
+<!-- Stili globali ma tutti sotto .post: valgono anche per il contenuto dello <slot /> -->
+<style is:global>
+  .post {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(110px, 14vh, 150px) 20px 80px;
+    color: var(--text, #f5f3ee);
+  }
+
+  /* Breadcrumb */
+  .post .crumbs {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+    margin-bottom: 28px;
+  }
+  .post .crumbs a { color: inherit; text-decoration: none; }
+  .post .crumbs a:hover { color: #60a5fa; }
+
+  /* Intestazione */
+  .post .post-tag {
+    display: inline-block;
+    font-size: 13px;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .post .post-title {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .post .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+    margin: 0 0 36px;
+  }
+  .post .post-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .post .post-image {
+    margin: 0 0 36px;
+    border-radius: var(--radius, 14px);
+    overflow: hidden;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  }
+  .post .post-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* In breve */
+  .post .summary {
+    padding: 22px 24px;
+    border-left: 3px solid #3b82f6;
+    border-radius: 0 var(--radius, 14px) var(--radius, 14px) 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(167, 139, 250, 0.08));
+    margin-bottom: 28px;
+  }
+  .post .summary-label,
+  .post .toc-title,
+  .post .cta-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin: 0 0 8px;
+  }
+  .post .summary p:last-child { margin: 0; font-size: 17px; line-height: 1.7; }
+
+  /* Indice */
+  .post .toc {
+    padding: 20px 24px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+    background: var(--bg-card, #131315);
+    margin-bottom: 8px;
+  }
+  .post .toc ol { margin: 0; padding-left: 20px; columns: 2 260px; column-gap: 32px; }
+  .post .toc li { font-size: 15px; line-height: 1.5; margin-bottom: 6px; break-inside: avoid; }
+  .post .toc a { color: var(--text, #f5f3ee); opacity: 0.85; text-decoration: none; }
+  .post .toc a:hover { color: #60a5fa; opacity: 1; }
+
+  /* Contenuto */
+  .post .content [id],
+  .post .faq [id] { scroll-margin-top: 100px; }
+  .post .content h2 {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+    margin: 48px 0 14px;
+  }
+  .post .content h3 {
+    font-family: var(--font-display, sans-serif);
+    font-size: 19px;
+    margin: 28px 0 10px;
+  }
+  .post .content p,
+  .post .content li {
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: var(--text, #f5f3ee);
+    opacity: 0.88;
+  }
+  .post .content p { margin: 0 0 18px; }
+  .post .content .answer { font-size: 18px; opacity: 1; }
+  .post .content ul,
+  .post .content ol { padding-left: 22px; margin: 0 0 22px; }
+  .post .content li { margin-bottom: 8px; }
+  .post .content li::marker { color: #60a5fa; }
+  .post .content strong { color: #fff; }
+  .post .content a { color: #60a5fa; text-underline-offset: 3px; }
+  .post dfn { font-style: normal; font-weight: 700; color: #fff; }
+  .post abbr { text-decoration: none; }
+
+  .post .content pre {
+    background: var(--bg-card, #131315);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: 10px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+  }
+  .post .content code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  /* Tabelle */
+  .post .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 26px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+  }
+  .post table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .post th,
+  .post td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    vertical-align: top;
+  }
+  .post thead th { background: rgba(59, 130, 246, 0.12); font-weight: 700; }
+  .post tbody th { font-weight: 700; color: #60a5fa; }
+  .post tr:last-child td,
+  .post tr:last-child th { border-bottom: none; }
+
+  /* Box consiglio */
+  .post .tip {
+    padding: 16px 20px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: var(--radius, 14px);
+    background: rgba(96, 165, 250, 0.06);
+    margin: 0 0 22px;
+  }
+  .post .tip p:last-child { margin: 0; }
+
+  /* Confronto prima / dopo */
+  .post .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 22px; }
+  .post .compare-col {
+    padding: 16px 18px;
+    border-radius: var(--radius, 14px);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    background: var(--bg-card, #131315);
+  }
+  .post .compare-col--good { border-color: rgba(96, 165, 250, 0.4); }
+  .post .compare-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    opacity: 0.6;
+  }
+  .post .compare-col--good .compare-label { color: #60a5fa; opacity: 1; }
+  .post .compare-col p:last-child { margin: 0; }
+
+  /* FAQ */
+  .post .faq { margin-top: 56px; }
+  .post .faq h2,
+  .post .sources h2 {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(22px, 3vw, 28px);
+    margin: 0 0 18px;
+  }
+  .post .faq details {
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+    background: var(--bg-card, #131315);
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+  }
+  .post .faq details[open] { border-color: rgba(96, 165, 250, 0.4); }
+  .post .faq summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .post .faq summary::-webkit-details-marker { display: none; }
+  .post .faq summary::after { content: "+"; color: #60a5fa; font-size: 20px; line-height: 1; }
+  .post .faq details[open] summary::after { content: "−"; }
+  .post .faq details p { margin: 0; padding: 0 20px 18px; line-height: 1.7; opacity: 0.85; }
+  .post .faq a { color: #60a5fa; }
+
+  /* Fonti */
+  .post .sources { margin-top: 48px; }
+  .post .sources h2 { font-size: clamp(20px, 2.6vw, 24px); margin-bottom: 12px; }
+  .post .sources ol { padding-left: 22px; margin: 0; }
+  .post .sources li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+  }
+  .post .sources a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .post .sources a:hover { color: #60a5fa; }
+
+  /* Servizio collegato */
+  .post .cta {
+    margin-top: 56px;
+    padding: 34px 24px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(0, 102, 232, 0.25), rgba(167, 139, 250, 0.15));
+    border: 1px solid rgba(96, 165, 250, 0.3);
+  }
+  .post .cta-text {
+    font-family: var(--font-display, sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .post .cta-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 999px;
+    background: #0066e8;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .post .cta-btn:hover { background: #0052ba; transform: translateY(-1px); }
+
+  .post .back { margin-top: 36px; font-size: 15px; }
+  .post .back a { color: var(--text-muted, rgba(245, 243, 238, 0.6)); text-decoration: none; }
+  .post .back a:hover { color: #60a5fa; }
+
+  @media (max-width: 600px) {
+    .post .compare { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post .cta-btn, .post .faq details { transition: none; }
+  }
+</style>

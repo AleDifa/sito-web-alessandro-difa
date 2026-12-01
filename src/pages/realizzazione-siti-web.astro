@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema } from '../lib/schema';
 
 const contactHref = '/#contatti';
 
@@ -64,8 +66,12 @@ const faqs = [
     a: 'Dipende dal pacchetto e dai contenuti disponibili: un sito leggero richiede in genere poche settimane, un e-commerce qualche settimana in più. Ti do una stima precisa dopo la consulenza.',
   },
   {
+    q: 'Quanto costa un sito web?',
+    a: 'Dipende dal tipo di sito: un sito leggero parte da 400€, un sito professionale da 1.300€, un negozio online da 1.500€. Cosa incide sul prezzo lo spiego in <a href="/quanto-costa-un-sito-web">quanto costa un sito web</a>.',
+  },
+  {
     q: 'Cosa significa ottimizzare il sito per le intelligenze artificiali?',
-    a: 'Significa strutturare testi e codice in modo che il tuo sito venga compreso e citato da assistenti come ChatGPT e Gemini, oltre che posizionato su Google.',
+    a: "Significa fare <dfn id=\"geo\">GEO</dfn> (Generative Engine Optimization): strutturare testi e codice perché il sito venga compreso e citato da assistenti come ChatGPT e Gemini, oltre che posizionato su Google. Approfondisci in <a href=\"/come-apparire-su-chatgpt\">cos'è la GEO</a>.",
   },
   {
     q: 'Posso aggiornare il sito da solo?',
@@ -76,12 +82,38 @@ const faqs = [
     a: 'I prezzi indicati sono di partenza: il preventivo finale dipende dalle funzionalità richieste e viene concordato prima di iniziare.',
   },
 ];
+
+const seoTitle = "Creazione siti web: pacchetti e prezzi | Alessandro DiFa";
+const seoDescription = "Siti web su misura, e-commerce e landing page: scegli il pacchetto più adatto, con SEO per Google e assistenti IA.";
+const path = '/realizzazione-siti-web';
+
+// Articolo del blog collegato a questo servizio
+const article = {
+  href: '/quanto-costa-un-sito-web',
+  title: 'Quanto costa un sito web?',
+  desc: 'Prezzi reali, cosa incide sul costo e come evitare di spendere male.',
+};
+
+/* SCHEMA / JSON-LD: Service (subjectOf → articolo) + FAQPage + DefinedTerm (GEO) + Breadcrumb.
+   Descrive i contenuti visibili: pacchetti, FAQ e il termine GEO definito con <dfn>. */
+const schema = [
+  serviceSchema({
+    path,
+    name: 'Realizzazione siti web',
+    description: seoDescription,
+    serviceType: 'Realizzazione siti web',
+    article: article.href,
+  }),
+  faqSchema(faqs, path),
+  ...termsSchema([{ id: 'geo', name: 'GEO (Generative Engine Optimization)', description: 'Ottimizzazione di testi e codice perché un sito venga compreso e citato dagli assistenti di intelligenza artificiale come ChatGPT e Gemini.' }], path, 'Glossario: realizzazione siti web'),
+  breadcrumbSchema([
+    { name: 'Servizi', path: '/servizi' },
+    { name: 'Realizzazione siti web', path },
+  ]),
+];
 ---
 
-<Layout
-  title="Creazione siti web: pacchetti e prezzi | Alessandro DiFa"
-  description="Siti web su misura, e-commerce e landing page: scegli il pacchetto più adatto, con SEO per Google e assistenti IA."
->
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
 <Navbar />
 <main>
 
@@ -157,12 +189,15 @@ const faqs = [
         {faqs.map((f) => (
           <details class="faq-item">
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </details>
         ))}
       </div>
     </div>
   </section>
+
+  <!-- Articolo collegato (MARKUP SEMANTICO: <aside>) -->
+  <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   <div class="cta-wrap">
     <a class="cta-main" href="https://wa.me/393924588449" target="_blank" rel="noopener noreferrer">

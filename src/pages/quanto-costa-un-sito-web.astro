@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
 
 const authorName = "Alessandro DiFa";
 
@@ -202,6 +203,15 @@ const jsonLd = [
         ))}
       </div>
     </div>
+
+    <!-- Collegamento articolo → pagina servizio -->
+    <RelatedArticle
+      href="/realizzazione-siti-web"
+      title="Realizzazione siti web: pacchetti e prezzi"
+      desc="Scopri i pacchetti, da Sito Leggero a Negozio online, con SEO per Google e assistenti IA."
+      label="Il servizio"
+      more="Scopri il servizio →"
+    />
   </article>
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

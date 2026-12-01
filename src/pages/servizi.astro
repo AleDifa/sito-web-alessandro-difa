@@ -3,6 +3,7 @@ import FluidBackground from '../components/FluidBackground.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { IDS, pageUrl, toPlainText, breadcrumbSchema } from '../lib/schema';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Servizi di web design e marketing ad Ancona | Alessandro DiFa";
@@ -54,9 +55,59 @@ const services = [
     link: '/analisi-dati-powerbi'
   },
 ];
+
+/* =====================================================================
+   SCHEMA / JSON-LD (dati invisibili per Google e le IA)
+   ---------------------------------------------------------------------
+   - CollectionPage: questa pagina, che raccoglie tutti i servizi.
+   - OfferCatalog: il catalogo dei servizi offerti dall'attività
+     (#business, definita in Layout.astro), nello stesso ordine e con gli
+     stessi titoli e descrizioni delle card visibili qui sotto.
+   - Ogni voce punta con @id al nodo Service della pagina di dettaglio
+     (es. /realizzazione-siti-web#servizio), così le pagine si collegano.
+   L'array `services` alimenta sia le card sia lo schema: restano allineati.
+   ===================================================================== */
+const path = '/servizi';
+const catalogId = `${pageUrl(path)}#catalogo`;
+
+const schema = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${pageUrl(path)}#pagina`,
+    url: pageUrl(path),
+    name: seoTitle,
+    description: seoDescription,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": IDS.website },
+    about: { "@id": IDS.business },
+    mainEntity: { "@id": catalogId },
+  },
+  {
+    "@type": "OfferCatalog",
+    "@id": catalogId,
+    name: "Servizi di web design e marketing ad Ancona",
+    numberOfItems: services.length,
+    itemListElement: services.map((s, i) => ({
+      "@type": "Offer",
+      position: i + 1,
+      url: pageUrl(s.link),
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${pageUrl(s.link)}#servizio`,
+        name: s.title,
+        description: toPlainText(s.desc),
+        url: pageUrl(s.link),
+        provider: { "@id": IDS.business },
+      },
+    })),
+  },
+  // Collega il catalogo all'attività: "questa attività offre questi servizi"
+  { "@id": IDS.business, hasOfferCatalog: { "@id": catalogId } },
+  breadcrumbSchema([{ name: "Servizi", path }]),
+];
 ---
 
-<Layout title={seoTitle} description={seoDescription}>
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
   <main>

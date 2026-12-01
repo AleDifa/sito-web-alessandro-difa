@@ -5,13 +5,28 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
 // ===== Dati dell'articolo =====
-const title = "Come apparire nelle risposte di ChatGPT: guida alla GEO";
-const description = "Come far citare la tua attività da ChatGPT e dalle altre IA: basi SEO, contenuti chiari, dati strutturati, Bing e autorevolezza online.";
-const h1 = "Come apparire nelle risposte di ChatGPT";
-const date = "2026-08-18";
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const title = "Cos'è la GEO e come apparire su ChatGPT: guida pratica";
+const description = "Cos'è la GEO, cosa cambia rispetto a SEO e AEO e come ottimizzare il sito per ChatGPT, Gemini e Perplexity: azioni concrete, esempi e fonti.";
+const h1 = "Cos'è la GEO e come apparire nelle risposte di ChatGPT";
+const datePublished = "2026-08-18";
+const dateModified = "2026-12-01";
 const tag = "AI";
-const readTime = "5 min";
-const summary = "Quando cerca sul web, ChatGPT cita siti ben indicizzati, chiari e autorevoli. Per comparire servono le basi SEO, pagine che rispondono a domande precise, dati strutturati, una buona presenza su Bing e menzioni della tua attività su altri siti affidabili. Questo lavoro si chiama GEO (Generative Engine Optimization).";
+const readTime = "8 min";
+const summary = "La GEO (Generative Engine Optimization) è il lavoro che rende un sito facile da trovare, capire e citare per le intelligenze artificiali come ChatGPT, Gemini e Perplexity. Si basa sulla SEO e aggiunge risposte dirette, definizioni chiare, dati strutturati, fonti verificabili e menzioni della tua attività su altri siti affidabili.";
+
+// Indice: ogni voce punta all'id di un H2 dell'articolo
+const toc = [
+  { id: "cos-e-la-geo", label: "Cos'è la GEO?" },
+  { id: "geo-aeo-seo", label: "Che differenza c'è tra GEO, AEO e SEO?" },
+  { id: "perche-serve", label: "Perché serve la GEO?" },
+  { id: "come-sceglie-le-fonti", label: "Come sceglie le fonti ChatGPT?" },
+  { id: "come-ottimizzare", label: "Come ottimizzare un sito per la ricerca AI?" },
+  { id: "funziona-davvero", label: "La GEO funziona davvero?" },
+  { id: "esempio", label: "Un esempio pratico" },
+  { id: "come-verificare", label: "Come verificare se le IA ti citano?" },
+  { id: "faq-title", label: "Domande frequenti" },
+];
 
 const faq = [
   {
@@ -20,11 +35,57 @@ const faq = [
   },
   {
     q: "Posso pagare per essere citato da ChatGPT?",
-    a: "No. Le fonti citate nelle risposte dipendono dalla qualità, dalla chiarezza e dall'autorevolezza dei contenuti.",
+    a: "No. Le fonti citate nelle risposte dipendono dalla qualità, dalla chiarezza e dall'autorevolezza dei contenuti, non da un pagamento.",
   },
   {
     q: "Vale anche per Gemini, Perplexity e Copilot?",
     a: "Sì. I principi sono gli stessi: contenuti chiari, sito accessibile ai crawler, dati strutturati e menzioni su fonti affidabili.",
+  },
+  {
+    q: "Quanto tempo serve per vedere risultati?",
+    a: "Di solito alcune settimane o qualche mese: i motori di ricerca e i crawler delle IA devono prima rileggere le pagine aggiornate, e l'autorevolezza esterna (recensioni, citazioni) cresce con il tempo.",
+  },
+  {
+    q: "Se blocco GPTBot sparisco da ChatGPT?",
+    a: "Non necessariamente. GPTBot serve all'addestramento dei modelli; per comparire nelle ricerche di ChatGPT conta OAI-SearchBot. Puoi bloccare il primo e lasciare attivo il secondo.",
+  },
+];
+
+// Termini definiti nell'articolo (markup <dfn> + schema DefinedTerm)
+const terms = [
+  {
+    id: "geo",
+    name: "GEO (Generative Engine Optimization)",
+    description: "Insieme di attività che aiutano un sito a essere trovato, capito e citato dagli assistenti di intelligenza artificiale come ChatGPT, Gemini e Perplexity.",
+  },
+  {
+    id: "aeo",
+    name: "AEO (Answer Engine Optimization)",
+    description: "Ottimizzazione dei contenuti perché un motore di risposta (assistente vocale, IA o box di risposta di Google) li usi come risposta diretta a una domanda.",
+  },
+];
+
+// Fonti citate nell'articolo
+const sources = [
+  {
+    label: "Aggarwal et al., \"GEO: Generative Engine Optimization\", KDD 2024",
+    href: "https://arxiv.org/abs/2311.09735",
+  },
+  {
+    label: "OpenAI, \"Overview of OpenAI Crawlers\"",
+    href: "https://platform.openai.com/docs/bots",
+  },
+  {
+    label: "Google Search Central, \"AI features and your website\"",
+    href: "https://developers.google.com/search/docs/appearance/ai-features",
+  },
+  {
+    label: "Bing Webmaster Tools",
+    href: "https://www.bing.com/webmasters",
+  },
+  {
+    label: "Schema.org, DefinedTerm",
+    href: "https://schema.org/DefinedTerm",
   },
 ];
 
@@ -41,30 +102,47 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
   timeZone: 'Europe/Rome',
 });
 
+// Nodi schema della pagina: il Layout li unisce allo schema globale in un unico @graph,
+// così autore ed editore puntano alle stesse entità (#alessandro, #business) del resto del sito.
+const termSetId = `${url}#glossario`;
+
 const schema: Record<string, unknown>[] = [
   {
-    "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url}#articolo`,
     headline: h1,
     description,
-    datePublished: date,
-    dateModified: date,
+    datePublished,
+    dateModified,
     inLanguage: "it-IT",
     mainEntityOfPage: url,
     image: `${SITE}/img/foto-profilo-alessandro-difa.webp`,
-    author: {
-      "@type": "Person",
-      name: "Alessandro DiFa",
-      url: `${SITE}/chi-sono`,
-    },
-    publisher: {
-      "@type": "Person",
-      name: "Alessandro DiFa",
-      url: SITE,
-    },
+    author: { "@id": `${SITE}/#alessandro` },
+    publisher: { "@id": `${SITE}/#business` },
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: terms.map((t) => ({ "@id": `${url}#${t.id}` })),
+    mentions: [
+      { "@type": "SoftwareApplication", name: "ChatGPT" },
+      { "@type": "SoftwareApplication", name: "Gemini" },
+      { "@type": "SoftwareApplication", name: "Perplexity" },
+    ],
+    citation: sources.map((s) => s.href),
   },
   {
-    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": termSetId,
+    name: "Glossario GEO e ricerca con l'IA",
+    hasDefinedTerm: terms.map((t) => ({ "@id": `${url}#${t.id}` })),
+  },
+  ...terms.map((t) => ({
+    "@type": "DefinedTerm",
+    "@id": `${url}#${t.id}`,
+    name: t.name,
+    description: t.description,
+    url: `${url}#${t.id === "geo" ? "cos-e-la-geo" : "geo-aeo-seo"}`,
+    inDefinedTermSet: { "@id": termSetId },
+  })),
+  {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE },
@@ -76,7 +154,6 @@ const schema: Record<string, unknown>[] = [
 
 if (faq.length) {
   schema.push({
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faq.map((f) => ({
       "@type": "Question",
@@ -87,9 +164,7 @@ if (faq.length) {
 }
 ---
 
-<Layout title={title} description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
+<Layout title={title} description={description} schema={schema} ogType="article">
   <Navbar />
 
   <main>
@@ -104,9 +179,11 @@ if (faq.length) {
         <span class="post-tag">{tag}</span>
         <h1 class="post-title">{h1}</h1>
         <p class="post-meta">
-          Di <a href="/chi-sono">Alessandro DiFa</a>
+          Di <a href="/chi-sono" rel="author">Alessandro DiFa</a>
           <span aria-hidden="true">·</span>
-          <time datetime={date}>{fmt.format(new Date(date))}</time>
+          Pubblicato il <time datetime={datePublished}>{fmt.format(new Date(datePublished))}</time>
+          <span aria-hidden="true">·</span>
+          Aggiornato il <time datetime={dateModified}>{fmt.format(new Date(dateModified))}</time>
           <span aria-hidden="true">·</span>
           Lettura: {readTime}
         </p>
@@ -117,35 +194,117 @@ if (faq.length) {
         <p>{summary}</p>
       </div>
 
+      <nav class="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">In questa guida</p>
+        <ol>
+          {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+        </ol>
+      </nav>
+
       <div class="content">
-          <h2>Cos'è la GEO</h2>
-          <p>La <strong>GEO (Generative Engine Optimization)</strong> è l'insieme di attività che aiutano un sito a essere trovato, capito e citato dagli assistenti IA come ChatGPT, Gemini e Perplexity. Si parla anche di <strong>AEO</strong> (Answer Engine Optimization).</p>
+        <section aria-labelledby="cos-e-la-geo">
+          <h2 id="cos-e-la-geo">Cos'è la GEO?</h2>
+          <p class="answer" id="geo">
+            La <dfn><abbr title="Generative Engine Optimization">GEO</abbr></dfn> (Generative Engine Optimization) è l'insieme di attività che aiutano un sito a essere <strong>trovato, capito e citato</strong> dagli assistenti di intelligenza artificiale come ChatGPT, Gemini e Perplexity.
+          </p>
+          <p>Il termine nasce da uno studio accademico del 2023, presentato alla conferenza KDD nel 2024, che per primo ha misurato come cambia la visibilità di un sito nelle risposte generate dalle IA.</p>
+        </section>
 
-          <h2>Come ChatGPT trova le informazioni</h2>
-          <p>ChatGPT risponde in due modi: con ciò che ha imparato durante l'addestramento, oppure cercando sul web in tempo reale. Quando cerca, usa il proprio crawler e si appoggia anche a indici di ricerca esterni come Bing, poi cita le fonti più chiare e affidabili.</p>
+        <section aria-labelledby="geo-aeo-seo">
+          <h2 id="geo-aeo-seo">Che differenza c'è tra GEO, AEO e SEO?</h2>
+          <p class="answer" id="aeo">
+            La <dfn><abbr title="Answer Engine Optimization">AEO</abbr></dfn> (Answer Engine Optimization) è l'ottimizzazione dei contenuti perché un motore di risposta li usi come risposta diretta a una domanda. GEO e AEO sono quasi sinonimi: entrambe partono dalla SEO.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">Obiettivo</th><th scope="col">Dove compari</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">SEO</th><td>Posizionarsi tra i primi risultati</td><td>Google, Bing</td></tr>
+                <tr><th scope="row">AEO</th><td>Essere la risposta diretta a una domanda</td><td>Box di risposta, assistenti vocali, IA</td></tr>
+                <tr><th scope="row">GEO</th><td>Essere citati come fonte nelle risposte generate</td><td>ChatGPT, Gemini, Perplexity, AI Overview di Google</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-          <h2>6 azioni concrete</h2>
-          <ol>
-            <li>
-              <strong>Non bloccare i crawler delle IA.</strong> Controlla il file <code>robots.txt</code> e lascia accesso al crawler di ricerca di OpenAI:
-            </li>
-          </ol>
+        <section aria-labelledby="perche-serve">
+          <h2 id="perche-serve">Perché serve la GEO?</h2>
+          <p class="answer">Perché sempre più persone chiedono consiglio a un'IA invece di scorrere i risultati di Google, e l'IA di solito nomina solo poche attività.</p>
+          <p>Se chiedi "chi realizza siti web ad Ancona?", ChatGPT non mostra dieci link: risponde con qualche nome e cita le fonti da cui li ha presi. Se il tuo sito non è tra quelle fonti, per quella persona non esisti.</p>
+        </section>
+
+        <section aria-labelledby="come-sceglie-le-fonti">
+          <h2 id="come-sceglie-le-fonti">Come sceglie le fonti ChatGPT?</h2>
+          <p class="answer">ChatGPT risponde con ciò che ha imparato durante l'addestramento oppure cercando sul web in tempo reale. Quando cerca, cita le pagine più chiare, pertinenti e affidabili.</p>
+          <p>Per la ricerca usa il proprio crawler, <code>OAI-SearchBot</code>, e si appoggia anche a indici di ricerca esterni come Bing. Per questo un sito che Google conosce bene ma Bing no rischia di restare fuori.</p>
+        </section>
+
+        <section aria-labelledby="come-ottimizzare">
+          <h2 id="come-ottimizzare">Come ottimizzare un sito per la ricerca AI?</h2>
+          <p class="answer">Rendi il sito accessibile ai crawler, rispondi alle domande in modo diretto, definisci i concetti, aggiungi dati strutturati e fonti, e fatti citare da altri siti.</p>
+
+          <h3>1. Non bloccare i crawler delle IA</h3>
+          <p>Controlla il file <code>robots.txt</code> e lascia accesso al crawler di ricerca di OpenAI. Se vuoi, puoi bloccare quello usato per l'addestramento (<code>GPTBot</code>) senza perdere visibilità nelle ricerche.</p>
           <pre><code>User-agent: OAI-SearchBot
 Allow: /</code></pre>
-          <ol start="2">
-            <li><strong>Registra il sito su Bing Webmaster Tools.</strong> È gratuito, simile a Google Search Console, e aiuta a essere indicizzati anche fuori da Google.</li>
-            <li><strong>Rispondi subito, poi approfondisci.</strong> Metti la risposta breve all'inizio della pagina, come il box "In breve" di questo articolo. Le IA estraggono volentieri risposte dirette.</li>
-            <li><strong>Usa i dati strutturati.</strong> Il markup schema.org (attività, servizi, FAQ, articoli) aiuta le macchine a capire chi sei e cosa offri.</li>
-            <li><strong>Fatti citare altrove.</strong> Recensioni, directory di settore, articoli su siti locali, profili social: più fonti parlano di te, più sei autorevole.</li>
-            <li><strong>Sii coerente ovunque.</strong> Stesso nome, stessi servizi, stessa città su sito, Google Business Profile, LinkedIn e directory.</li>
-          </ol>
 
-          <div class="tip">
-            <p><strong>Prova tu stesso:</strong> chiedi a ChatGPT "chi realizza [il tuo servizio] a [la tua città]?" e guarda quali fonti cita. Sono i siti da cui conviene farsi menzionare.</p>
+          <h3>2. Registra il sito su Bing Webmaster Tools</h3>
+          <p>È gratuito, simile a Google Search Console, e aiuta a essere indicizzati anche fuori da Google.</p>
+
+          <h3>3. Rispondi subito, poi approfondisci</h3>
+          <p>Usa come titolo la domanda che fa la gente e metti la risposta nella prima frase, come in ogni sezione di questa guida. Le IA estraggono volentieri risposte brevi e complete.</p>
+
+          <h3>4. Definisci i concetti nuovi</h3>
+          <p>Quando introduci un termine, spiegalo in una frase del tipo "X è…". Nel codice puoi marcarlo con il tag <code>&lt;dfn&gt;</code> e con lo schema <code>DefinedTerm</code>.</p>
+
+          <h3>5. Usa i dati strutturati</h3>
+          <p>Il markup schema.org in JSON-LD (attività, servizi, articoli, FAQ, definizioni) aiuta le macchine a capire chi sei e cosa offri.</p>
+
+          <h3>6. Porta prove: dati, esempi e fonti</h3>
+          <p>Numeri, casi concreti e link a fonti verificabili rendono un testo più citabile di uno generico. È anche ciò che ha misurato lo studio sulla GEO (vedi sotto).</p>
+
+          <h3>7. Fatti citare altrove</h3>
+          <p>Recensioni, directory di settore, articoli su siti locali, profili social: più fonti parlano di te, più sei autorevole.</p>
+
+          <h3>8. Sii coerente ovunque</h3>
+          <p>Usa lo stesso nome, gli stessi servizi e la stessa città su sito, Google Business Profile, LinkedIn e directory.</p>
+
+          <h3>9. Mantieni il sito tecnico pulito</h3>
+          <p>Pagine indicizzabili, caricamento veloce, HTML semantico (titoli in ordine, liste, tabelle vere) e testo leggibile senza JavaScript.</p>
+        </section>
+
+        <section aria-labelledby="funziona-davvero">
+          <h2 id="funziona-davvero">La GEO funziona davvero?</h2>
+          <p class="answer">Sì, ci sono prime prove misurabili. Nello studio che ha introdotto la GEO, aggiungere citazioni di fonti, frasi citate e statistiche ha aumentato la visibilità nelle risposte generate fino al 40% circa.</p>
+          <p>Lo stesso studio ha visto che riempire il testo di parole chiave non aiuta. Google, dal canto suo, dichiara che per comparire nelle AI Overview valgono le normali buone pratiche SEO e non servono ottimizzazioni speciali. Il messaggio è lo stesso: contenuti utili, chiari e verificabili.</p>
+        </section>
+
+        <section aria-labelledby="esempio">
+          <h2 id="esempio">Un esempio pratico</h2>
+          <p class="answer">Prendiamo la pagina servizi di un fotografo di Ancona e confrontiamo due versioni dello stesso paragrafo.</p>
+          <div class="compare">
+            <div class="compare-col compare-col--bad">
+              <p class="compare-label">Prima</p>
+              <p>"Offriamo servizi fotografici di qualità con passione e professionalità."</p>
+            </div>
+            <div class="compare-col compare-col--good">
+              <p class="compare-label">Dopo</p>
+              <p>"Faccio servizi fotografici per aziende ad Ancona e provincia: foto di prodotto, ritratti del team e reportage di eventi. Consegna in 7 giorni."</p>
+            </div>
           </div>
+          <p>La seconda versione dice chi, cosa, dove e in quanto tempo. È la frase che un'IA può riportare quando qualcuno chiede "un fotografo aziendale ad Ancona".</p>
+        </section>
 
-          <h2>Da dove partire</h2>
+        <section aria-labelledby="come-verificare">
+          <h2 id="come-verificare">Come verificare se le IA ti citano?</h2>
+          <p class="answer">Fai a ChatGPT, Gemini e Perplexity le domande dei tuoi clienti e guarda quali fonti citano.</p>
+          <div class="tip">
+            <p><strong>Prova tu stesso:</strong> chiedi "chi realizza [il tuo servizio] a [la tua città]?" e annota i siti citati. Sono quelli da cui conviene farsi menzionare. Ripeti la prova ogni mese per vedere se qualcosa cambia.</p>
+          </div>
           <p>La base resta un sito veloce, ben strutturato e con contenuti utili. Se non l'hai già fatto, leggi <a href="/posizionamento-sito-google">come posizionare il tuo sito tra i primi risultati su Google</a>: è il primo passo anche per le IA.</p>
+        </section>
       </div>
 
       {faq.length > 0 && (
@@ -159,6 +318,15 @@ Allow: /</code></pre>
           ))}
         </section>
       )}
+
+      <section class="sources" aria-labelledby="fonti-title">
+        <h2 id="fonti-title">Fonti</h2>
+        <ol>
+          {sources.map((s) => (
+            <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+          ))}
+        </ol>
+      </section>
 
       {cta && (
         <aside class="cta">
@@ -336,6 +504,118 @@ Allow: /</code></pre>
     margin: 0 0 22px;
   }
   .content .tip p:last-child { margin: 0; }
+
+  /* ===== Indice ===== */
+  .toc {
+    padding: 20px 24px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+    background: var(--bg-card, #131315);
+    margin-bottom: 8px;
+  }
+  .toc-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin: 0 0 10px;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2 260px;
+    column-gap: 32px;
+  }
+  .toc li {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .toc a {
+    color: var(--text, #f5f3ee);
+    opacity: 0.85;
+    text-decoration: none;
+  }
+  .toc a:hover { color: #60a5fa; opacity: 1; }
+
+  /* Ancore: il titolo non finisce sotto la navbar fissa */
+  .content [id],
+  .faq [id] { scroll-margin-top: 100px; }
+
+  /* ===== Risposta diretta e definizioni ===== */
+  .content .answer {
+    font-size: 18px;
+    opacity: 1;
+  }
+  .content dfn {
+    font-style: normal;
+    font-weight: 700;
+    color: #fff;
+  }
+  .content abbr {
+    text-decoration: none;
+  }
+  .content h3 {
+    font-family: var(--font-display, sans-serif);
+  }
+  .content tbody th {
+    font-weight: 700;
+    color: #60a5fa;
+  }
+
+  /* ===== Confronto prima / dopo ===== */
+  .content .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 22px;
+  }
+  .content .compare-col {
+    padding: 16px 18px;
+    border-radius: var(--radius, 14px);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    background: var(--bg-card, #131315);
+  }
+  .content .compare-col--good { border-color: rgba(96, 165, 250, 0.4); }
+  .content .compare-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    opacity: 0.6;
+  }
+  .content .compare-col--good .compare-label { color: #60a5fa; opacity: 1; }
+  .content .compare-col p:last-child { margin: 0; }
+  @media (max-width: 600px) {
+    .content .compare { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Fonti ===== */
+  .sources { margin-top: 48px; }
+  .sources h2 {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(20px, 2.6vw, 24px);
+    margin: 0 0 12px;
+  }
+  .sources ol {
+    padding-left: 22px;
+    margin: 0;
+  }
+  .sources li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    color: var(--text-muted, rgba(245, 243, 238, 0.6));
+  }
+  .sources a {
+    color: inherit;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .sources a:hover { color: #60a5fa; }
 
   /* ===== FAQ ===== */
   .faq { margin-top: 56px; }

@@ -1,0 +1,92 @@
+---
+/* FAQ di una pagina servizio.
+   Markup semantico: <section> con <h2>, ogni domanda in <details>/<summary>
+   (si apre al clic, ma il testo è sempre nell'HTML per Google e le IA).
+   Schema: la stessa lista va passata a faqSchema() → FAQPage.
+   La risposta può contenere HTML semplice (<dfn>, <a>, <strong>). */
+import type { Faq } from '../lib/schema';
+
+interface Props {
+  faq: Faq[];
+  title?: string;
+}
+
+const { faq, title = 'Domande frequenti' } = Astro.props;
+---
+
+<section class="svc-faq" id="faq" aria-labelledby="svc-faq-title">
+  <div class="svc-faq-inner">
+    <h2 id="svc-faq-title" class="svc-faq-title">{title}</h2>
+    {faq.map((f) => (
+      <details class="svc-faq-item">
+        <summary>{f.q}</summary>
+        <p set:html={f.a} />
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .svc-faq {
+    padding: 72px 0 24px;
+  }
+  .svc-faq-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .svc-faq-title {
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    margin: 0 0 22px;
+    color: var(--text, #f5f3ee);
+  }
+  .svc-faq-item {
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 14px);
+    background: var(--bg-card, #131315);
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+  }
+  .svc-faq-item[open] { border-color: rgba(96, 165, 250, 0.4); }
+  .svc-faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    font-weight: 600;
+    color: var(--text, #f5f3ee);
+  }
+  .svc-faq-item summary::-webkit-details-marker { display: none; }
+  .svc-faq-item summary::after {
+    content: "+";
+    color: #60a5fa;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .svc-faq-item[open] summary::after { content: "−"; }
+  .svc-faq-item p {
+    margin: 0;
+    padding: 0 20px 18px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--text, #f5f3ee);
+    opacity: 0.85;
+  }
+  .svc-faq-item :global(dfn) {
+    font-style: normal;
+    font-weight: 700;
+    color: #fff;
+  }
+  .svc-faq-item :global(a) {
+    color: #60a5fa;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-faq-item { transition: none; }
+  }
+</style>

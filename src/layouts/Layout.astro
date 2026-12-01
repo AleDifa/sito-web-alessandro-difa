@@ -8,6 +8,8 @@ interface Props {
   /** Nodi schema.org specifici della pagina (es. WebPage, OfferCatalog, FAQPage).
    *  Vengono uniti allo schema globale in un unico @graph. */
   schema?: Record<string, unknown>[];
+  /** "website" (default) oppure "article" per gli articoli del blog */
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -19,6 +21,7 @@ const {
 
   image = "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
   schema: pageSchema = [],
+  ogType = 'website',
 } = Astro.props;
 
 const SITE = 'https://alessandrodifa.com';
@@ -131,7 +134,7 @@ const schema = {
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />

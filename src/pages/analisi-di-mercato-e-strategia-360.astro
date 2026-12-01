@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema } from '../lib/schema';
 
 const offers = [
   {
@@ -48,13 +50,44 @@ const faqs = [
   { q: 'Servono conoscenze di marketing per iniziare?', a: 'No. Partiamo dal tuo livello e dal tuo settore, e il programma si adatta a ciò che ti serve davvero.' },
   { q: 'Le lezioni si svolgono online o in presenza?', a: 'Online, e in presenza se siamo vicini.' },
   { q: 'L’analisi serve anche per il mio sito web?', a: 'Sì. Capire mercato, target e posizionamento rende il sito più efficace e più facile da trovare su Google e con le AI. Per questo i due servizi funzionano bene insieme.' },
+  { q: 'Cos’è l’analisi SWOT e la usi nei tuoi percorsi?', a: 'Sì. L’<dfn id="swot">analisi SWOT</dfn> elenca punti di forza, debolezze, opportunità e minacce di un’attività: è il punto di partenza per decidere dove puntare. Come farla è spiegato in <a href="/analisi-swot-cos-e-come-farla">analisi SWOT: cos’è e come farla</a>.' },
+  { q: 'Cosa sono i KPI del piano d’azione?', a: 'I <dfn id="kpi"><abbr title="Key Performance Indicator">KPI</abbr></dfn> sono indicatori chiave di prestazione: numeri scelti per misurare se un obiettivo viene raggiunto, come le richieste di preventivo al mese o il fatturato per prodotto.' },
+];
+
+const seoTitle = "Analisi di mercato e strategia marketing 360° ad Ancona";
+const seoDescription = "Lezioni di marketing 1:1 e analisi strategica per la tua attività: mercato, concorrenti, posizionamento, prezzi e piano d’azione con KPI.";
+const path = '/analisi-di-mercato-e-strategia-360';
+
+// Articolo del blog collegato a questo servizio
+const article = {
+  href: '/analisi-swot-cos-e-come-farla',
+  title: 'Analisi SWOT: cos’è e come farla per la tua attività',
+  desc: 'Come fare un’analisi SWOT passo passo, un esempio pratico e come trasformarla in un piano d’azione.',
+};
+
+/* SCHEMA / JSON-LD: Service (subjectOf → articolo) + FAQPage + DefinedTerm (SWOT, KPI) + Breadcrumb.
+   Descrive i contenuti visibili: percorsi, FAQ e termini definiti con <dfn>. */
+const schema = [
+  serviceSchema({
+    path,
+    name: 'Analisi di mercato e strategia 360°',
+    description: seoDescription,
+    serviceType: 'Consulenza marketing e analisi di mercato',
+    article: article.href,
+  }),
+  faqSchema(faqs, path),
+  ...termsSchema([
+    { id: 'swot', name: 'Analisi SWOT', description: 'Strumento che elenca punti di forza, debolezze, opportunità e minacce di un’attività.' },
+    { id: 'kpi', name: 'KPI (Key Performance Indicator)', description: 'Indicatore chiave di prestazione: un numero scelto per misurare se un obiettivo viene raggiunto.' },
+  ], path, 'Glossario: analisi di mercato'),
+  breadcrumbSchema([
+    { name: 'Servizi', path: '/servizi' },
+    { name: 'Analisi di mercato e strategia 360°', path },
+  ]),
 ];
 ---
 
-<Layout
-  title="Consulenza Marketing e Analisi di Mercato: lezioni 1:1 e strategia 360° | Alessandro DiFa"
-  description="Lezioni di marketing 1:1 e analisi strategica per la tua attività: mercato, concorrenti, posizionamento, prezzi e piano d’azione con KPI."
->
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
 <Navbar />
 <main>
 
@@ -143,12 +176,15 @@ const faqs = [
         {faqs.map((f) => (
           <details class="faq-item">
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </details>
         ))}
       </div>
     </div>
   </section>
+
+  <!-- Articolo collegato (MARKUP SEMANTICO: <aside>) -->
+  <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   <div class="cta-wrap">
     <a class="cta-main" href="https://wa.me/393924588449">

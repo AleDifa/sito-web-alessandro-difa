@@ -1,0 +1,126 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: "Power BI è gratuito?",
+    a: "Power BI Desktop, il programma per creare i report, si scarica gratis. Per condividere i report online con altre persone servono invece licenze a pagamento, come Power BI Pro.",
+  },
+  {
+    q: "Serve saper programmare?",
+    a: "Per consultare una dashboard no. Per costruirla bene servono competenze sui dati: preparare le tabelle, collegarle e scrivere le formule di calcolo.",
+  },
+  {
+    q: "Power BI funziona con i dati di Excel?",
+    a: "Sì. Excel è una delle fonti più usate, insieme a file CSV, database SQL e molti servizi online.",
+  },
+  {
+    q: "È adatto a una piccola impresa?",
+    a: "Sì, se hai dati che oggi guardi a mano ogni mese (vendite, preventivi, magazzino): una <dfn>dashboard</dfn> te li mostra aggiornati in un'unica schermata.",
+  },
+];
+
+const terms = [
+  {
+    id: "power-bi",
+    name: "Power BI",
+    description: "Piattaforma di Microsoft per collegare dati da fonti diverse, analizzarli e mostrarli in report e dashboard interattive.",
+  },
+  {
+    id: "dashboard",
+    name: "Dashboard",
+    description: "Schermata che riunisce i numeri più importanti di un'attività in grafici e indicatori aggiornati.",
+  },
+  {
+    id: "kpi",
+    name: "KPI (Key Performance Indicator)",
+    description: "Indicatore chiave di prestazione: un numero scelto per misurare se un obiettivo viene raggiunto.",
+  },
+];
+
+const sources = [
+  { label: "Microsoft Learn, \"What is Power BI?\"", href: "https://learn.microsoft.com/power-bi/fundamentals/power-bi-overview" },
+  { label: "Microsoft Learn, \"Get Power BI Desktop\"", href: "https://learn.microsoft.com/power-bi/fundamentals/desktop-get-the-desktop" },
+  { label: "Microsoft, prezzi di Power BI", href: "https://www.microsoft.com/power-platform/products/power-bi/pricing" },
+];
+
+const toc = [
+  { id: "cos-e", label: "Cos'è Power BI?" },
+  { id: "a-cosa-serve", label: "A cosa serve a una piccola impresa?" },
+  { id: "quali-dati", label: "Da quali dati parte?" },
+  { id: "excel-o-power-bi", label: "Meglio Excel o Power BI?" },
+  { id: "come-si-costruisce", label: "Come si costruisce una dashboard?" },
+];
+---
+
+<ArticleLayout
+  title="Cos'è Power BI e a cosa serve a una piccola impresa"
+  description="Cos'è Power BI, quanto costa, da quali dati parte e come una dashboard aiuta una piccola impresa a decidere con i numeri: guida semplice con esempi."
+  h1="Cos'è Power BI e a cosa serve a una piccola impresa"
+  datePublished="2026-12-01"
+  tag="Dati"
+  readTime="6 min"
+  summary="Power BI è la piattaforma di Microsoft che collega i dati di un'attività (Excel, gestionali, database) e li trasforma in dashboard aggiornate. A una piccola impresa serve per vedere in un'unica schermata vendite, margini e andamento, senza rifare i conti a mano ogni mese."
+  toc={toc}
+  faq={faq}
+  terms={terms}
+  sources={sources}
+  service={{ href: "/analisi-dati-powerbi", name: "Analisi dati e dashboard Power BI", cta: "Scopri l'analisi dati" }}
+>
+  <section aria-labelledby="cos-e">
+    <h2 id="cos-e">Cos'è Power BI?</h2>
+    <p class="answer"><dfn id="power-bi">Power BI</dfn> è la piattaforma di Microsoft per collegare dati da fonti diverse, analizzarli e mostrarli in report e dashboard interattive.</p>
+    <p>Si compone di un programma per Windows, Power BI Desktop, con cui si costruiscono i report, e di un servizio online per condividerli con il team, anche da smartphone.</p>
+  </section>
+
+  <section aria-labelledby="a-cosa-serve">
+    <h2 id="a-cosa-serve">A cosa serve a una piccola impresa?</h2>
+    <p class="answer">A prendere decisioni guardando numeri aggiornati invece che sensazioni, con una dashboard sempre pronta.</p>
+    <p>Una <dfn id="dashboard">dashboard</dfn> è una schermata che riunisce i numeri più importanti in grafici e indicatori. Ogni indicatore è un <dfn id="kpi"><abbr title="Key Performance Indicator">KPI</abbr></dfn>, cioè un numero scelto per misurare se un obiettivo viene raggiunto.</p>
+    <ul>
+      <li><strong>Vendite</strong>: per mese, per prodotto, per cliente, confrontate con l'anno prima.</li>
+      <li><strong>Margini</strong>: quali prodotti o servizi rendono davvero.</li>
+      <li><strong>Preventivi</strong>: quanti ne mandi e quanti diventano ordini.</li>
+      <li><strong>Marketing</strong>: da dove arrivano i contatti e quanto costano.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quali-dati">
+    <h2 id="quali-dati">Da quali dati parte?</h2>
+    <p class="answer">Da quelli che hai già: fogli Excel, file CSV esportati dal gestionale, database SQL e molti servizi online.</p>
+    <p>Power BI si collega alle fonti e aggiorna i report quando cambiano i dati, così non devi copiare e incollare numeri ogni mese. Il lavoro più importante è all'inizio: pulire e collegare bene le tabelle.</p>
+  </section>
+
+  <section aria-labelledby="excel-o-power-bi">
+    <h2 id="excel-o-power-bi">Meglio Excel o Power BI?</h2>
+    <p class="answer">Excel resta ottimo per calcoli e tabelle; Power BI è migliore quando i dati sono tanti, arrivano da più fonti e vanno condivisi.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Excel</th><th scope="col">Power BI</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Ideale per</th><td>Calcoli, liste, analisi singole</td><td>Monitoraggio continuo, dashboard</td></tr>
+          <tr><th scope="row">Fonti di dati</th><td>Soprattutto un file alla volta</td><td>Più fonti collegate insieme</td></tr>
+          <tr><th scope="row">Aggiornamento</th><td>Spesso manuale</td><td>Automatico dalle fonti</td></tr>
+          <tr><th scope="row">Condivisione</th><td>Invio del file</td><td>Report online, anche da smartphone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="come-si-costruisce">
+    <h2 id="come-si-costruisce">Come si costruisce una dashboard?</h2>
+    <p class="answer">Si parte dalle domande, non dai grafici: prima decidi cosa vuoi sapere, poi quali dati servono per rispondere.</p>
+    <ol>
+      <li><strong>Obiettivi e KPI</strong>: quali 5-6 numeri vuoi vedere ogni settimana?</li>
+      <li><strong>Fonti</strong>: dove stanno oggi quei dati.</li>
+      <li><strong>Modello dati</strong>: tabelle pulite e collegate tra loro.</li>
+      <li><strong>Report</strong>: grafici chiari, pochi colori, filtri per periodo e prodotto.</li>
+      <li><strong>Revisione</strong>: dopo un mese si tolgono i grafici che nessuno guarda.</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Prima di iniziare:</strong> scrivi le tre domande a cui vorresti una risposta ogni lunedì mattina. Sono la base della tua prima dashboard. Se ti serve capire anche il contesto di mercato, parti da un'<a href="/analisi-swot-cos-e-come-farla">analisi SWOT</a>.</p>
+    </div>
+  </section>
+</ArticleLayout>

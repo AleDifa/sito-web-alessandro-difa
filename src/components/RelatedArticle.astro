@@ -1,0 +1,95 @@
+---
+/* Collegamento servizio → articolo del blog (e viceversa).
+   Markup semantico: <aside> perché è un contenuto correlato, non il tema
+   principale della pagina. Il link ha come testo il titolo dell'articolo:
+   è l'"ancora" che Google e le IA usano per capire di cosa parla la pagina
+   collegata. Schema: Service.subjectOf / BlogPosting.about (lib/schema.ts). */
+
+interface Props {
+  href: string;
+  title: string;
+  desc: string;
+  /** Etichetta sopra il titolo */
+  label?: string;
+  /** Testo finale (es. "Scopri il servizio →" quando punta a una pagina servizio) */
+  more?: string;
+}
+
+const { href, title, desc, label = 'Approfondisci sul blog', more = "Leggi l'articolo →" } = Astro.props;
+---
+
+<aside class="related" aria-label={label}>
+  <div class="related-inner">
+    <p class="related-label">{label}</p>
+    <p class="related-title"><a href={href}>{title}</a></p>
+    <p class="related-desc">{desc}</p>
+    <span class="related-arrow" aria-hidden="true">{more}</span>
+  </div>
+</aside>
+
+<style>
+  .related {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 24px 72px;
+  }
+  .related-inner {
+    position: relative;
+    padding: 26px 28px;
+    border-radius: var(--radius, 14px);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-left: 3px solid #3b82f6;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(167, 139, 250, 0.08));
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .related-inner:hover {
+    border-color: rgba(96, 165, 250, 0.6);
+    transform: translateY(-2px);
+  }
+  .related-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+  }
+  .related-title {
+    margin: 0 0 8px;
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .related-title a {
+    color: var(--text, #f5f3ee);
+    text-decoration: none;
+  }
+  /* Tutto il riquadro cliccabile */
+  .related-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .related-title a:focus-visible { outline: none; }
+  .related-inner:has(a:focus-visible) {
+    outline: 2px solid #3b82f6;
+    outline-offset: 4px;
+  }
+  .related-desc {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text, #f5f3ee);
+    opacity: 0.8;
+  }
+  .related-arrow {
+    font-size: 14px;
+    font-weight: 600;
+    color: #60a5fa;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .related-inner { transition: none; }
+  }
+</style>

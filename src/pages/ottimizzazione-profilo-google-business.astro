@@ -5,9 +5,73 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
 import '../styles/global.css';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Ottimizzazione Google Business Profile ad Ancona | Google Maps";
+const seoDescription = "Ottimizzazione della scheda Google Business Profile ad Ancona: area servita, foto, coerenza con il sito e post regolari per comparire su Google Maps.";
+const path = '/ottimizzazione-profilo-google-business';
+
+// Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
+const article = {
+  href: "/come-farsi-trovare-su-google-maps",
+  title: "Come farsi trovare su Google Maps",
+  desc: "Come comparire nei primi risultati quando i clienti cercano un'attività come la tua in zona.",
+};
+
+// FAQ sulla tematica del servizio: mostrate in pagina (ServiceFaq) e nello schema (FAQPage).
+// Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
+const faq: Faq[] = [
+  {
+    q: "Cos'è Google Business Profile?",
+    a: "<dfn id=\"google-business-profile\">Google Business Profile</dfn> è la scheda gratuita di Google che mostra la tua attività su Google Maps e nei risultati di ricerca locali, con indirizzo, orari, foto e recensioni.",
+  },
+  {
+    q: "Quanto costa l'ottimizzazione della scheda?",
+    a: "L'inserimento parte da 50€. L'integrazione con il sito web e una strategia SEO completano il posizionamento.",
+  },
+  {
+    q: "In quanto tempo compaio su Google Maps?",
+    a: "La scheda va prima verificata da Google, cosa che può richiedere qualche giorno. La posizione nei risultati migliora poi nel tempo, con foto, recensioni e aggiornamenti regolari.",
+  },
+  {
+    q: "Le recensioni contano?",
+    a: "Sì: sono tra i segnali che aiutano le persone a sceglierti. Conviene chiederle ai clienti soddisfatti e rispondere sempre, anche a quelle negative.",
+  },
+  {
+    q: "Cos'è la SEO locale?",
+    a: "La <dfn id=\"seo-locale\">SEO locale</dfn> è l'ottimizzazione che fa comparire un'attività nelle ricerche legate a una zona, come \"vicino a me\" o \"ad Ancona\". La scheda Google è il suo strumento principale; trovi la guida completa in <a href=\"/come-farsi-trovare-su-google-maps\">come farsi trovare su Google Maps</a>.",
+  },
+];
+
+// Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
+const terms: Term[] = [
+  { id: "google-business-profile", name: "Google Business Profile", description: "Scheda gratuita di Google che mostra un'attività su Google Maps e nei risultati di ricerca locali, con indirizzo, orari, foto e recensioni." },
+  { id: "seo-locale", name: "SEO locale", description: "Ottimizzazione che fa comparire un'attività nelle ricerche legate a una zona, come \"vicino a me\" o \"ad Ancona\"." }
+];
+
+/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
+   Descrive solo ciò che è visibile: titolo, descrizione, FAQ, termini definiti. */
+const schema = [
+  serviceSchema({
+    path,
+    name: "Ottimizzazione Google Business Profile",
+    description: seoDescription,
+    serviceType: "Ottimizzazione Google Business Profile",
+    article: article.href,
+  }),
+  faqSchema(faq, path),
+  ...(terms.length ? termsSchema(terms, path, "Glossario: Ottimizzazione Google Business Profile") : []),
+  breadcrumbSchema([
+    { name: 'Servizi', path: '/servizi' },
+    { name: "Ottimizzazione Google Business Profile", path },
+  ]),
+];
 ---
 
-<Layout>
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
   <main>
@@ -30,13 +94,13 @@ import '../styles/global.css';
             <span class="title-line">GOOGLE BUSINESS PROFILE</span>
           </h1>
 
-          <h2 class="hero-tagline">
+          <p class="hero-tagline">
             Ottimizzazione Google Business Profile Ancona
-          </h2>
+          </p>
 
-          <h3 class="hero-desc">
-            <span class="hero-slash">↳</span> Se non sei su Google Maps, per molti clienti non esisti. Un profilo curato ti fa comparire nella mappa e nei risultati locali.
-          </h3>
+          <p class="hero-desc">
+            <span class="hero-slash" aria-hidden="true">↳</span> Se non sei su Google Maps, per molti clienti non esisti. Un profilo curato ti fa comparire nella mappa e nei risultati locali.
+          </p>
 
         </div>
       </div>
@@ -48,7 +112,7 @@ import '../styles/global.css';
       <div class="container">
 
         <div class="section-head">
-          <span class="section-kicker">Come lavoro</span>
+          <h2 class="section-kicker">Come lavoro</h2>
           <p class="section-intro">
             Per un negozio, uno studio professionale o un artigiano, Google Business Profile è lo strumento di visibilità locale più diretto ed efficace che esiste.
           </p>
@@ -58,28 +122,28 @@ import '../styles/global.css';
           <li class="step">
             <span class="step-index">01</span>
             <div class="step-body">
-              <h4 class="step-title">Area geografica</h4>
+              <h3 class="step-title">Area geografica</h3>
               <p class="step-text">Definizione precisa dell'area geografica servita.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">02</span>
             <div class="step-body">
-              <h4 class="step-title">Match con il Sito Web</h4>
+              <h3 class="step-title">Match con il Sito Web</h3>
               <p class="step-text">Perfetta coerenza tra le informazioni presenti sulla scheda e nel sito web.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">03</span>
             <div class="step-body">
-              <h4 class="step-title">Foto e Video a 360°</h4>
+              <h3 class="step-title">Foto e Video a 360°</h3>
               <p class="step-text">Caricamento di contenuti visivi dell'esterno e dell'interno come richiesto da Google.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">04</span>
             <div class="step-body">
-              <h4 class="step-title">Pubblicazione Regolare</h4>
+              <h3 class="step-title">Pubblicazione Regolare</h3>
               <p class="step-text">Post periodici per segnalare novità, promozioni e comunicazioni importanti.</p>
             </div>
           </li>
@@ -92,13 +156,17 @@ import '../styles/global.css';
     <section class="section price-section">
       <div class="container">
         <div class="price-card">
-          <span class="section-kicker">Prezzi</span>
+          <h2 class="section-kicker">Prezzi</h2>
           <p class="price-amount">Inserimento a partire da 50€</p>
           <p class="price-note">L'integrazione con il sito web e la strategia SEO completano il posizionamento</p>
           <p class="price-note price-note--muted">Pagamenti anche a rate*</p>
         </div>
       </div>
     </section>
+
+    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
+    <ServiceFaq faq={faq} />
+    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   </main>
 
@@ -303,4 +371,5 @@ import '../styles/global.css';
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+  h2.section-kicker { margin-top: 0; line-height: 1.3; }
 </style>

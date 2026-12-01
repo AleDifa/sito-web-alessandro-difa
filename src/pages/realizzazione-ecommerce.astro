@@ -5,9 +5,72 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
 import '../styles/global.css';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Realizzazione e-commerce ad Ancona: WooCommerce e Shopify";
+const seoDescription = "Realizzazione e-commerce su WooCommerce e Shopify ad Ancona e nelle Marche: negozio online veloce, pagamenti sicuri e spedizioni. Prezzi da 2000€.";
+const path = '/realizzazione-ecommerce';
+
+// Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
+const article = {
+  href: "/woocommerce-o-shopify",
+  title: "WooCommerce o Shopify: quale scegliere?",
+  desc: "Le differenze tra un e-commerce su WordPress e uno su Shopify: costi, gestione e flessibilità.",
+};
+
+// FAQ sulla tematica del servizio: mostrate in pagina (ServiceFaq) e nello schema (FAQPage).
+// Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
+const faq: Faq[] = [
+  {
+    q: "Meglio WooCommerce o Shopify?",
+    a: "Dipende da catalogo, budget e da quanto vuoi personalizzare il negozio. WooCommerce (su WordPress) è più flessibile, Shopify è più semplice da gestire. Ti aiuto a scegliere durante la pianificazione; le differenze sono spiegate in <a href=\"/woocommerce-o-shopify\">WooCommerce o Shopify: quale scegliere?</a>",
+  },
+  {
+    q: "Quanto costa realizzare un e-commerce?",
+    a: "Si parte da 2000€. Il prezzo finale dipende dal numero di prodotti, dalle funzioni richieste e dalle integrazioni (pagamenti, spedizioni, gestionale). Sono possibili pagamenti a rate.",
+  },
+  {
+    q: "Quanto tempo serve per mettere online il negozio?",
+    a: "In genere qualche settimana: dipende soprattutto da quanti prodotti ci sono e da quando sono pronti foto e testi.",
+  },
+  {
+    q: "Quali pagamenti posso accettare?",
+    a: "Carte, PayPal e altri metodi tramite un <dfn id=\"gateway-pagamento\">gateway di pagamento</dfn>, cioè il servizio che gestisce in modo sicuro i pagamenti online collegando il negozio alla banca.",
+  },
+  {
+    q: "Potrò gestire prodotti e ordini da solo?",
+    a: "Sì. Alla consegna ti mostro come aggiungere prodotti, aggiornare prezzi e gestire gli ordini; se preferisci, posso seguire io la manutenzione.",
+  },
+];
+
+// Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
+const terms: Term[] = [
+  { id: "gateway-pagamento", name: "Gateway di pagamento", description: "Servizio che gestisce in modo sicuro i pagamenti online con carta e altri metodi, collegando il negozio alla banca." }
+];
+
+/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
+   Descrive solo ciò che è visibile: titolo, descrizione, FAQ, termini definiti. */
+const schema = [
+  serviceSchema({
+    path,
+    name: "Realizzazione e-commerce",
+    description: seoDescription,
+    serviceType: "Realizzazione e-commerce",
+    article: article.href,
+  }),
+  faqSchema(faq, path),
+  ...(terms.length ? termsSchema(terms, path, "Glossario: Realizzazione e-commerce") : []),
+  breadcrumbSchema([
+    { name: 'Servizi', path: '/servizi' },
+    { name: "Realizzazione e-commerce", path },
+  ]),
+];
 ---
 
-<Layout>
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
   <main>
@@ -30,13 +93,13 @@ import '../styles/global.css';
             <span class="title-line">Realizzazione E-commerce</span>
           </h1>
 
-          <h2 class="hero-tagline">
+          <p class="hero-tagline">
             Il tuo negozio, ma senza saracinesca
-          </h2>
+          </p>
 
-          <h3 class="hero-desc">
-            <span class="hero-slash">↳</span> Sviluppo siti e-commerce professionali (WordPress e Shopify): un secondo punto vendita aperto 24 ore su 24, 7 giorni su 7, per vendere anche mentre dormi.
-          </h3>
+          <p class="hero-desc">
+            <span class="hero-slash" aria-hidden="true">↳</span> Sviluppo siti e-commerce professionali (WordPress e Shopify): un secondo punto vendita aperto 24 ore su 24, 7 giorni su 7, per vendere anche mentre dormi.
+          </p>
 
         </div>
       </div>
@@ -48,7 +111,7 @@ import '../styles/global.css';
       <div class="container">
 
         <div class="section-head">
-          <span class="section-kicker">Aperto 24 ore su 24</span>
+          <h2 class="section-kicker">Aperto 24 ore su 24</h2>
           <p class="section-intro">
             Mentre il negozio fisico ha un orario di chiusura, il tuo negozio online no. Qualcuno può scoprirti, guardare i tuoi prodotti e comprare anche alle undici di sera o in vacanza. Un cliente in più che, senza un e-commerce, non avresti mai incontrato.
           </p>
@@ -58,28 +121,28 @@ import '../styles/global.css';
           <li class="step">
             <span class="step-index">01</span>
             <div class="step-body">
-              <h4 class="step-title">Pianificazione</h4>
+              <h3 class="step-title">Pianificazione</h3>
               <p class="step-text">Analizziamo il catalogo prodotti, il target e la piattaforma ideale (Shopify o WooCommerce).</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">02</span>
             <div class="step-body">
-              <h4 class="step-title">Design & UX</h4>
+              <h3 class="step-title">Design & UX</h3>
               <p class="step-text">Progettiamo un'esperienza d'acquisto fluida, veloce e ottimizzata per smartphone.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">03</span>
             <div class="step-body">
-              <h4 class="step-title">Configurazione</h4>
+              <h3 class="step-title">Configurazione</h3>
               <p class="step-text">Integrazione di sistemi di pagamento sicuri, spedizioni e gestione fiscale.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">04</span>
             <div class="step-body">
-              <h4 class="step-title">Lancio & Vendite</h4>
+              <h3 class="step-title">Lancio & Vendite</h3>
               <p class="step-text">Mettiamo online il negozio pronti a raccogliere i primi ordini e fatturare.</p>
             </div>
           </li>
@@ -92,13 +155,17 @@ import '../styles/global.css';
     <section class="section price-section">
       <div class="container">
         <div class="price-card">
-          <span class="section-kicker">Prezzi</span>
+          <h2 class="section-kicker">Prezzi</h2>
           <p class="price-amount">A partire da 2000€</p>
           <p class="price-note">I prezzi variano in base agli obiettivi del progetto</p>
           <p class="price-note price-note--muted">Pagamenti anche a rate*</p>
         </div>
       </div>
     </section>
+
+    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
+    <ServiceFaq faq={faq} />
+    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   </main>
 
@@ -145,4 +212,5 @@ import '../styles/global.css';
   .price-note { color: var(--ink-dim); font-size: 15px; margin: 0 0 4px; }
   .price-note--muted { color: var(--ink-faint); }
   @media (max-width: 720px) { .hero { min-height: 70vh; } .steps { grid-template-columns: 1fr; } .price-card { padding: 32px 24px; } }
+  h2.section-kicker { margin-top: 0; line-height: 1.3; }
 </style>

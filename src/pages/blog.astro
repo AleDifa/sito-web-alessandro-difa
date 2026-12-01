@@ -3,13 +3,46 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import BlogCard from '../components/BlogCard.astro';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Blog su SEO, siti web e visibilità online | Alessandro DiFa";
 const seoDescription = "Guide pratiche su siti web, SEO, Google Maps e ChatGPT per far crescere la tua attività online. Consigli chiari per imprese e professionisti delle Marche.";
 
-// Gli articoli con href vuoto non vengono mostrati: quando pubblichi la pagina, inserisci il link
+// Gli articoli con href vuoto non vengono mostrati: quando pubblichi la pagina, inserisci il link.
+// primoPiano: true → notizia di apertura (in alto, grande); senza flag apre il più recente.
+// evidenza: true → l'articolo va nella colonna destra fissa ("In evidenza").
+// image: facoltativa; senza immagine la card mostra il tag come grafica.
 const articles = [
+  {
+    title: "Cos'è Power BI e a cosa serve a una piccola impresa",
+    desc: "Cos'è Power BI, quanto costa, da quali dati parte e come una dashboard aiuta a decidere con i numeri.",
+    date: "2026-12-01",
+    href: "/cos-e-power-bi",
+    tag: "Dati",
+  },
+  {
+    title: "Analisi SWOT: cos'è e come farla per la tua attività",
+    desc: "Come fare un'analisi SWOT passo passo, un esempio pratico e come trasformarla in un piano d'azione.",
+    date: "2026-11-24",
+    href: "/analisi-swot-cos-e-come-farla",
+    tag: "Strategia",
+  },
+  {
+    title: "Come gestire i social di un'azienda",
+    desc: "Quali social scegliere, come fare un piano editoriale, cosa pubblicare e come misurare i risultati.",
+    date: "2026-11-17",
+    href: "/come-gestire-i-social-aziendali",
+    tag: "Social media",
+  },
+  {
+    title: "Foto aziendali per il sito web: perché servono e come farle",
+    desc: "Quali foto servono a un sito aziendale, perché le foto vere battono quelle stock e come ottimizzarle per Google.",
+    date: "2026-11-10",
+    href: "/foto-aziendali-per-il-sito-web",
+    tag: "Foto e video",
+    image: "/img/video-drone-ancona-porto-mole-vanvitelliana.webp",
+  },
   {
     title: "Quanto costa un sito web?",
     desc: "Prezzi reali, cosa incide sul costo e come evitare di spendere male.",
@@ -17,6 +50,7 @@ const articles = [
     href: "/quanto-costa-un-sito-web",
     tag: "Siti web",
     image: "/img/barca-scarfo.webp",
+    primoPiano: true,
   },
   {
     title: "Come farsi trovare su Google Maps",
@@ -40,11 +74,12 @@ const articles = [
     tag: "SEO",
   },
   {
-    title: "Come apparire nelle risposte di ChatGPT",
-    desc: "SEO tradizionale, ottimizzazione per l'intelligenza artificiale (GEO/AEO), autorevolezza e accessibilità del tuo sito.",
+    title: "Cos'è la GEO e come apparire nelle risposte di ChatGPT",
+    desc: "Cos'è la GEO, cosa cambia rispetto a SEO e AEO e come ottimizzare il sito per ChatGPT, Gemini e Perplexity.",
     date: "2026-08-18",
     href: "/come-apparire-su-chatgpt", 
     tag: "AI",
+    evidenza: true,
   },
 ];
 
@@ -52,14 +87,49 @@ const sorted = articles
   .filter((a) => a.href)
   .sort((a, b) => b.date.localeCompare(a.date));
 
-const fmt = new Intl.DateTimeFormat('it-IT', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Europe/Rome',
-});
+// Impaginazione da giornale: gli articoli (dal più recente) riempiono le zone in ordine.
+//   apertura → 1 grande · coppia → 2 affiancati · spalla → testo + immagine a destra
+//   piccole → tutti gli altri, 4 per riga · laterale → colonna destra fissa
+const laterale = sorted.find((a) => a.evidenza);
+const flusso = sorted.filter((a) => a !== laterale);
+const apertura = flusso.find((a) => a.primoPiano) ?? flusso[0];
+const resto = flusso.filter((a) => a !== apertura);
+const coppia = resto.slice(0, 2);
+const spalla = resto[2];
+const piccole = resto.slice(3);
+
+// Schema: il blog come raccolta di articoli (aiuta Google e le IA a capire la struttura)
+const SITE = 'https://alessandrodifa.com';
+const schema = [
+  {
+    "@type": "Blog",
+    "@id": `${SITE}/blog#blog`,
+    url: `${SITE}/blog`,
+    name: "Blog di Alessandro DiFa",
+    description: seoDescription,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": `${SITE}/#website` },
+    publisher: { "@id": `${SITE}/#business` },
+    blogPost: sorted.map((a) => ({
+      "@type": "BlogPosting",
+      "@id": `${SITE}${a.href}#articolo`,
+      headline: a.title,
+      description: a.desc,
+      url: `${SITE}${a.href}`,
+      datePublished: a.date,
+      author: { "@id": `${SITE}/#alessandro` },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+    ],
+  },
+];
 ---
-<Layout title={seoTitle} description={seoDescription}>
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
   <main>
@@ -72,21 +142,38 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
           Guide pratiche per far crescere la tua attività su Google, Google Maps e ChatGPT.
         </p>
 
-        <div class="bento">
-          {sorted.map((a) => (
-            <a
-              href={a.href}
-              class:list={["tile", { "has-image": a.image }]}
-              style={a.image ? `--bg-img: url('${a.image}')` : undefined}
-            >
-              <span class="tile-tag">{a.tag}</span>
-              <div>
-                <h2 class="tile-title">{a.title}</h2>
-                <p class="tile-desc">{a.desc}</p>
+        <!-- Impaginazione da giornale: colonna principale + colonna destra fissa -->
+        <div class="news-layout">
+          <div class="news-main">
+            {apertura && <BlogCard article={apertura} variant="hero" />}
+
+            {coppia.length > 0 && (
+              <div class="news-row news-row--pair">
+                {coppia.map((a) => <BlogCard article={a} variant="pair" />)}
               </div>
-              <time class="tile-date" datetime={a.date}>{fmt.format(new Date(a.date))}</time>
-            </a>
-          ))}
+            )}
+
+            {spalla && (
+              <div class="news-row">
+                <BlogCard article={spalla} variant="split" />
+              </div>
+            )}
+
+            {piccole.length > 0 && (
+              <div class="news-row news-row--small">
+                {piccole.map((a) => <BlogCard article={a} variant="small" />)}
+              </div>
+            )}
+          </div>
+
+          {laterale && (
+            <aside class="news-side" aria-labelledby="titolo-evidenza">
+              <div class="news-side-inner">
+                <p class="news-side-label" id="titolo-evidenza">In evidenza</p>
+                <BlogCard article={laterale} variant="side" />
+              </div>
+            </aside>
+          )}
         </div>
       </div>
     </section>
@@ -98,136 +185,86 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
 </Layout>
 
 <style>
-  .bento {
+  /* Colonna principale + colonna destra */
+  .news-layout {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: minmax(220px, auto);
-    grid-auto-flow: dense;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
   }
 
-  .tile {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
+  .news-main {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 28px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    gap: 40px;
+    min-width: 0;
   }
 
-  /* Strato di sfondo dietro il contenuto */
-  .tile::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.18), transparent 60%);
-    transition: transform 0.5s ease;
+  /* Righe separate da un filetto, come nei giornali */
+  .news-row {
+    padding-top: 32px;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  }
+  .news-row--pair {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .news-row--small {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
 
-  /* Con immagine: foto + velo scuro per leggere bene il testo */
-  .tile.has-image::before {
-    background-image:
-      linear-gradient(to top, rgba(8, 12, 24, 0.92) 0%, rgba(8, 12, 24, 0.6) 55%, rgba(8, 12, 24, 0.35) 100%),
-      var(--bg-img);
-    background-size: cover;
-    background-position: center;
+  /* Colonna destra: filetto verticale e card che resta ferma durante lo scroll */
+  .news-side {
+    align-self: stretch;
+    padding-left: 32px;
+    border-left: 1px solid var(--border, rgba(255, 255, 255, 0.12));
   }
-
-  .tile.has-image:hover::before {
-    transform: scale(1.05);
+  .news-side-inner {
+    position: sticky;
+    top: 100px; /* sotto la navbar fissa */
   }
-
-  .tile:hover,
-  .tile:focus-visible {
-    border-color: rgba(59, 130, 246, 0.35);
-    background: var(--bg-card-hover);
-  }
-
-  .tile:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
-  }
-
-  /* Il più recente: grande */
-  .tile:nth-child(1) {
-    grid-column: span 2;
-    grid-row: span 2;
-    padding: 40px;
-  }
-  .tile:nth-child(1) .tile-title {
-    font-size: clamp(28px, 3.4vw, 40px);
-  }
-  .tile:nth-child(1) .tile-desc {
-    font-size: 17px;
-  }
-
-  /* Ogni quarto: largo */
-  .tile:nth-child(4n + 4) {
-    grid-column: span 2;
-  }
-
-  .tile-tag {
-    align-self: flex-start;
+  .news-side-label {
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #60a5fa;
     font-size: 13px;
-    color: var(--blue);
-    background: rgba(59, 130, 246, 0.12);
-    padding: 4px 12px;
-    border-radius: 999px;
-  }
-
-  .tile-title {
-    font-family: var(--font-display);
-    font-size: 21px;
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--text);
-    margin: 0 0 10px;
   }
 
-  .tile-desc {
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .tile-date {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  /* Testi su immagine: più chiari per la leggibilità */
-  .tile.has-image .tile-tag {
-    backdrop-filter: blur(6px);
-    background: rgba(59, 130, 246, 0.25);
-    color: #fff;
-  }
-  .tile.has-image .tile-title {
-    color: #fff;
-  }
-  .tile.has-image .tile-desc,
-  .tile.has-image .tile-date {
-    color: rgba(255, 255, 255, 0.78);
-  }
-
+  /* Tablet: la colonna destra va sotto, le piccole 2 per riga */
   @media (max-width: 960px) {
-    .bento { grid-template-columns: repeat(2, 1fr); }
-    .tile:nth-child(1) { grid-column: span 2; grid-row: span 1; }
-    .tile:nth-child(4n + 4) { grid-column: span 1; }
+    .news-layout { grid-template-columns: 1fr; gap: 40px; }
+    .news-side {
+      padding: 32px 0 0;
+      border-left: none;
+      border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    }
+    .news-side-inner { position: static; max-width: 520px; }
+    .news-row--small { grid-template-columns: repeat(2, 1fr); }
   }
 
-  @media (max-width: 600px) {
-    .bento { grid-template-columns: 1fr; }
-    .tile:nth-child(n) { grid-column: span 1; grid-row: span 1; padding: 24px; }
+  /* Mobile: una colonna, notizie separate da filetti come su un quotidiano */
+  @media (max-width: 640px) {
+    .news-main { gap: 24px; }
+    .news-row { padding-top: 24px; }
+    .news-row--pair,
+    .news-row--small {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .news-row--pair > * + *,
+    .news-row--small > * + * {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    }
+    .news-side { padding-top: 24px; }
+    .news-side-inner { max-width: none; }
   }
 </style>

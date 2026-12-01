@@ -5,9 +5,72 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 
 import '../styles/global.css';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import RelatedArticle from '../components/RelatedArticle.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Analisi dati e dashboard Power BI | Data analyst freelance";
+const seoDescription = "Analisi dati e business intelligence: modellazione dati, query SQL e MongoDB e dashboard Power BI per trasformare i dati della tua azienda in decisioni.";
+const path = '/analisi-dati-powerbi';
+
+// Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
+const article = {
+  href: "/cos-e-power-bi",
+  title: "Cos'è Power BI e a cosa serve a una piccola impresa",
+  desc: "Cos'è Power BI, da quali dati parte e come una dashboard aiuta a decidere con i numeri.",
+};
+
+// FAQ sulla tematica del servizio: mostrate in pagina (ServiceFaq) e nello schema (FAQPage).
+// Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
+const faq: Faq[] = [
+  {
+    q: "Cosa serve per iniziare?",
+    a: "Due cose: gli obiettivi (quali decisioni vuoi prendere con i dati) e l'accesso alle fonti, come file Excel, gestionale o database.",
+  },
+  {
+    q: "Con quali fonti di dati lavori?",
+    a: "Database SQL, MongoDB, file Excel e CSV. Li collego in un unico modello dati per costruire report affidabili.",
+  },
+  {
+    q: "Serve una licenza Power BI?",
+    a: "Power BI Desktop, con cui si creano i report, è gratuito. Per condividere i report online con il team servono licenze Microsoft a pagamento. Ne parlo in <a href=\"/cos-e-power-bi\">cos'è Power BI</a>.",
+  },
+  {
+    q: "Cos'è un KPI?",
+    a: "Un <dfn id=\"kpi\"><abbr title=\"Key Performance Indicator\">KPI</abbr></dfn> è un indicatore chiave di prestazione: un numero scelto per misurare se un obiettivo viene raggiunto, come il fatturato mensile o la percentuale di preventivi accettati.",
+  },
+  {
+    q: "Quanto costa un progetto di analisi dati?",
+    a: "Il prezzo è su misura e dipende dalla complessità dei flussi di dati. Si parte da una consulenza iniziale dedicata per definire obiettivi e KPI.",
+  },
+];
+
+// Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
+const terms: Term[] = [
+  { id: "kpi", name: "KPI (Key Performance Indicator)", description: "Indicatore chiave di prestazione: un numero scelto per misurare se un obiettivo viene raggiunto." }
+];
+
+/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
+   Descrive solo ciò che è visibile: titolo, descrizione, FAQ, termini definiti. */
+const schema = [
+  serviceSchema({
+    path,
+    name: "Analisi dati e dashboard Power BI",
+    description: seoDescription,
+    serviceType: "Analisi dati e business intelligence",
+    article: article.href,
+  }),
+  faqSchema(faq, path),
+  ...(terms.length ? termsSchema(terms, path, "Glossario: Analisi dati e dashboard Power BI") : []),
+  breadcrumbSchema([
+    { name: 'Servizi', path: '/servizi' },
+    { name: "Analisi dati e dashboard Power BI", path },
+  ]),
+];
 ---
 
-<Layout>
+<Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
   <main>
@@ -30,13 +93,13 @@ import '../styles/global.css';
             <span class="title-line">Analisi Dati & Business Intelligence</span>
           </h1>
 
-          <h2 class="hero-tagline">
+          <p class="hero-tagline">
             Freelance Data Analyst & Power BI Specialist
-          </h2>
+          </p>
 
-          <h3 class="hero-desc">
-            <span class="hero-slash">↳</span> Modellazione dati, query SQL, MongoDB e dashboard Power BI per trasformare i dati grezzi in decisioni strategiche.
-          </h3>
+          <p class="hero-desc">
+            <span class="hero-slash" aria-hidden="true">↳</span> Modellazione dati, query SQL, MongoDB e dashboard Power BI per trasformare i dati grezzi in decisioni strategiche.
+          </p>
 
         </div>
       </div>
@@ -48,7 +111,7 @@ import '../styles/global.css';
       <div class="container">
 
         <div class="section-head">
-          <span class="section-kicker">Come lavoro</span>
+          <h2 class="section-kicker">Come lavoro</h2>
           <p class="section-intro">
             Il percorso inizia definendo gli obiettivi di business: quali insight sono fondamentali e quali KPI monitorare per costruire l'infrastruttura di analisi.
           </p>
@@ -58,28 +121,28 @@ import '../styles/global.css';
           <li class="step">
             <span class="step-index">01</span>
             <div class="step-body">
-              <h4 class="step-title">Integrazione Dati</h4>
+              <h3 class="step-title">Integrazione Dati</h3>
               <p class="step-text">Connessione a database SQL e MongoDB per strutturare un data model solido e performante.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">02</span>
             <div class="step-body">
-              <h4 class="step-title">Query & Estrazione</h4>
+              <h3 class="step-title">Query & Estrazione</h3>
               <p class="step-text">Scrittura di pipeline di aggregazione NoSQL e query SQL ottimizzate per la pulizia dei dati.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">03</span>
             <div class="step-body">
-              <h4 class="step-title">Dashboard Power BI</h4>
+              <h3 class="step-title">Dashboard Power BI</h3>
               <p class="step-text">Progettazione di report visivi, dinamici e intuitivi per rendere i dati accessibili al team.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">04</span>
             <div class="step-body">
-              <h4 class="step-title">Analisi & KPI</h4>
+              <h3 class="step-title">Analisi & KPI</h3>
               <p class="step-text">Implementazione di metriche chiave per tracciare la crescita e cogliere nuove opportunità.</p>
             </div>
           </li>
@@ -92,13 +155,17 @@ import '../styles/global.css';
     <section class="section price-section">
       <div class="container">
         <div class="price-card">
-          <span class="section-kicker">Prezzi</span>
+          <h2 class="section-kicker">Prezzi</h2>
           <p class="price-amount">Su misura</p>
           <p class="price-note">I prezzi variano in base alla complessità dei flussi dati</p>
           <p class="price-note price-note--muted">Consulenza iniziale dedicata</p>
         </div>
       </div>
     </section>
+
+    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
+    <ServiceFaq faq={faq} />
+    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   </main>
 
@@ -145,4 +212,5 @@ import '../styles/global.css';
   .price-note { color: var(--ink-dim); font-size: 15px; margin: 0 0 4px; }
   .price-note--muted { color: var(--ink-faint); }
   @media (max-width: 720px) { .hero { min-height: 70vh; } .steps { grid-template-columns: 1fr; } .price-card { padding: 32px 24px; } }
+  h2.section-kicker { margin-top: 0; line-height: 1.3; }
 </style>

@@ -1,0 +1,129 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: "Posso usare le foto fatte con lo smartphone?",
+    a: "Per i social e gli aggiornamenti veloci sì. Per le pagine principali del sito (home, chi siamo, prodotti) conviene un servizio professionale: luce, inquadratura e coerenza tra le foto fanno la differenza nella percezione di qualità.",
+  },
+  {
+    q: "Quante foto servono per un sito aziendale?",
+    a: "Dipende dal numero di pagine. Come base: un ritratto per la pagina chi siamo, 2-3 foto degli ambienti, una foto per ogni servizio o prodotto principale e qualche immagine del lavoro in corso.",
+  },
+  {
+    q: "Le foto aiutano il posizionamento su Google?",
+    a: "Sì, se sono ottimizzate: file leggeri, nome del file descrittivo e <dfn>testo alternativo</dfn> (alt) che descrive l'immagine. Possono comparire anche in Google Immagini e nella scheda Google Maps.",
+  },
+  {
+    q: "Le foto si possono usare anche su social e Google Maps?",
+    a: "Sì. In un servizio fotografico conviene prevedere formati diversi: orizzontali per il sito, verticali per le storie e quadrati per i post.",
+  },
+];
+
+const terms = [
+  {
+    id: "alt-text",
+    name: "Testo alternativo (alt)",
+    description: "Breve descrizione di un'immagine inserita nel codice HTML: la leggono gli screen reader e i motori di ricerca per capire cosa mostra la foto.",
+  },
+  {
+    id: "webp",
+    name: "WebP",
+    description: "Formato di immagine sviluppato da Google che, a parità di qualità, produce file più leggeri di JPEG e PNG.",
+  },
+];
+
+const sources = [
+  { label: "Google Search Central, \"Google Images best practices\"", href: "https://developers.google.com/search/docs/appearance/google-images" },
+  { label: "Google for Developers, \"An image format for the Web\" (WebP)", href: "https://developers.google.com/speed/webp" },
+];
+
+const toc = [
+  { id: "perche-servono", label: "Perché servono foto aziendali vere?" },
+  { id: "quali-foto", label: "Quali foto servono a un sito aziendale?" },
+  { id: "stock-o-vere", label: "Foto stock o foto vere?" },
+  { id: "come-prepararsi", label: "Come prepararsi al servizio fotografico?" },
+  { id: "ottimizzare", label: "Come ottimizzare le foto per Google?" },
+];
+---
+
+<ArticleLayout
+  title="Foto aziendali per il sito web: perché servono e come farle"
+  description="Quali foto servono a un sito aziendale, perché le foto vere battono quelle stock e come ottimizzarle per Google: guida pratica con checklist."
+  h1="Foto aziendali per il sito web: perché servono e come farle"
+  datePublished="2026-11-10"
+  tag="Foto e video"
+  readTime="6 min"
+  summary="Le foto aziendali vere fanno capire in un attimo chi sei, cosa fai e con che cura lavori: è ciò che le foto stock non possono fare. Per un sito servono ritratti, ambienti, prodotti e lavoro in corso, in formato leggero (come WebP) e con un testo alternativo che le descrive a Google."
+  image={{ src: "/img/video-drone-ancona-porto-mole-vanvitelliana.webp", alt: "Vista aerea del porto di Ancona e della Mole Vanvitelliana ripresa con il drone" }}
+  toc={toc}
+  faq={faq}
+  terms={terms}
+  sources={sources}
+  service={{ href: "/servizio-fotografico", name: "Servizi fotografici e video ad Ancona", cta: "Scopri il servizio fotografico" }}
+>
+  <section aria-labelledby="perche-servono">
+    <h2 id="perche-servono">Perché servono foto aziendali vere?</h2>
+    <p class="answer">Perché sul web le persone decidono in pochi secondi se fidarsi, e una foto vera del tuo lavoro, del tuo team o del tuo locale è la prova più immediata che esisti e lavori bene.</p>
+    <p>Un cliente che non ti conosce non può entrare in negozio o stringerti la mano: le immagini fanno quel lavoro al posto tuo. Se sono le stesse foto che usano altri cento siti, il messaggio è "anonimo".</p>
+  </section>
+
+  <section aria-labelledby="quali-foto">
+    <h2 id="quali-foto">Quali foto servono a un sito aziendale?</h2>
+    <p class="answer">Quattro tipi coprono quasi tutte le pagine: ritratti, ambienti, prodotti o servizi, e lavoro in corso.</p>
+    <ul>
+      <li><strong>Ritratti</strong> del titolare e del team, per la pagina chi siamo e per i contatti.</li>
+      <li><strong>Ambienti</strong>: esterno e interno del negozio, dello studio o del laboratorio.</li>
+      <li><strong>Prodotti o servizi</strong>: uno per ogni scheda o pagina servizio, su sfondo pulito o nel contesto d'uso.</li>
+      <li><strong>Lavoro in corso</strong>: mani all'opera, dettagli, attrezzi. Raccontano il "come" meglio di un testo.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stock-o-vere">
+    <h2 id="stock-o-vere">Foto stock o foto vere?</h2>
+    <p class="answer">Le foto stock vanno bene per sfondi e concetti astratti; per mostrare la tua attività servono foto vere.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Foto stock</th><th scope="col">Foto aziendali vere</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Costo</th><td>Basso o gratuito</td><td>Investimento iniziale</td></tr>
+          <tr><th scope="row">Unicità</th><td>Le usano anche altri siti</td><td>Solo tue</td></tr>
+          <tr><th scope="row">Fiducia</th><td>Generica</td><td>Alta: mostrano persone e luoghi reali</td></tr>
+          <tr><th scope="row">Uso su Google Maps e social</th><td>Poco adatte</td><td>Riutilizzabili ovunque</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="come-prepararsi">
+    <h2 id="come-prepararsi">Come prepararsi al servizio fotografico?</h2>
+    <p class="answer">Decidi prima dove andranno le foto, poi prepara luoghi, persone e prodotti: un'ora di preparazione fa risparmiare mezza giornata di scatti.</p>
+    <ol>
+      <li><strong>Fai la lista delle pagine</strong> del sito e segna per ognuna quale foto serve.</li>
+      <li><strong>Scegli i formati</strong>: orizzontale per il sito, verticale per storie e reel.</li>
+      <li><strong>Sistema gli ambienti</strong>: ordine, luce naturale, niente oggetti fuori posto.</li>
+      <li><strong>Prepara le persone</strong>: abbigliamento coerente con il brand, senza loghi di altri marchi.</li>
+      <li><strong>Pensa anche al video</strong>: pochi secondi di lavoro in corso sono perfetti per social e homepage.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="ottimizzare">
+    <h2 id="ottimizzare">Come ottimizzare le foto per Google?</h2>
+    <p class="answer">File leggeri, nomi descrittivi e testo alternativo: così le foto non rallentano il sito e Google capisce cosa mostrano.</p>
+    <p>Il <dfn id="webp">WebP</dfn> è un formato di immagine sviluppato da Google: secondo la documentazione ufficiale, i file WebP lossless sono il 26% più piccoli dei PNG e quelli lossy dal 25 al 34% più piccoli dei JPEG di qualità equivalente.</p>
+    <p>Il <dfn id="alt-text">testo alternativo</dfn> (attributo <code>alt</code>) è una breve descrizione dell'immagine scritta nel codice: la leggono gli screen reader e i motori di ricerca.</p>
+    <div class="compare">
+      <div class="compare-col">
+        <p class="compare-label">Prima</p>
+        <p><code>IMG_4821.jpg</code>, alt vuoto</p>
+      </div>
+      <div class="compare-col compare-col--good">
+        <p class="compare-label">Dopo</p>
+        <p><code>pasticceria-ancona-laboratorio.webp</code>, alt "Pasticcere al lavoro nel laboratorio di Ancona"</p>
+      </div>
+    </div>
+    <p>Le stesse foto, caricate anche sulla scheda Google, aiutano a farti scegliere nelle ricerche locali: ne parlo in <a href="/come-farsi-trovare-su-google-maps">come farsi trovare su Google Maps</a>.</p>
+  </section>
+</ArticleLayout>
