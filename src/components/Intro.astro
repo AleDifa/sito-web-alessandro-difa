@@ -2,8 +2,7 @@
 import ScrollReveal from './ScrollReveal.jsx';
 
 const introLines = [
-  // leaf: true -> dopo il testo compare la scritta SVG "Regione Marche"
-  { text: "Opero in tutta la", leaf: true },
+  { text: "Opero in tutta la", leaf: true },   // leaf: true -> dopo il testo compare la scritta SVG "Regione Marche"
   { text: "realizzazione siti web,", tag: "h2", bold: true },
   { text: "realizzazione ecommerce,", tag: "h2", bold: true },
   { text: "fotografo prodotti,", tag: "h2", bold: true },
@@ -26,8 +25,8 @@ const introLines = [
       leafBackSrc="/img/picchio-marche.svg"
       leafBackAlt="">
     <p class="intro-geo">
-      Si chiama <strong>GEO</strong>: rendere il tuo sito chiaro e citabile per le intelligenze
-      artificiali. <a href="/come-apparire-su-chatgpt#cos-e-la-geo">Scopri cos'è la GEO →</a>
+      Si chiama <strong>GEO</strong>: rendere i contenuti del tuo sito citabili per l'intelligenza
+      artificiale. <a href="/come-apparire-su-chatgpt#cos-e-la-geo">Scopri cos'è la GEO →</a>
     </p>
     </ScrollReveal>
   </div>
@@ -37,8 +36,6 @@ const introLines = [
 .intro-section {
   position: relative;
   padding: 0;
-  /* velo scuro che attenua lo sfondo animato solo nella intro
-     (sfuma in alto per non creare uno stacco netto con la hero) */
   background: linear-gradient(
     to bottom,
     rgba(10, 10, 10, 0) 0,

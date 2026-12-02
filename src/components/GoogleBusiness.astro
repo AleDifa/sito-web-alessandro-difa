@@ -11,13 +11,15 @@
 
       <div class="rank-content">
         <h2 class="rank-title animate-fade-up delay-1">
-          Porta il tuo sito
-          in <span class="rank-title-highlight">1° posizione</span> su Google.
+          Posizionamento su Google:<br>
+          il tuo sito in <span class="rank-title-highlight">prima pagina di google</span>
         </h2>
 
         <p class="rank-desc animate-fade-up delay-2">
-          Strategie SEO su misura per scalare la SERP, intercettare le persone che stanno
-          già cercando i tuoi servizi e trasformare le visite in richieste e clienti reali.
+          La <dfn title="SEO">SEO</dfn> è l'ottimizzazione del sito per i motori di ricerca:
+          fa salire il sito su Google in prima pagina, quando i clienti cercano i tuoi servizi.
+          Con la mia consulenza SEO ad Ancona curo indicizzazione e posizionamento del tuo sito web
+          o e-commerce, e trasformo le visite in richieste reali.
         </p>
 
         <div class="rank-stats animate-fade-up delay-4">
@@ -104,7 +106,7 @@
   <div class="gb-glow"></div>
 
   <div class="container">
-    <h2 class="gb-title animate-fade-up delay-1">Google <br> Maps</h2>
+    <h2 class="gb-title animate-fade-up delay-1">Come comparire<br>su Google Maps</h2>
 
     <div class="gb-visual">
       <div class="gb-map-mock">
@@ -194,7 +196,9 @@
 
       <div class="gb-results">
         <p class="section-subtitle-center">
-          La tua attività in cima alle ricerche locali per farti scegliere prima di chiunque altro.
+          La <dfn title="SEO locale">SEO locale</dfn> fa comparire tra i primi risultati su Google Maps
+          la tua attività, quando i clienti cercano nella tua zona.
+          <a class="gb-link" href="/come-inserire-attivita-su-google-maps">Come inserire l'attività su Google Maps →</a>
         </p>
 
         <div class="gbr-label">
@@ -414,7 +418,19 @@
     position: relative;
     overflow: hidden;
     padding: clamp(60px, 8vw, 120px) 20px;
+  }
+
+  /* Banda di giornale: la texture resta la foto webp, i bordi strappati
+     li ritaglia una maschera SVG vettoriale, così restano nitidi (non sgranati). */
+  .gb-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background: url("/img/banda-giornale-strappato.webp") center / 100% 100% no-repeat;
+    -webkit-mask: url("/img/banda-giornale-strappato-mask.svg") center / 100% 100% no-repeat;
+            mask: url("/img/banda-giornale-strappato-mask.svg") center / 100% 100% no-repeat;
   }
 
   .gb-glow {
@@ -457,7 +473,7 @@
   }
 
   /* Mappa */
-  .gb-map-mock { position: relative; height: 300px; overflow: hidden; background: #1a2332; }
+  .gb-map-mock { position: relative; height: 447px; overflow: hidden; background: #1a2332; }
   .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .mroad       { stroke: rgba(255,255,255,0.12); stroke-width: 3; }
@@ -518,6 +534,21 @@
   /* Classifica */
   .gb-results { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
 
+  .rank-desc dfn,
+  .gb-results dfn { font-style: normal; font-weight: 600; color: var(--text, #f5f3ee); }
+
+  .gb-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #60a5fa;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .gb-link:hover,
+  .gb-link:focus-visible { color: #93c5fd; }
+
   .gbr-label {
     display: flex;
     align-items: center;
@@ -559,7 +590,8 @@
   }
 
   @media (max-width: 900px) {
-    .gb-section { background-size: cover; padding: 80px 20px; }
+    .gb-section { padding: 80px 20px; }
+    .gb-section::before { background-size: cover; -webkit-mask-size: cover; mask-size: cover; }
     .gb-visual { grid-template-columns: 1fr; }
     .gb-map-mock { height: 260px; }
     .main-pin { top: 50%; left: 50%; }

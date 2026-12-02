@@ -2,47 +2,50 @@
 import '../styles/global.css';
 
 const products = [
+  // desc può contenere <dfn> per il termine definito (GEO): nei dati strutturati finisce solo il testo.
   {
-    title: 'Sito Leggero',
+    title: 'Sito vetrina',
     price: 'A partire da 400 €',
     priceFrom: 400, // usato solo nei dati strutturati
-    serviceType: 'Sito web vetrina e landing page', // usato solo nei dati strutturati
-    desc: 'Per chi vuole essere online e ottenere credibilità senza complicazioni. Una o due pagine ordinate e rapide da consultare.',
+    serviceType: 'Realizzazione sito vetrina e landing page', // usato solo nei dati strutturati
+    desc: 'Un <dfn>sito vetrina</dfn> presenta la tua attività online in una o due pagine ordinate e veloci: chi sei, cosa fai e come contattarti. Ti dà credibilità senza complicazioni.',
     ideal: 'consulenti indipendenti, associazioni, piccole realtà locali e landing page.',
     cta: 'Richiedi un sito vetrina',
     href: '#contatti',
   },
   {
-    title: 'Sito Professionale',
+    title: 'Sito web professionale',
     price: 'A partire da 1.300 €',
     priceFrom: 1300,
-    serviceType: 'Sito web professionale con SEO e ottimizzazione per assistenti IA',
-    desc: "Per farti trovare dai clienti su Google e farti suggerire da assistenti IA come ChatGPT e Gemini. Fai conoscere il tuo valore e trasforma l'interesse in vendite.",
-    ideal: 'professionisti, studi e aziende che vogliono acquisire clienti online.',
+    serviceType: 'Realizzazione siti web professionali con SEO e GEO',
+    desc: "Un <dfn>sito web professionale</dfn> è costruito per portarti clienti: ti fa trovare su Google e suggerire da assistenti IA come ChatGPT e Gemini. Fa conoscere il tuo valore e trasforma l'interesse in richieste.",
+    ideal: 'professionisti, studi e aziende che vogliono un sito web aziendale che acquisisca clienti online.',
     cta: 'Richiedi un sito web professionale',
     href: '#contatti',
   },
   {
-    title: 'Negozio Online',
+    title: 'Sito e-commerce',
     price: 'A partire da 1.500 €',
     priceFrom: 1500,
-    serviceType: 'Creazione e-commerce',
-    desc: 'Aperto 24 ore su 24, aggiornato e semplice da gestire.',
-    ideal: 'negozi, artigiani e chi desidera vendere online.',
-    cta: 'Scopri la creazione e-commerce',
+    serviceType: 'Realizzazione e-commerce',
+    desc: 'Un <dfn>e-commerce</dfn> è il tuo negozio online: vendi i tuoi prodotti 24 ore su 24, con un sito sempre aggiornato e semplice da gestire.',
+    ideal: 'negozi, artigiani e chi vuole creare un sito per vendere online.',
+    cta: 'Scopri la realizzazione e-commerce',
     href: '/realizzazione-ecommerce',
   },
   {
-    title: 'Assistenza e Restyling',
+    title: 'Assistenza e restyling siti web',
     price: 'A partire da 50 €',
     priceFrom: 50,
     serviceType: 'Manutenzione e restyling siti web',
-    desc: 'Manutenzione continua, risoluzione bug e restyling su misura del tuo sito web.',
+    desc: 'Manutenzione continua, risoluzione dei bug e <dfn>restyling</dfn>, cioè il rinnovo grafico e tecnico del tuo sito web, su misura.',
     ideal: 'chi ha già un sito da aggiornare, velocizzare o rinnovare.',
     cta: 'Richiedi assistenza per il sito',
     href: '#contatti',
   },
 ];
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 
 /* ================= DATI STRUTTURATI DEI PACCHETTI =================
    Generati dall'elenco qui sopra: se cambi un testo o un prezzo, si aggiornano da soli.
@@ -74,7 +77,7 @@ const schema = {
       '@type': 'Service',
       name: p.title,
       serviceType: p.serviceType,
-      description: `${p.desc} Ideale per: ${p.ideal}`,
+      description: `${plain(p.desc)} Ideale per: ${p.ideal}`,
       provider: { '@id': BUSINESS_ID },
     },
   })),
@@ -91,7 +94,7 @@ const schema = {
       <div class="hero-inner">
 
         <h2 class="hero-title">
-          Creazione <br> siti web
+          realizzazione <br> siti web
         </h2>
 
         <p class="hero-tagline">
@@ -104,15 +107,14 @@ const schema = {
 
   <section class="products section section--tight-top">
     <div class="container container--wide">
-      <h2 class="visually-hidden">Pacchetti per la creazione di siti web ed e-commerce</h2>
-
       <div class="products-grid">
         {products.map((p) => (
           <article class="card">
             <div class="card-top">
-              <p class="card-price">{p.price}</p>
+              <!-- Titolo prima del prezzo nel codice (SEO/GEO); a schermo il prezzo resta sopra -->
               <h3 class="card-title">{p.title}</h3>
-              {p.desc && <p class="card-desc">{p.desc}</p>}
+              <p class="card-price">{p.price}</p>
+              {p.desc && <p class="card-desc" set:html={p.desc} />}
               {p.ideal && (
                 <p class="card-ideal"><span aria-hidden="true">✦</span> Ideale per: {p.ideal}</p>
               )}
@@ -122,9 +124,6 @@ const schema = {
         ))}
       </div>
 
-      <div class="scritta-sotto-servizi" style="margin: 15px; text-align: center;">
-        <p>Parliamo della tua idea: prenota una chiamata conoscitiva gratuita.</p>
-      </div>
 
       <div class="cta-wrap">
         <a
@@ -145,14 +144,6 @@ const schema = {
 <style>
   /* ================= TOKEN ================= */
 
-  .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
   .servizi {
     --bg: #090203;
     --ink: #f5f3ee;
@@ -162,7 +153,8 @@ const schema = {
     --card-bg: #131315;
     --sea: #7dd3e0;
     --teal: #60a5fa;
-    --grad: linear-gradient(90deg, #60a5fa 0%, #1855ff 100%);
+    --btn-blue: #0a66c2;        /* blu LinkedIn */
+    --btn-blue-hover: #004182;  /* blu LinkedIn scuro (hover) */
     background: var(--bg);
   }
 
@@ -236,8 +228,11 @@ const schema = {
   }
   .card:hover {
     transform: translateY(-4px);
-    border-color: var(--sea);
+    border-color: var(--btn-blue-hover);
   }
+
+  .card-top { display: flex; flex-direction: column; }
+  .card-price { order: -1; } /* prezzo sopra il titolo solo a schermo */
 
   .card-kicker {
     font-family: var(--font-display, sans-serif);
@@ -272,6 +267,8 @@ const schema = {
     margin: 0 0 20px;
   }
 
+  .card-desc :global(dfn) { font-style: normal; font-weight: 600; color: var(--ink); }
+
   .card-ideal {
     font-style: italic;
     color: var(--ink-dim);
@@ -283,7 +280,7 @@ const schema = {
 
   .card-btn {
     display: inline-block;
-    background: var(--grad);
+    background: var(--btn-blue);
     color: #fff;
     font-family: var(--font-display, sans-serif);
     font-weight: 800;
@@ -295,9 +292,9 @@ const schema = {
     text-align: center;
     padding: 12px 28px;
     border-radius: 14px;
-    transition: transform 0.2s ease, filter 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
   }
-  .card-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .card-btn:hover { transform: translateY(-2px); background: var(--btn-blue-hover); }
 
   /* ================= CTA PRINCIPALE ================= */
   .cta-wrap {
@@ -308,7 +305,7 @@ const schema = {
 
   .cta-main {
     display: inline-block;
-    background: var(--grad);
+    background: var(--btn-blue);
     color: #fff;
     font-family: var(--font-display, sans-serif);
     font-weight: 800;
@@ -320,9 +317,9 @@ const schema = {
     text-decoration: none;
     padding: 18px 40px;
     border-radius: 999px;
-    transition: transform 0.2s ease, filter 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
   }
-  .cta-main:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .cta-main:hover { transform: translateY(-2px); background: var(--btn-blue-hover); }
 
   /* ================= FOCUS ================= */
   .card-btn:focus-visible,

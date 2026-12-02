@@ -21,17 +21,14 @@
 
 <style>
 
-  /* 1. La sezione Hero gestisce solo la sua altezza e lo sfondo */
   .hero {
     position: relative;
     min-height: 90vh;
     display: flex;
     align-items: center;
     overflow: hidden;
-      pointer-events: none;
+    pointer-events: none;
   }
-
-  /* Gestione eventi del mouse (nessun override su padding/margini) */
   .hero .container {
     pointer-events: none;
   }
@@ -39,7 +36,6 @@
     pointer-events: auto;
   }
 
-  /* Lo sfondo prende tutto lo spazio */
   .hero-bg {
     position: absolute;
     inset: 0;
@@ -54,7 +50,6 @@
   }
 
 
-  /* ---------- 2026 ---------- */
   .hero-badge {
     position: absolute;
     right: 90px;
@@ -66,19 +61,14 @@
     color: var(--accent, #3b82f6);
   }
 
-  /* ---------- content ---------- */
-
   .container {
     position: relative;
     z-index: 2;
   }
 
-
-  /* fa si che la scritta titolo, descrizione e tagline non sia tutta per orizzontale */
   .hero-inner {
     max-width: 720px;
   }
-
 
   .hero-title {
     font-family: var(--font-display, sans-serif);
@@ -91,16 +81,13 @@
     margin: 0 0 28px;
   }
 
-  .title-line { display: block; }
+ .title-line { display: block; }
 
-
-.accent-word:not(:last-child)::after {
+ .accent-word:not(:last-child)::after {
   content: " ";
 }
 
 
-
-/* Stile per Mobile per il badge 2026 */
 @media (max-width: 640px) {
   .hero-badge {
     right: 28px;
@@ -123,7 +110,7 @@
     display: block;
   }
   .accent-word:not(:last-child)::after {
-    content: none; /* niente spazio finto quando sono su righe separate */
+    content: none; 
   }
 }
 </style>
