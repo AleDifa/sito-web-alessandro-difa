@@ -2,72 +2,157 @@
 import FluidBackground from '../components/FluidBackground.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-import { IDS, pageUrl, toPlainText, breadcrumbSchema } from '../lib/schema';
+import { IDS, pageUrl, toPlainText, breadcrumbSchema, faqSchema, termsSchema } from '../lib/schema';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Servizi di web design e marketing ad Ancona | Alessandro DiFa";
 const seoDescription = "Siti web, e-commerce, foto e video, gestione social, Google Maps, analisi di mercato e Power BI per aziende di Ancona e delle Marche.";
+const path = '/servizi';
 
+/* Elenco dei servizi: alimenta sia le schede visibili sia lo schema.
+   price è facoltativo: se manca, la riga "Prezzo" non viene mostrata. */
 const services = [
   {
-    title: "Realizzazione Siti Web Artigianali",
-    desc: "Sviluppo siti web su misura tramite codice o CMS (WordPress). Garantisco il massimo controllo su prestazioni, indicizzazione sulle ricerche Google e posizionamento sui motori di ricerca e assistenti IA come ChatGPT.",
-    tags: ["Web Design", "Sviluppo Web", "Landing Page"],
-    link: '/realizzazione-siti-web'
+    id: 'siti-web',
+    title: 'Realizzazione siti web',
+    link: '/realizzazione-siti-web',
+    desc: 'Siti su misura, scritti in codice o su WordPress, veloci da caricare e costruiti per farsi trovare su Google e per essere citati dagli assistenti IA come ChatGPT e Gemini.',
+    includes: [
+      'Landing page di una pagina o sito professionale con più pagine',
+      'Testi e codice ottimizzati per la SEO e la GEO',
+      'Versione per smartphone veloce e ordinata',
+      'Assistenza, aggiornamenti e restyling dopo la pubblicazione',
+    ],
+    ideal: 'professionisti, studi, attività locali e aziende che vogliono più contatti dal web.',
+    price: 'da 400€ per un sito leggero, da 1.300€ per un sito professionale.',
   },
   {
-    title: "Sviluppo E-Commerce su Misura",
-    desc: "Progettazione di e-commerce performanti su WordPress, Shopify o codice su misura. Aperto 24 ore su 24 per vendere i tuoi prodotti e servizi a qualsiasi target, ovunque.",
-    tags: ["WordPress", "Shopify", "E-Commerce"],
-    link: '/realizzazione-ecommerce'
+    id: 'ecommerce',
+    title: 'Realizzazione e-commerce',
+    link: '/realizzazione-ecommerce',
+    desc: 'Negozi online su WooCommerce, Shopify o codice su misura: aperti 24 ore su 24, facili da aggiornare e pensati per vendere anche da smartphone.',
+    includes: [
+      'Scelta della piattaforma più adatta: WooCommerce o Shopify',
+      'Catalogo prodotti e percorso d’acquisto semplice',
+      'Pagamenti sicuri, spedizioni e gestione fiscale',
+      'Messa online, pronta a ricevere i primi ordini',
+    ],
+    ideal: 'negozi, artigiani e produttori che vogliono vendere online.',
   },
   {
-    title: "Servizi Fotografici e Video",
-    desc: "Riprese e foto professionali fatte da me, per raccontare la tua attività e valorizzare il tuo sito, i social e il materiale promozionale.",
-    tags: ["Fotografia", "Video Making", "Brand Content"],
-    link: '/servizio-fotografico'
+    id: 'foto-video',
+    title: 'Servizi fotografici e video',
+    link: '/servizio-fotografico',
+    desc: 'Foto e video professionali della tua attività, dei prodotti e del team, pronti per il sito, i social, i cataloghi e le brochure.',
+    includes: [
+      'Pianificazione delle riprese in base alla tua identità',
+      'Foto professionali e video in alta definizione',
+      'Editing e color correction',
+      'File pronti per web, social e cataloghi',
+    ],
+    ideal: 'attività di Ancona e dintorni che vogliono immagini vere al posto delle foto di repertorio.',
+    price: 'preventivo personalizzato.',
   },
   {
-    title: "Gestione Social Media",
-    desc: "Gestisco Facebook, Instagram e LinkedIn al posto tuo. Mi occupo di tutto il processo: dalla strategia di marketing alla definizione del piano editoriale, fino alla redazione dei testi. Trasformo la tua presenza online in un canale attivo e coerente per raggiungere i tuoi obiettivi.",
-    tags: ["Social Media", "Analytics", "Performance"],
-    link: '/gestione-social-media'
+    id: 'social-media',
+    title: 'Gestione social media',
+    link: '/gestione-social-media',
+    desc: 'Gestisco Instagram, Facebook e LinkedIn al posto tuo: dalla strategia al piano editoriale, fino ai testi dei post.',
+    includes: [
+      'Scelta dei canali giusti per la tua attività',
+      'Piano editoriale: cosa pubblicare, dove e quando',
+      'Scrittura dei testi',
+      'Misurazione dei risultati',
+    ],
+    ideal: 'attività che non hanno il tempo di seguire i social con costanza.',
   },
   {
-    title: "Ottimizzazione Google Business Profile",
-    desc: "Quando qualcuno cerca un'attività come la tua su Google o Google Maps, deve trovare te. Curo la tua scheda con foto, orari e servizi, così ti trovano i clienti che hanno bisogno di te proprio qui vicino.",
-    tags: ["Google Maps", "Local SEO", "Local Marketing"],
-    link: '/ottimizzazione-profilo-google-business'
+    id: 'google-maps',
+    title: 'La tua attività su Google Maps',
+    link: '/ottimizzazione-profilo-google-business',
+    desc: 'Curo la tua scheda Google Business Profile perché la tua attività compaia su Google Maps quando qualcuno vicino a te cerca quello che offri.',
+    includes: [
+      'Area servita e informazioni della scheda corrette',
+      'Stessi dati sulla scheda e sul sito web',
+      'Foto degli esterni e degli interni',
+      'Post periodici con novità e promozioni',
+    ],
+    ideal: 'negozi, ristoranti, studi e attività con clienti della zona.',
+    price: 'inserimento da 50€.',
   },
   {
-    title: "Analisi di mercato: concorrenti, prezzi e come farti scegliere",
-    desc: "Studio il tuo settore e guardo cosa fanno i tuoi concorrenti: quali prodotti vendono, a che prezzi e dove sono forti o deboli. Poi ti mostro come differenziarti e presentarti ai clienti, così ti scelgono al posto degli altri.",
-    tags: ["Studio dei Concorrenti", "Prezzi", "Come Distinguerti"],
-    color: "#771818",
-    link: '/analisi-di-mercato-e-strategia-360'
+    id: 'analisi-mercato',
+    title: 'Analisi di mercato: concorrenti, prezzi e come farti scegliere',
+    link: '/analisi-di-mercato-e-strategia-360',
+    desc: 'Studio il tuo settore e i tuoi concorrenti: cosa vendono, a che prezzi, dove sono forti o deboli. Poi costruiamo un piano per distinguerti. Disponibile anche come lezioni di marketing 1:1.',
+    includes: [
+      'Analisi del settore e dei concorrenti',
+      'Definizione del cliente ideale (target)',
+      'Posizionamento e strategia di prezzo',
+      'Piano d’azione con obiettivi e KPI',
+    ],
+    ideal: 'aziende e professionisti che vogliono distinguersi e crescere con una direzione precisa.',
   },
   {
-    title: "Analisi Dati con Power BI",
-    desc: "Trasformo i dati grezzi della tua azienda in dashboard interattive e report visivi chiari, per prendere decisioni di business strategiche e informate.",
-    tags: ["Power BI", "Data Analysis", "Business Intelligence"],
-    color: "#771818",
-    link: '/analisi-dati-powerbi'
+    id: 'power-bi',
+    title: 'Analisi dati con Power BI',
+    link: '/analisi-dati-powerbi',
+    desc: 'Trasformo i dati della tua azienda in dashboard Power BI chiare, per vedere l’andamento a colpo d’occhio e decidere su numeri reali.',
+    includes: [
+      'Collegamento ai dati: database SQL e MongoDB',
+      'Pulizia e organizzazione dei dati',
+      'Report e dashboard interattive',
+      'Metriche chiave (KPI) per seguire la crescita',
+    ],
+    ideal: 'piccole e medie imprese che raccolgono dati ma non riescono a usarli.',
+    price: 'su misura, in base alla complessità dei dati.',
+  },
+];
+
+
+/* Glossario: ogni termine è definito con <dfn> e descritto nello schema (DefinedTerm). */
+const terms = [
+  { id: 'seo', name: 'SEO', description: 'Search Engine Optimization: l’insieme delle tecniche che aiutano un sito a comparire tra i primi risultati di Google.' },
+  { id: 'geo', name: 'GEO', description: 'Generative Engine Optimization: l’ottimizzazione di testi e codice perché un sito venga compreso e citato dagli assistenti IA come ChatGPT e Gemini.' },
+  { id: 'google-business-profile', name: 'Google Business Profile', description: 'La scheda gratuita di Google che mostra la tua attività su Google Maps e nella ricerca, con indirizzo, orari, foto e recensioni.' },
+  { id: 'piano-editoriale', name: 'Piano editoriale', description: 'Il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo.' },
+  { id: 'kpi', name: 'KPI', description: 'Key Performance Indicator: un numero scelto per misurare se un obiettivo viene raggiunto, come le richieste di preventivo al mese.' },
+  { id: 'business-intelligence', name: 'Business intelligence', description: 'L’uso dei dati aziendali, raccolti e mostrati in report e dashboard, per prendere decisioni migliori.' },
+];
+
+const faqs = [
+  {
+    q: 'Quanto costano i tuoi servizi?',
+    a: 'Dipende dal servizio. Un sito leggero parte da 400€, un sito professionale da 1.300€ e l’inserimento della scheda Google Business da 50€. Per e-commerce, foto e video, social, analisi di mercato e Power BI preparo un preventivo su misura dopo la consulenza gratuita. Per i siti, i dettagli sono in <a href="/quanto-costa-un-sito-web">quanto costa un sito web</a>.',
+  },
+  {
+    q: 'Da quale servizio conviene partire?',
+    a: 'Per la maggior parte delle attività locali conviene partire dalla scheda Google Business e dal sito web, perché sono i primi posti dove i clienti ti cercano. Social, foto e analisi si aggiungono dopo, in base ai tuoi obiettivi.',
+  },
+  {
+    q: 'Posso combinare più servizi?',
+    a: 'Sì, i servizi sono pensati per lavorare insieme: le foto servono al sito e ai social, e la scheda Google Maps funziona meglio se ha gli stessi dati del sito.',
+  },
+  {
+    q: 'In quale zona lavori?',
+    a: 'Lavoro con attività di Ancona e delle Marche, tra cui Macerata, Pesaro e Ascoli. Le lezioni di marketing si svolgono anche online; per foto e video serve essere in zona.',
+  },
+  {
+    q: 'La prima consulenza è gratuita?',
+    a: 'Sì. Nella prima chiamata capiamo insieme obiettivi e budget, e ti dico quali servizi ti servono davvero.',
   },
 ];
 
 /* =====================================================================
    SCHEMA / JSON-LD (dati invisibili per Google e le IA)
-   ---------------------------------------------------------------------
-   - CollectionPage: questa pagina, che raccoglie tutti i servizi.
-   - OfferCatalog: il catalogo dei servizi offerti dall'attività
-     (#business, definita in Layout.astro), nello stesso ordine e con gli
-     stessi titoli e descrizioni delle card visibili qui sotto.
-   - Ogni voce punta con @id al nodo Service della pagina di dettaglio
-     (es. /realizzazione-siti-web#servizio), così le pagine si collegano.
-   L'array `services` alimenta sia le card sia lo schema: restano allineati.
+   - CollectionPage + OfferCatalog: la pagina e il catalogo dei servizi,
+     con gli stessi titoli e descrizioni delle schede visibili.
+   - Ogni voce punta con @id al nodo Service della pagina di dettaglio.
+   - FAQPage e DefinedTerm: le FAQ e il glossario visibili in pagina.
    ===================================================================== */
-const path = '/servizi';
 const catalogId = `${pageUrl(path)}#catalogo`;
 
 const schema = [
@@ -101,8 +186,9 @@ const schema = [
       },
     })),
   },
-  // Collega il catalogo all'attività: "questa attività offre questi servizi"
   { "@id": IDS.business, hasOfferCatalog: { "@id": catalogId } },
+  faqSchema(faqs, path),
+  ...termsSchema(terms, path, 'Glossario: servizi di web design e marketing'),
   breadcrumbSchema([{ name: "Servizi", path }]),
 ];
 ---
@@ -111,8 +197,8 @@ const schema = [
   <Navbar />
 
   <main>
-    <section class="section" id="servizi" style="padding: 1px">
-      <div class="container">
+    <section class="section" style="padding: 1px">
+      <div class="container hero-container">
 
         <div class="shared-liquid-bg">
           <FluidBackground />
@@ -121,59 +207,98 @@ const schema = [
         <!-- Sfumatura nera in basso: smorza la fine brusca dell'effetto onde -->
         <div class="fade-bottom"></div>
 
-        <div class="text-center" style="margin-bottom: 16px;">
+        <header class="page-intro">
           <h1 class="section-title">Servizi di web design e marketing ad Ancona</h1>
-        </div>
+          <p class="section-subtitle">
+            Sono Alessandro DiFa e aiuto le attività di Ancona e delle Marche a farsi trovare e scegliere online.
+            Realizzo siti web ed e-commerce, foto e video aziendali, gestisco i social e la scheda Google Maps,
+            e analizzo mercato e dati per decidere dove puntare.
+          </p>
+          <p class="section-subtitle">
+            Ogni servizio si può scegliere da solo o insieme agli altri. Qui sotto trovi cosa include,
+            per chi è pensato e, dove possibile, il prezzo di partenza.
+          </p>
+        </header>
 
-        <div class="section-subtitle text-center">
-          <p>Sviluppo siti web ed e-commerce ottimizzati per posizionarti al primo posto su Google, Google Maps e ChatGPT.</p>
-          <p>Analisi di mercato e piani di marketing: scopri i tuoi punti di forza e debolezza per conquistare il tuo spazio nel settore di riferimento.</p>
-          <p>Il risultato è un ecosistema digitale completo che dà alla tua azienda una presenza online forte e strutturata a 360°.</p>
-        </div>
+     <!--   <h2 class="block-title">I servizi</h2> -->
 
-        <h2 class="visually-hidden">Elenco dei servizi</h2>
+        <!-- Indice in stile libro: porta alla scheda del servizio in questa pagina -->
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc-title" id="toc-title">Indice dei Servizi</p>
+          <ol>
+            {services.map((s, i) => (
+              <li>
+                <a href={`#${s.id}`}>
+                  <span class="toc-number">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="toc-text">{s.title}</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-arrow" aria-hidden="true">&darr;</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
         <div class="services-list">
           {services.map((s, i) => (
-            <div class="service-row">
-              <div class="service-number">{String(i + 1).padStart(2, "0")}.</div>
+            <article class="service-row" id={s.id}>
+              <span class="service-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}.</span>
 
               <div class="service-content">
-                <div class="service-head">
-                  <h3 class="service-title" style={s.color ? `color: ${s.color}` : undefined}>
-                    {s.link ? (
-                      <a href={s.link} class="service-link">{s.title}</a>
-                    ) : (
-                      s.title
-                    )}
-                  </h3>
-                </div>
-
-                <div class="tags">
-                  {s.tags.map(t => <span class="tag">{t}</span>)}
-                </div>
+                <h3 class="service-title">
+                  <a href={s.link}>{s.title}</a>
+                </h3>
 
                 <p class="service-desc">{s.desc}</p>
+
+                <h4 class="service-label">Cosa include</h4>
+                <ul class="service-includes">
+                  {s.includes.map((item) => <li>{item}</li>)}
+                </ul>
+
+                <p class="service-meta"><strong>Per chi è:</strong> {s.ideal}</p>
+                {s.price && <p class="service-meta"><strong>Prezzo:</strong> {s.price}</p>}
+
+                <a href={s.link} class="service-more">Scopri di più: {s.title} &rarr;</a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
       </div>
     </section>
+
+  
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="block-title">Glossario</h2>
+        <p class="glossary-intro">I termini che trovi più spesso in questa pagina, spiegati in breve.</p>
+        <dl class="glossary">
+          {terms.map((t) => (
+            <div>
+              <dt><dfn id={t.id}>{t.name}</dfn></dt>
+              <dd>{t.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <ServiceFaq faq={faqs} />
+
+    <Contact />
   </main>
 
   <Footer />
 </Layout>
 
 <style>
-  /* ===== Layout ===== */
-  .container {
+  /* ===== Intestazione con sfondo animato ===== */
+  .hero-container {
     position: relative;
     overflow: hidden;
-    /* spazio sopra: il titolo parte sotto la navbar fissa */
-    padding-top: clamp(110px, 14vh, 150px);
-    /* spazio sotto: lascia respiro alla sfumatura finale */
+    padding-top: clamp(110px, 14vh, 150px); /* il titolo parte sotto la navbar fissa */
     padding-bottom: 160px;
   }
 
@@ -181,11 +306,8 @@ const schema = [
     position: absolute;
     inset: 0;
     z-index: 0;
-    pointer-events: auto; /* permette al mouse di interagire con l'acqua */
   }
 
-  /* Sfumatura verso il nero in fondo alla sezione.
-     Cambia il colore se il fondo del sito non è nero puro. */
   .fade-bottom {
     position: absolute;
     left: 0;
@@ -194,142 +316,263 @@ const schema = [
     height: 260px;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.6) 75%,
-      #000 100%
-    );
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 75%, #000 100%);
   }
 
-  /* Titolo visibile solo a Google e ai lettori di schermo */
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  /* ===== Intestazione ===== */
-  .text-center,
-  .section-subtitle {
-    position: relative;
-    z-index: 2;
-    pointer-events: none; /* lascia passare il mouse al fluido sotto */
-  }
-
-  .section-subtitle p {
-    margin-bottom: 5px;
-  }
-
-  /* ===== Lista servizi ===== */
+  /* Il contenuto sta sopra lo sfondo animato */
+  .page-intro,
+  .block-title,
+  .toc,
   .services-list {
     position: relative;
     z-index: 2;
+  }
+
+  .page-intro {
+    max-width: 760px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+
+  .page-intro .section-subtitle {
+    margin-bottom: 12px;
+  }
+
+  /* ===== Titoli di sezione ===== */
+  .block-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* ===== Indice in stile libro ===== */
+  .toc {
+    max-width: 760px;
+    margin: 0 auto 56px;
+    padding: 32px 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .toc-title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    opacity: 0.6;
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 10px 0;
+    font-size: 17px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .toc-number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    opacity: 0.5;
+  }
+
+  /* Puntini che riempiono lo spazio tra titolo e freccia, come in un libro */
+  .toc-dots {
+    flex: 1;
+    min-width: 24px;
+    border-bottom: 2px dotted var(--border-hover);
+  }
+
+  .toc a:hover .toc-text,
+  .toc a:hover .toc-arrow {
+    color: #60a5fa;
+  }
+
+  /* ===== Schede dei servizi ===== */
+  .services-list {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    max-width: 1150px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
   .service-row {
-    position: relative; /* necessario per il link esteso a tutta la card */
     display: grid;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 90px 1fr;
     gap: 24px;
-    align-items: start;
     padding: 32px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    overflow: hidden;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .service-row:hover {
-    border-color: var(--border-hover);
-    transform: translateY(-2px);
+    scroll-margin-top: 90px; /* l'ancora non finisce sotto la navbar */
   }
 
   .service-number {
     font-family: var(--font-display);
     font-size: 42px;
     font-weight: 800;
-    color: var(--text);
     line-height: 1;
-  }
-
-  .service-content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .service-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    color: var(--text);
   }
 
   .service-title {
+    margin: 0 0 12px;
     font-family: var(--font-display);
     font-size: 22px;
     font-weight: 700;
-    color: var(--text);
     line-height: 1.25;
-    margin: 0;
   }
 
-  /* ===== Link (esteso a tutta la card) ===== */
-  .service-link {
-    color: inherit;
+  .service-title a {
+    color: var(--text);
     text-decoration: none;
-    transition: color 0.2s ease;
   }
 
-  .service-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  .service-link:hover,
-  .service-row:hover .service-link {
+  .service-title a:hover {
     color: #60a5fa;
   }
 
-  /* ===== Tag e descrizione ===== */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .tag {
-    font-size: 13px;
-    font-weight: 600;
+  .service-desc,
+  .service-meta,
+  .service-includes {
+    font-size: 15px;
+    line-height: 1.65;
     color: var(--text);
-    border: 1px solid var(--border-hover);
-    border-radius: 999px;
-    padding: 6px 16px;
   }
 
   .service-desc {
+    margin: 0 0 16px;
+    opacity: 0.85;
+  }
+
+  .service-label {
+    margin: 0 0 6px;
     font-size: 15px;
+    font-weight: 700;
     color: var(--text);
-    opacity: 0.75;
-    line-height: 1.65;
-    max-width: 720px;
+  }
+
+  .service-includes {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    opacity: 0.85;
+  }
+
+  .service-meta {
+    margin: 0 0 6px;
+    opacity: 0.85;
+  }
+
+  .service-more {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #60a5fa;
+    text-decoration: none;
+  }
+
+  .service-more:hover {
+    text-decoration: underline;
+  }
+
+  /* ===== Come lavoro ===== */
+  .narrow {
+    max-width: 760px;
+  }
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0;
     margin: 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .steps h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .steps h3::before {
+    content: counter(step) ". ";
+    color: #60a5fa;
+  }
+
+  .steps p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    opacity: 0.8;
+  }
+
+  /* ===== Glossario ===== */
+  .glossary-intro {
+    text-align: center;
+    color: var(--text);
+    opacity: 0.8;
+    margin: 0 0 24px;
+  }
+
+  .glossary {
+    margin: 0;
+  }
+
+  .glossary div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .glossary dt {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .glossary dfn {
+    font-style: normal;
+    scroll-margin-top: 90px;
+  }
+
+  .glossary dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    opacity: 0.8;
   }
 
   /* ===== Mobile ===== */
   @media (max-width: 640px) {
-    .container {
+    .hero-container {
       padding-bottom: 120px;
     }
 
@@ -339,11 +582,25 @@ const schema = [
 
     .service-row {
       grid-template-columns: 1fr;
+      gap: 12px;
       padding: 24px;
     }
 
     .service-number {
       font-size: 32px;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .toc {
+      padding: 24px 20px;
+    }
+
+    .toc a {
+      font-size: 15px;
+      gap: 10px;
     }
   }
 </style>

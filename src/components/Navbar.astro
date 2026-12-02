@@ -27,7 +27,7 @@
 
       <li><a href="/progetti">Progetti</a></li>
       <li><a href="/blog">Blog</a></li>
-      <li><a href="#contatti">Contatti</a></li>
+      <li><a href="/#contatti" class="nav-contact">Contatti</a></li>
     </ul>
 
     <button class="nav-hamburger" aria-label="Menu" id="hamburger">
@@ -42,26 +42,25 @@
     <li><a href="/chi-sono" class="mobile-link">Chi Sono</a></li>
 
     <li class="mobile-dropdown" id="mobileDropdown">
-      <div class="mobile-dropdown-row">
-        <a href="/servizi" class="mobile-link">Servizi</a>
-        <button class="mobile-arrow-btn" id="mobileServicesBtn" aria-label="Mostra i servizi" aria-expanded="false">
-          <span class="arrow" style="color:rgb(139, 7, 117);">&#9660;</span>
-        </button>
-      </div>
+      <button class="mobile-dropdown-toggle" id="mobileServicesBtn" aria-expanded="false" aria-controls="mobileSubmenu">
+        Servizi
+        <span class="arrow" style="color:rgb(139, 7, 117);">&#9660;</span>
+      </button>
       <ul class="mobile-submenu" id="mobileSubmenu">
-           <li><a href="/realizzazione-siti-web">01 Realizzazione Siti Web</a></li>
-          <li><a href="/realizzazione-ecommerce">02 Realizzazione E-commerce</a></li>
-          <li><a href="/servizio-fotografico">03 Servizi Fotografici e Video</a></li>
-          <li><a href="/gestione-social-media">04 Gestione Social Media</a></li>
-          <li><a href="/ottimizzazione-profilo-google-business">05 La tua attività su Google Maps</a></li>
-          <li><a href="/analisi-di-mercato-e-strategia-360">06 Analisi di mercato: concorrenti, prezzi e come farti scegliere</a></li>
-          <li><a href="/analisi-dati-powerbi">07 Analisi Dati con Power BI</a></li>
-           </ul>
+        <li><a href="/servizi" class="mobile-sublink mobile-sublink-all">Tutti i servizi &rarr;</a></li>
+        <li><a href="/realizzazione-siti-web" class="mobile-sublink">01 Realizzazione Siti Web</a></li>
+        <li><a href="/realizzazione-ecommerce" class="mobile-sublink">02 Realizzazione E-commerce</a></li>
+        <li><a href="/servizio-fotografico" class="mobile-sublink">03 Servizi Fotografici e Video</a></li>
+        <li><a href="/gestione-social-media" class="mobile-sublink">04 Gestione Social Media</a></li>
+        <li><a href="/ottimizzazione-profilo-google-business" class="mobile-sublink">05 La tua attività su Google Maps</a></li>
+        <li><a href="/analisi-di-mercato-e-strategia-360" class="mobile-sublink">06 Analisi di mercato: concorrenti, prezzi e come farti scegliere</a></li>
+        <li><a href="/analisi-dati-powerbi" class="mobile-sublink">07 Analisi Dati con Power BI</a></li>
+      </ul>
     </li>
 
     <li><a href="/progetti" class="mobile-link">Progetti</a></li>
     <li><a href="/blog" class="mobile-link">Blog</a></li>
-    <li><a href="#contatti" class="mobile-link">Contatti</a></li>
+    <li><a href="/#contatti" class="mobile-link nav-contact">Contatti</a></li>
   </ul>
 </div>
 
@@ -143,7 +142,7 @@
 }
 
 .arrow {
-  font-size: 10px;
+  font-size: 16px;
   transition: transform 0.2s ease;
 }
 
@@ -253,50 +252,71 @@
 .mobile-link:hover { color: var(--text, #fff); }
 
 /* MOBILE DROPDOWN SERVIZI */
-.mobile-dropdown-row {
-  display: flex;
-  align-items: stretch;
-  border-bottom: 1px solid var(--border, #333);
-}
-
-.mobile-dropdown-row .mobile-link {
-  flex: 1;
-  border-bottom: none;
-}
-
-.mobile-arrow-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0 8px 0 20px;
+/* Su touch non esiste l'hover: tutta la riga "Servizi" apre/chiude l'elenco */
+.mobile-dropdown-toggle {
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border, #333);
+  color: var(--text-muted, #ccc);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 0;
+  cursor: pointer;
+  text-align: left;
 }
 
-.mobile-arrow-btn .arrow {
-  font-size: 12px;
+.mobile-dropdown-toggle .arrow {
+  font-size: 16px;
   transition: transform 0.2s ease;
 }
 
-.mobile-dropdown.open .arrow {
-  transform: rotate(180deg);
-}
+.mobile-dropdown.open .mobile-dropdown-toggle { color: var(--text, #fff); }
+.mobile-dropdown.open .arrow { transform: rotate(180deg); }
 
+/* Pannello come il dropdown desktop */
 .mobile-menu .mobile-submenu {
   max-height: 0;
   overflow: hidden;
-  padding: 0 0 0 16px;
+  padding: 0;
+  margin: 0;
   gap: 0;
-  transition: max-height 0.3s ease;
+  background-color: #1a1a1a;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 6px);
+  transition: max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
 }
 
 .mobile-dropdown.open .mobile-submenu {
-  max-height: 600px;
+  max-height: 800px;
+  margin: 8px 0;
+  padding: 6px 0;
+  border-color: var(--border, #333);
 }
 
 .mobile-sublink {
-  font-size: 14px;
-  padding: 10px 0;
+  display: block;
+  padding: 12px 16px;
+  color: var(--text, #fff);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background 0.2s;
+}
+
+.mobile-sublink:hover,
+.mobile-sublink:active {
+  background: rgba(255,255,255,0.08);
+}
+
+.mobile-sublink-all {
+  color: var(--text-muted, #ccc);
+  border-bottom: 1px solid var(--border, #333);
 }
 
 @media (max-width: 900px) {
@@ -311,6 +331,14 @@
   const servicesBtn = document.getElementById('mobileServicesBtn');
   const mobileDropdown = document.getElementById('mobileDropdown');
 
+  // "Contatti" punta di default alla sezione in Home (/#contatti), così funziona su
+  // ogni pagina. Se la pagina corrente ha già la sezione contatti, resta qui.
+  if (document.getElementById('contatti')) {
+    document.querySelectorAll('a.nav-contact').forEach(link => {
+      link.setAttribute('href', '#contatti');
+    });
+  }
+
   // Chiude il menu e richiude anche l'elenco dei servizi
   function closeMenu() {
     menu?.classList.remove('open');
@@ -324,7 +352,7 @@
   });
 
   // Chiudi quando si tocca un link del menu
-  document.querySelectorAll('.mobile-link').forEach(link => {
+  document.querySelectorAll('.mobile-link, .mobile-sublink').forEach(link => {
     link.addEventListener('click', closeMenu);
   });
 

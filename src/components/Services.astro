@@ -1,36 +1,42 @@
 ---
+/* Home: anteprima dei servizi in ottica "cosa ottieni".
+   Testi brevi e diversi dalla pagina /servizi, che contiene i dettagli. */
 const services = [
   {
-    title: "Realizzazione Siti Web Artigianali",
-    desc: "Sviluppo siti web su misura tramite codice o CMS (WordPress). Garantisco il massimo controllo su prestazioni, indicizzazione sulle ricerche Google e posizionamento sui motori di ricerca e assistenti IA come ChatGPT.",
-    tags: ["Sviluppo Siti Web", "SEO e Posizionamento", "Landing Page Efficaci"], 
+    title: "Un sito che ti fa trovare",
+    desc: "Siti web veloci, pensati per comparire su Google e nelle risposte di ChatGPT.",
     link: "/realizzazione-siti-web",
   },
   {
-    title: "Realizzazione E-Commerce",
-    desc: "Sviluppo di e-commerce professionali su WooCommerce, Shopify o codice su misura. Vendi i tuoi prodotti e servizi 24/7 con piattaforme veloci, sicure e ottimizzate per la conversione su Google e AI.",
-    tags: ["E-Commerce WooCommerce", "Shopify Store", "Vendita Online"],
+    title: "Vendi online, 24 ore su 24",
+    desc: "E-commerce su WooCommerce o Shopify, semplici da gestire ogni giorno.",
     link: "/realizzazione-ecommerce",
   },
   {
-    title: "Servizio Fotografico e Video",
-    desc: "Produzione di foto e video aziendali. Creo contenuti visivi su misura per sito web, social media e materiale pubblicitario.",
-    tags: ["Foto Aziendali", "Video Making", "Content Creation"],
+    title: "Immagini che ti rappresentano",
+    desc: "Foto e video professionali per sito, social e cataloghi.",
     link: "/servizio-fotografico",
   },
   {
-    title: "Gestione Social Media",
-    desc: "Gestione professionale di Instagram, Facebook e LinkedIn. Dalla strategia e piano editoriale alla redazione dei testi: trasformo i social in canali attivi per acquisire clienti.",
-    tags: ["Social Media Marketing", "Piano Editoriale"],
-    color: "#771818",
+    title: "Social attivi, senza perdere tempo",
+    desc: "Gestisco Instagram, Facebook e LinkedIn al posto tuo.",
     link: "/gestione-social-media",
   },
-{
-  title: "Ottimizzazione Google Business Profile",
-  desc: "Ottimizzazione della scheda Google Maps per far trovare la tua attività ai clienti di zona. Collegamento con il sito, foto, orari e recensioni per apparire nelle ricerche locali.",
-  tags: ["Google Maps"],
-  link: "/ottimizzazione-profilo-google-business",
-}
+  {
+    title: "Più clienti dalla tua zona",
+    desc: "Una scheda Google Maps curata per farti trovare da chi è vicino.",
+    link: "/ottimizzazione-profilo-google-business",
+  },
+  {
+    title: "Un motivo per scegliere te",
+    desc: "Analisi di concorrenti e prezzi per distinguerti nel tuo mercato.",
+    link: "/analisi-di-mercato-e-strategia-360",
+  },
+  {
+    title: "Decisioni basate sui numeri",
+    desc: "Dashboard Power BI che rendono chiari i dati della tua azienda.",
+    link: "/analisi-dati-powerbi",
+  },
 ];
 ---
 
@@ -38,44 +44,36 @@ const services = [
   <div class="container">
 
     <div class="text-center" style="margin-bottom: 16px;">
-      <h2 class="section-title">Servizi di web design e marketing ad Ancona</h2>
+      <h2 class="section-title">Cosa ottieni per la tua attività</h2>
     </div>
 
-    <div class="section-subtitle text-center">
-      <p>Sviluppo siti web ed e-commerce ottimizzati per posizionarti al primo posto su Google, Google Maps e ChatGPT.</p>
-      <p>Analisi di mercato e piani di marketing: scopri i tuoi punti di forza e debolezza per conquistare il tuo mercato.</p>
-      <p>Il risultato è un mix digitale completo che dà alla tua azienda una presenza online forte e strutturata a 360°.</p>
-    </div>
+    <p class="section-subtitle text-center">
+      Più visibilità, più credibilità e più clienti: online, su Google Maps e sui social.
+    </p>
 
-    <div class="services-list">
+    <ul class="services-list">
       {services.map((s, i) => (
-        <div class="service-row">
-          <div class="service-number">{String(i + 1).padStart(2, "0")}.</div>
-
-          <div class="service-content">
+        <li class="service-row">
+          <span class="service-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}.</span>
+          <div>
             <h3 class="service-title">
               <a href={s.link} class="service-link">{s.title}</a>
             </h3>
-
-            <div class="tags">
-              {s.tags.map((t) => <span class="tag">{t}</span>)}
-            </div>
-
             <p class="service-desc">{s.desc}</p>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
 
-    <button
+    <a
+      href="/servizi"
       class="mio-bottone"
-      onclick="gtag('event', 'click_bottone_servizi'); window.location.href='/servizi/';"
+      onclick="typeof gtag === 'function' && gtag('event', 'click_bottone_servizi');"
     >
-  Tutti i servizi di web design e marketing
-    </button>
+      Scopri tutti i servizi nel dettaglio
+    </a>
 
   </div>
-
 </section>
 
 <!-- Striscia di chiusura -->
@@ -95,39 +93,40 @@ const services = [
     width: 100%;
   }
 
+  .section-subtitle {
+    margin-bottom: 40px;
+  }
+
   /* ── Texture finale ── */
-.texture-finale {
-  width: 100%;
-  height: 21px;
-  background-image: url("/img/texture-egitto.svg");
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: auto 100%;
-  opacity: 0.6;
-  pointer-events: none;
-}
+  .texture-finale {
+    width: 100%;
+    height: 21px;
+    background-image: url("/img/texture-egitto.svg");
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: auto 100%;
+    opacity: 0.6;
+    pointer-events: none;
+  }
 
   /* ── Lista servizi ── */
   .services-list {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    max-width: 1150px;
+    gap: 16px;
+    max-width: 900px;
     margin: 0 auto;
-  }
-
-  .section-subtitle p {
-    margin-bottom: 5px;
+    padding: 0;
   }
 
   .service-row {
-    position: relative;
+    position: relative; /* per il link esteso a tutta la riga */
     display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 24px;
-    align-items: start;
-    padding: 32px;
-    overflow: hidden;
+    grid-template-columns: 70px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 24px 28px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -141,22 +140,16 @@ const services = [
 
   .service-number {
     font-family: var(--font-display);
-    font-size: 42px;
+    font-size: 32px;
     font-weight: 800;
     line-height: 1;
     color: var(--text);
   }
 
-  .service-content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
   .service-title {
-    margin: 0;
+    margin: 0 0 6px;
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.25;
     color: var(--text);
@@ -168,7 +161,7 @@ const services = [
     transition: color 0.2s ease;
   }
 
-  .service-link:hover {
+  .service-row:hover .service-link {
     color: #60a5fa;
   }
 
@@ -179,60 +172,45 @@ const services = [
     inset: 0;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .tag {
-    padding: 6px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    border: 1px solid var(--border-hover);
-    border-radius: 999px;
-  }
-
   .service-desc {
-    max-width: 720px;
     margin: 0;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--text);
     opacity: 0.75;
   }
 
   /* ── Bottone ── */
-.mio-bottone {
-  display: block;
-  width: fit-content;
-  margin: 48px auto 0;
-  padding: 14px 36px;
-  border: none;
-  border-radius: 22px;
-  font-size: 17px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
+  .mio-bottone {
+    display: block;
+    width: fit-content;
+    margin: 48px auto 0;
+    padding: 14px 36px;
+    border-radius: 22px;
+    background: var(--text, #fff);
+    color: #0a0a0a;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
 
-.mio-bottone:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
+  .mio-bottone:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
 
   /* ── Mobile ── */
   @media (max-width: 640px) {
     .service-row {
       grid-template-columns: 1fr;
-      padding: 24px;
+      gap: 8px;
+      padding: 20px;
     }
 
     .service-number {
-      font-size: 32px;
+      font-size: 24px;
     }
 
     .texture-finale {
