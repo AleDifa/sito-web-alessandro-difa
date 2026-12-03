@@ -150,6 +150,11 @@
     display: block;
   }
 
+  /* Su mobile la striscia 14/2 sarebbe alta circa 50px */
+  @media (max-width: 768px) {
+    .footer-video { aspect-ratio: 16 / 9; }
+  }
+
   @media (max-width: 480px) {
     .footer-legal {
       flex-direction: column;

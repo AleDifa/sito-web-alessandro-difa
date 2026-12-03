@@ -230,12 +230,31 @@ const schema = [
     position: absolute;
     top: 0;
     left: 0;
-    transition: transform 28s linear;
+    transition: transform 14s linear;
   }
 
   /* Quando vai in hover sulla card, l'immagine slitta verso l'alto */
-  .project-card:hover .image-wrapper img {
-   transform: translateY(calc(-200% + 480px));
+  @media (hover: hover) {
+    .project-card:hover .image-wrapper img {
+      transform: translateY(calc(-100% + 480px));
+    }
+  }
+
+  /* Touch (niente mouse): scorre da sola mentre l'immagine è visibile */
+  @media (hover: none) {
+    .image-wrapper img {
+      animation: scorriProgetto 16s ease-in-out 0.6s infinite alternate paused;
+    }
+    .image-wrapper.in-view img { animation-play-state: running; }
+  }
+
+  @keyframes scorriProgetto {
+    from { transform: translateY(0); }
+    to   { transform: translateY(calc(-100% + 480px)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-wrapper img { animation: none; transition: none; }
   }
   /* ------------------------------------------- */
 
@@ -275,3 +294,12 @@ const schema = [
     }
   }
 </style>
+
+<script>
+  // Attiva lo scorrimento automatico (solo touch, vedi CSS) quando lo screenshot è in vista
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)),
+    { threshold: 0.5 }
+  );
+  document.querySelectorAll('.image-wrapper').forEach((el) => observer.observe(el));
+</script>

@@ -24,7 +24,7 @@ const foto = [
 const brand = ["Toyota", "Stellantis", "Alpitour", "Ministero dell'Ambiente e della Sicurezza Energetica"];
 
 // Testo della bio (usato sia nel paragrafo visibile sia nella "description" dello schema)
-const bio = "Strategia di marketing, fotografie dei tuoi prodotti e servizi per il sito e tecnologia in un'unica figura. Creo siti web che funzionano e faccio in modo che la tua attività compaia su Google quando i clienti cercano i tuoi servizi.";
+const bio = "Strategia di marketing, fotografie dei tuoi prodotti e servizi per il sito e tecnologia in un'unica figura.\n\nCreo siti web che funzionano e faccio in modo che la tua attività compaia su Google quando i clienti cercano i tuoi servizi.";
 
 // Competenze: sono i titoli dei passi in "Cosa offro e come lavoro" più sotto.
 // Le usa lo schema (knowsAbout), così il JSON-LD dice solo cose scritte nella pagina.
@@ -68,7 +68,7 @@ const schema = [
     "@type": "Person",
     "@id": PERSON_ID,
     name: nome,
-    description: bio,
+    description: bio.replace(/\s+/g, ' '),
     image: `${siteUrl}${foto[0].src}`,
     address: {
       "@type": "PostalAddress",
@@ -274,6 +274,7 @@ const schema = [
   }
 
   .lead {
+    white-space: pre-line; /* mostra gli a capo scritti nella bio */
     margin: 18px auto 0;
     max-width: 640px;
     font-size: 17px;
@@ -476,6 +477,10 @@ const schema = [
     }
     .bento-1 { grid-column: 1 / span 2; grid-row: 1; }
     .lead { font-size: 16px; }
+    /* Prime tre aziende sulla stessa riga, il Ministero sotto a tutta larghezza */
+    .brand-list { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
+    .brand-list li { font-size: 13px; padding: 8px 6px; text-align: center; }
+    .brand-list li:last-child { grid-column: 1 / -1; }
     .button { white-space: normal; }
   }
 
