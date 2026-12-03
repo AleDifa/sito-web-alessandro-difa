@@ -10,6 +10,10 @@ export default defineConfig({
   },
 
   vite: {
+    build: {
+      // Mantiene i prefissi -webkit- (background-clip: text, mask) per i browser meno recenti
+      cssTarget: ['chrome87', 'safari14', 'firefox78', 'edge88']
+    },
     server: {
       allowedHosts: true
     }

@@ -17,6 +17,30 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, child
     // isMobile DEVE essere dichiarato qui, dentro l'effect
     const isMobile = window.matchMedia('(max-width: 600px)').matches;
 
+    // Riduce il font finché il testo entra tutto sotto la navbar
+    // e le righe "nowrap" stanno nella larghezza dello schermo
+    const fitText = () => {
+      const wrapper = wrapperRef.current;
+      if (!wrapper) return;
+      const text = wrapper.querySelector('.text');
+      const nowrapLines = wrapper.querySelectorAll('.line--nowrap');
+      text.style.fontSize = '';
+      const cs = getComputedStyle(wrapper);
+      const maxH = wrapper.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const overflows = () =>
+        text.offsetHeight > maxH ||
+        Array.from(nowrapLines).some((l) => l.scrollWidth > l.clientWidth);
+
+      let size = parseFloat(getComputedStyle(text).fontSize);
+      while (size > 12 && overflows()) {
+        size -= 0.5;
+        text.style.fontSize = `${size}px`;
+      }
+    };
+    fitText();
+    document.fonts?.ready.then(fitText);
+    ScrollTrigger.addEventListener('refresh', fitText);
+
     const ctx = gsap.context(() => {
       const chars = wrapperRef.current.querySelectorAll('.char');
 
@@ -80,7 +104,10 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, child
       tl.to({}, { duration: 1 }); // pausa finale a testo completo
     }, wrapperRef);
 
-    return () => ctx.revert();
+    return () => {
+      ScrollTrigger.removeEventListener('refresh', fitText);
+      ctx.revert();
+    };
   }, [lines]);
 
   return (
@@ -90,6 +117,7 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, child
           const lineText = typeof line === 'string' ? line : line.text;
           const isItalic = typeof line === 'object' && line.italic;
           const isBold = typeof line === 'object' && line.bold;
+          const isNowrap = typeof line === 'object' && line.nowrap;
           const hasGap = typeof line === 'object' && line.gapBefore;
           const isLeafStart = typeof line === 'object' && line.leafStart;
           const hasLeaf = typeof line === 'object' && line.leaf && leafSrc;
@@ -99,7 +127,7 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, child
 
           return (
             <Tag
-              className={`line${isItalic ? ' line--italic' : ''}${isBold ? ' line--bold' : ''}${hasGap ? ' line--gap' : ''}${isLeafStart ? ' line--leaf-start' : ''}`}
+              className={`line${isItalic ? ' line--italic' : ''}${isBold ? ' line--bold' : ''}${isNowrap ? ' line--nowrap' : ''}${hasGap ? ' line--gap' : ''}${isLeafStart ? ' line--leaf-start' : ''}`}
               key={lineKey}
               style={lineColor ? { '--char-color': lineColor } : undefined}
             >

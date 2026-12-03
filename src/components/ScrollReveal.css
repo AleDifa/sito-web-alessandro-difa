@@ -76,6 +76,11 @@ h1.line, h2.line, h3.line {
   font-weight: 700;
 }
 
+/* riga che non va mai a capo */
+.line--nowrap {
+  white-space: nowrap;
+}
+
 /* stacco visivo prima della riga */
 .line--gap {
   margin-top: 1.6em;
@@ -144,4 +149,10 @@ h1.line, h2.line, h3.line {
 
   @media (max-width: 600px) {
     :root { --nav-h: 64px; }
+    .textRevealWrapper {
+      padding-top: calc(var(--nav-h) + 20px);  /* spazio per il picchio */
+      padding-bottom: 1rem;
+    }
+    .text { max-width: 100%; }
+    .line--gap { margin-top: 1.1em; }
   }

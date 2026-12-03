@@ -3,10 +3,10 @@ import ScrollReveal from './ScrollReveal.jsx';
 
 const introLines = [
   { text: "Opero in tutta la", leaf: true },   // leaf: true -> dopo il testo compare la scritta SVG "Regione Marche"
-  { text: "realizzazione siti web,", tag: "h2", bold: true },
-  { text: "realizzazione ecommerce,", tag: "h2", bold: true },
-  { text: "fotografo prodotti,", tag: "h2", bold: true },
-  { text: "gestione social per aziende", tag: "h2", bold: true },
+  { text: "realizzazione siti web,", tag: "h2", bold: true, nowrap: true },
+  { text: "realizzazione ecommerce,", tag: "h2", bold: true, nowrap: true },
+  { text: "fotografo prodotti,", tag: "h2", bold: true, nowrap: true },
+  { text: "gestione social per aziende", tag: "h2", bold: true, nowrap: true },
 
   // leafStart: true -> da qui la scritta si gira e mostra il picchio
   { text: "Quando una persona chiede consiglio a Google e all'intelligenza artificiale (ChatGpt, Perplexity, Gemini) trova te o i tuoi competitor ?", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
@@ -61,6 +61,18 @@ mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 10
   font-weight: 400;
   line-height: 1.5;
   color: rgba(245, 243, 238, 0.88);
+}
+
+@media (max-width: 600px) {
+  .intro-content {
+    width: 100%;
+    padding: 0 16px;
+  }
+  /* in em: si riduce insieme al testo sopra */
+  .intro-geo {
+    font-size: max(0.75em, 13px);
+    line-height: 1.4;
+  }
 }
 
 .intro-geo a {

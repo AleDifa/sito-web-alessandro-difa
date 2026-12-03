@@ -262,7 +262,8 @@
     z-index: 1;
   }
 
-  .rank-content { max-width: 540px; }
+  .rank-content { max-width: 540px; min-width: 0; }
+  .rank-visual { min-width: 0; }
 
   .rank-title {
     font-family: var(--font-display);
@@ -289,7 +290,7 @@
   .rstat-divider { width: 1px; height: 34px; background: var(--border); margin: 0 24px; flex-shrink: 0; }
 
   /* SERP card */
-  .serp-tilt { position: relative; width: 100%; max-width: 420px; perspective: 1200px; }
+  .serp-tilt { position: relative; width: 100%; min-width: 0; max-width: 420px; perspective: 1200px; }
 
   .serp-card {
     background: rgba(255,255,255,0.035);
@@ -318,8 +319,9 @@
     color: var(--text-muted);
     font-size: 12.5px;
   }
-  .serp-typed { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(240,240,240,0.85); }
-  .serp-caret { width: 1px; height: 12px; background: rgba(147,197,253,0.8); animation: caretBlink 0.9s step-end infinite; }
+  /* width: 0 -> il testo digitato non può mai allargare la card */
+  .serp-typed { flex: 1 1 0; width: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(240,240,240,0.85); }
+  .serp-caret { flex-shrink: 0; width: 1px; height: 12px; background: rgba(147,197,253,0.8); animation: caretBlink 0.9s step-end infinite; }
   @keyframes caretBlink { 50% { opacity: 0; } }
 
   /* 3 righe da 130px: posizioni 0 / 130 / 260 */
@@ -401,7 +403,7 @@
   @keyframes floatChip { 50% { transform: translateY(-8px); } }
 
   @media (max-width: 960px) {
-    .rank-layout { grid-template-columns: 1fr; }
+    .rank-layout { grid-template-columns: minmax(0, 1fr); }
     .rank-content { max-width: 100%; text-align: center; }
     .rank-stats { justify-content: center; }
     .rank-visual { display: flex; justify-content: center; margin-top: 12px; }
@@ -409,6 +411,8 @@
 
   @media (max-width: 680px) {
     .rank-stats { display: none; }
+    .serp-searchbar { padding: 8px 10px; gap: 6px; font-size: 11px; }
+    .serp-searchbar svg { flex-shrink: 0; }
   }
 
 
@@ -590,8 +594,20 @@
   }
 
   @media (max-width: 900px) {
-    .gb-section { padding: 80px 20px; }
-    .gb-section::before { background-size: cover; -webkit-mask-size: cover; mask-size: cover; }
+    .gb-section { padding: 130px 20px; }
+    /* Texture verticale dedicata + strappi vettoriali a misura fissa:
+       la banda desktop, stirata in verticale, risultava sgranata. */
+    .gb-section::before {
+      background: #f1f0ee url("/img/banda-giornale-mobile.webp") center / cover no-repeat;
+      -webkit-mask-image: url("/img/banda-strappo-sopra.svg"), linear-gradient(#000, #000), url("/img/banda-strappo-sotto.svg");
+              mask-image: url("/img/banda-strappo-sopra.svg"), linear-gradient(#000, #000), url("/img/banda-strappo-sotto.svg");
+      -webkit-mask-position: center top, center 120px, center bottom;
+              mask-position: center top, center 120px, center bottom;
+      -webkit-mask-size: 900px 125px, 100% calc(100% - 240px), 900px 125px;
+              mask-size: 900px 125px, 100% calc(100% - 240px), 900px 125px;
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+    }
     .gb-visual { grid-template-columns: 1fr; }
     .gb-map-mock { height: 260px; }
     .main-pin { top: 50%; left: 50%; }
