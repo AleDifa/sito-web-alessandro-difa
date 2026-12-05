@@ -17,13 +17,11 @@ interface Props {
   included: Item[];
   faqs: FaqItem[];
   faqBg?: string;    // foto di sfondo delle FAQ
-  faqBgRatio?: string; // proporzioni della foto, es. "1264 / 848"
 }
 
 const {
   title, heading, sub, packages, defaultPkg, included, faqs,
   faqBg = '/img/sfondo-cristalli-quarzo.webp',
-  faqBgRatio = '1264 / 848',
 } = Astro.props;
 const titleLines = Array.isArray(title) ? title : [title];
 ---
@@ -34,7 +32,13 @@ const titleLines = Array.isArray(title) ? title : [title];
 <section class="pricing section" aria-labelledby="pacchetti-title">
   <div class="container">
     <header class="page-head">
-      <h1 class="hero-title">{titleLines.map((t) => <span class="title-line">{t}</span>)}</h1>
+      <h1 class="hero-title">
+        {titleLines.map((t) => (
+          <span class="title-line">
+            {t.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="title-word">{w}</span></>)}
+          </span>
+        ))}
+      </h1>
       <h2 id="pacchetti-title" class="page-title">{heading}</h2>
       {sub && <p class="page-sub">{sub}</p>}
     </header>
@@ -62,7 +66,7 @@ const titleLines = Array.isArray(title) ? title : [title];
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="faq section" aria-labelledby="faq-title" style={`--faq-bg: url("${faqBg}"); --faq-bg-ratio: ${faqBgRatio};`}>
+<section class="faq section" aria-labelledby="faq-title" style={`--faq-bg: url("${faqBg}")`}>
   <div class="container">
     <h2 id="faq-title" class="block-title">Domande frequenti</h2>
 
@@ -166,7 +170,8 @@ const titleLines = Array.isArray(title) ? title : [title];
     color: #842020;
   }
 
-  .title-line { display: block; white-space: nowrap; }
+  .title-line { display: block; }
+  .title-word { white-space: nowrap; } /* va a capo tra le parole, mai dentro (es. E-commerce) */
 
   .page-title {
     margin: 0 0 12px;
@@ -225,27 +230,19 @@ const titleLines = Array.isArray(title) ? title : [title];
   .inc-list strong { color: var(--ink); font-weight: 600; }
 
   /* ================= FAQ ================= */
-  /* Foto dei quarzi sfumata nel nero sopra e sotto, scurita per leggere le domande.
-     La foto sta in un livello ad altezza fissa: aprendo una FAQ la sezione
-     si allunga ma la foto non si ingrandisce. */
+  /* Foto come sfondo della sezione (come il deserto della home), senza deformarla:
+     larga quanto la sezione, ma almeno 150vh. Così su mobile è alta circa quanto lo
+     schermo e mostra il centro della foto; la grandezza non dipende dall'altezza della
+     sezione, quindi aprendo una FAQ non si ingrandisce. Le foto hanno il fondo nero,
+     quindi i bordi si fondono con lo sfondo della pagina. */
   .faq {
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--faq-bg) center bottom / max(100%, 150vh) auto no-repeat; /* parte dal fondo della sezione */
   }
-  .faq::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 0;
-    aspect-ratio: var(--faq-bg-ratio, 1264 / 848);
-    min-height: 720px;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--bg) 0%, rgba(9, 2, 3, 0.55) 22%, rgba(9, 2, 3, 0.55) 70%, var(--bg) 100%),
-      var(--faq-bg) center / cover no-repeat;
-  }
+  .faq > .container { width: 100%; }
 
   .faq-list {
     display: flex;
@@ -257,8 +254,9 @@ const titleLines = Array.isArray(title) ? title : [title];
 
   .faq-item {
     padding: 18px 24px;
-    background: rgba(19, 19, 21, 0.82);
-    backdrop-filter: blur(6px);
+    background: rgba(19, 19, 21, 0.7);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
     border: 1px solid var(--line);
     border-radius: 14px;
   }

@@ -36,6 +36,7 @@ html, body {
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%; /* iOS e browser in-app (Instagram) non ingrandiscono il testo */
   text-size-adjust: 100%;
   overflow-x: hidden;  
 }
