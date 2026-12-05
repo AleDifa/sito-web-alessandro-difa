@@ -1,73 +1,100 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import RelatedArticle from '../components/RelatedArticle.astro';
+import Footer from '../components/Footer.astro';
+import PacchettiServizio from '../components/PacchettiServizio.astro';
 import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema } from '../lib/schema';
 
-const contactHref = '/#contatti';
+// Apre la chat WhatsApp con il messaggio già scritto
+const whatsapp = (msg) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
-const products = [
+/* ================= PACCHETTI =================
+   Un solo riquadro: il selettore in alto cambia il pacchetto mostrato.
+   Tutti i pacchetti sono comunque nell'HTML (leggibili da Google e IA). */
+const packages = [
   {
     id: 'sito-leggero',
-    title: 'Sito Leggero',
-    price: 'A partire da 400€',
-    desc: 'Per chi vuole essere online e ottenere credibilità, senza impelagarsi. Una o due pagine ordinate e rapide da consultare.',
-    ideal: 'consulenti indipendenti, associazioni, piccole realtà locali e landing page di una sola pagina.',
-    cta: 'Light',
+    tab: 'Vetrina',
+    kicker: 'Per iniziare',
+    title: 'Sito vetrina',
+    subtitle: 'La tua attività online, chiara e credibile',
+    price: '400',
+    features: [
+      '1 o 2 pagine ordinate e veloci',
+      'Chi sei, cosa fai e come contattarti',
+      'Pulsante WhatsApp e modulo contatti',
+      'Collegamento a Google Maps e social',
+      'SEO di base per farti trovare',
+    ],
+    ideal: 'consulenti indipendenti, associazioni, piccole realtà locali e landing page.',
+    cta: 'Chiedi info sul sito vetrina',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni sul sito vetrina'),
   },
   {
     id: 'sito-professionale',
-    title: 'Sito Professionale',
-    price: 'A partire da 1.300€',
-    desc: "Per chi vuole farsi trovare dai clienti ed essere suggerito dalle intelligenze artificiali come ChatGPT e Gemini. Fai conoscere il tuo valore e trasforma l'interesse in vendite.",
-    ideal: 'professionisti, studi, aziende e attività che vogliono crescere online.',
-    cta: 'Professional',
-  },
-  {
-    id: 'negozio-online',
-    title: 'Negozio online',
-    price: 'A partire da 1.500€',
-    desc: 'Aperto 24 ore su 24, aggiornato e semplice da usare.',
-    ideal: 'negozi, artigiani e chi desidera vendere online.',
-    cta: 'E-commerce',
-  },
-  {
-    id: 'assistenza',
-    title: 'Assistenza e Restyling',
-    price: 'A partire da 50€',
-    desc: 'Gestione e manutenzione continua del sito, risoluzione bug e restyling su misura.',
-    ideal: 'chi ha già un sito e vuole tenerlo aggiornato, sicuro e funzionante.',
-    cta: 'Restyle',
+    tab: 'Professionale',
+    badge: 'Top',
+    kicker: 'Il più richiesto',
+    title: 'Sito web professionale',
+    subtitle: 'Costruito per portarti clienti',
+    price: '1.300',
+    features: [
+      'Pagine dedicate a ogni tuo servizio',
+      'SEO per apparire su Google',
+      'Ottimizzazione per ChatGPT e Gemini',
+      'Testi scritti per trasformare visite in richieste',
+      'Collegamento profili: social, Maps, WhatsApp Business',
+    ],
+    ideal: 'professionisti, studi e aziende che vogliono acquisire clienti online.',
+    cta: 'Chiedi info sul sito professionale',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni sul sito web professionale'),
   },
 ];
+const defaultPkg = 'sito-professionale';
 
-const steps = [
-  {
-    title: 'Consulenza gratuita',
-    text: 'Una chiamata di 30 minuti per capire obiettivi, pubblico e budget del tuo progetto.',
-  },
-  {
-    title: 'Analisi e strategia',
-    text: 'Studio punti di forza e debolezza, concorrenza e parole chiave per definire la struttura del sito.',
-  },
-  {
-    title: 'Design e sviluppo',
-    text: "Realizzo il sito su misura, veloce e ottimizzato per Google e per gli assistenti di intelligenza artificiale.",
-  },
-  {
-    title: 'Online e supporto',
-    text: 'Pubblico il sito, ti mostro come gestirlo e resto a disposizione per assistenza e aggiornamenti.',
-  },
+/* ================= COSA RICEVERAI ================= */
+const included = [
+  { title: 'Sito su misura', text: 'fatto a codice o con WordPress, a seconda delle tue esigenze' },
+  { title: 'Foto di tua proprietà', text: 'scattate da me, se siamo vicini, o create apposta per te' },
+  { title: 'Accesso al portale del sito', text: 'la tua area personale per vedere e gestire il sito quando vuoi' },
+  { title: 'Dominio e sito tuoi', text: 'il dominio è intestato a te e il sito è di tua proprietà' },
+  { title: 'Visibilità su Google e IA', text: 'SEO e GEO inclusi, per farti trovare su Google e citare da ChatGPT e Gemini' },
+  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
 ];
 
+/* ================= FAQ ================= */
 const faqs = [
   {
+    q: 'Con chi parlo, davvero?',
+    a: 'Con me, Alessandro. Niente call center: dalla prima chiamata alla pubblicazione, e anche dopo, parli con chi realizza il tuo sito.',
+  },
+  {
+    q: 'Posso pagare a rate?',
+    a: 'Sì. Puoi dividere il pagamento in rate: le concordiamo insieme in base al pacchetto scelto.',
+  },
+  {
+    q: 'Cosa succede dopo che pago?',
+    a: 'Ti scrivo su WhatsApp e fissiamo una chiamata per definire obiettivi, contenuti e stile. Poi raccolgo testi e foto, ti mostro le bozze man mano e, quando sei soddisfatto, pubblichiamo il sito. Ti spiego anche come aggiornarlo.',
+  },
+  {
+    q: 'E se non mi trovo bene?',
+    a: "Il sito è tuo e di tua proprietà. Hai accesso libero alla tua area e al tuo dominio: con il codice segreto di trasferimento (<strong>authcode</strong>) puoi portare il sito dove vuoi, quando vuoi.",
+  },
+  {
+    q: 'Quanto costa al mese?',
+    a: 'Il sito si paga una volta sola, senza abbonamenti obbligatori. Le uniche spese ricorrenti sono dominio e hosting, che ti indico con precisione nel preventivo. Se vuoi che mi occupi io di manutenzione e aggiornamenti, concordiamo un piccolo canone mensile.',
+  },
+  {
+    q: 'Quanto tempo serve per vedere risultati?',
+    a: 'I primi segnali su Google arrivano in genere dopo qualche settimana dalla pubblicazione. Per posizionamenti stabili servono di solito dai 3 ai 6 mesi, in base alla concorrenza del tuo settore e della tua zona.',
+  },
+  {
     q: 'Quanto tempo serve per realizzare un sito?',
-    a: 'Dipende dal pacchetto e dai contenuti disponibili: un sito leggero richiede in genere poche settimane, un e-commerce qualche settimana in più. Ti do una stima precisa dopo la consulenza.',
+    a: 'Dipende dal pacchetto e dai contenuti disponibili: un sito vetrina richiede in genere poche settimane, un sito professionale qualche settimana in più. Ti do una stima precisa dopo la consulenza.',
   },
   {
     q: 'Quanto costa un sito web?',
-    a: 'Dipende dal tipo di sito: un sito leggero parte da 400€, un sito professionale da 1.300€, un negozio online da 1.500€. Cosa incide sul prezzo lo spiego in <a href="/quanto-costa-un-sito-web">quanto costa un sito web</a>.',
+    a: 'Dipende dal tipo di sito: un sito vetrina parte da 400€, un sito professionale da 1.300€. Per vendere online trovi la <a href="/realizzazione-ecommerce">realizzazione e-commerce</a>. Cosa incide sul prezzo lo spiego in <a href="/quanto-costa-un-sito-web">quanto costa un sito web</a>.',
   },
   {
     q: 'Cosa significa ottimizzare il sito per le intelligenze artificiali?',
@@ -75,34 +102,21 @@ const faqs = [
   },
   {
     q: 'Posso aggiornare il sito da solo?',
-    a: "Sì. Ti mostro come modificare i contenuti principali e, se preferisci, posso occuparmene io con il servizio di assistenza.",
-  },
-  {
-    q: 'I prezzi sono definitivi?',
-    a: 'I prezzi indicati sono di partenza: il preventivo finale dipende dalle funzionalità richieste e viene concordato prima di iniziare.',
+    a: 'Sì. Ti mostro come modificare i contenuti principali e, se hai bisogno, sono sempre disponibile.',
   },
 ];
 
 const seoTitle = "Creazione siti web: pacchetti e prezzi | Alessandro DiFa";
-const seoDescription = "Siti web su misura, e-commerce e landing page: scegli il pacchetto più adatto, con SEO per Google e assistenti IA.";
+const seoDescription = "Siti web su misura e landing page: scegli il pacchetto più adatto, con SEO per Google e assistenti IA.";
 const path = '/realizzazione-siti-web';
 
-// Articolo del blog collegato a questo servizio
-const article = {
-  href: '/quanto-costa-un-sito-web',
-  title: 'Quanto costa un sito web?',
-  desc: 'Prezzi reali, cosa incide sul costo e come evitare di spendere male.',
-};
-
-/* SCHEMA / JSON-LD: Service (subjectOf → articolo) + FAQPage + DefinedTerm (GEO) + Breadcrumb.
-   Descrive i contenuti visibili: pacchetti, FAQ e il termine GEO definito con <dfn>. */
+/* SCHEMA / JSON-LD: Service + FAQPage + DefinedTerm (GEO) + Breadcrumb. */
 const schema = [
   serviceSchema({
     path,
     name: 'Realizzazione siti web',
     description: seoDescription,
     serviceType: 'Realizzazione siti web',
-    article: article.href,
   }),
   faqSchema(faqs, path),
   ...termsSchema([{ id: 'geo', name: 'GEO (Generative Engine Optimization)', description: 'Ottimizzazione di testi e codice perché un sito venga compreso e citato dagli assistenti di intelligenza artificiale come ChatGPT e Gemini.' }], path, 'Glossario: realizzazione siti web'),
@@ -115,382 +129,14 @@ const schema = [
 
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
 <Navbar />
-<main>
-
-  <section class="hero section section--tight-bottom">
-    <div class="container">
-      <div class="hero-inner">
-
-        <h1 class="hero-title">
-          <span class="title-line">Creazione siti web</span>
-        </h1>
-
-        <p class="hero-tagline">
-          Creatività, Marketing e Strategia: siti web che ti fanno trovare
-        </p>
-
-        <p class="hero-desc">
-          <span class="hero-slash" aria-hidden="true">↳</span>
-          Ti aiuto a creare la tua presenza digitale, distinguendoti dalla concorrenza e ottimizzando il sito per farti apparire nelle ricerche che gli utenti fanno su Google e con le AI come ChatGPT e Gemini.
-          Parto dallo studio di punti di forza e debolezza per costruire un'immagine online che trasmetta i tuoi valori in maniera professionale.
-          <br />
-          Se siamo vicini posso realizzare scatti e materiale video personalizzato per il tuo brand.
-        </p>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="products section section--tight-top" aria-labelledby="pacchetti-title">
-    <div class="container container--wide">
-      <h2 id="pacchetti-title" class="block-title">Scegli il pacchetto più adatto</h2>
-
-      <div class="products-grid">
-        {products.map((p) => (
-          <article class="card" id={p.id}>
-            <div class="card-top">
-              <p class="card-price">{p.price}</p>
-              <h3 class="card-title">{p.title}</h3>
-              {p.desc && <p class="card-desc">{p.desc}</p>}
-              {p.ideal && (
-                <p class="card-ideal"><span aria-hidden="true">✦</span> Ideale per: {p.ideal}</p>
-              )}
-            </div>
-            <a class="card-btn" href={contactHref} aria-label={`Richiedi informazioni: ${p.title}`}>{p.cta}</a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="process section section--tight-top" aria-labelledby="processo-title">
-    <div class="container">
-      <h2 id="processo-title" class="block-title">Come lavoro</h2>
-
-      <ol class="steps">
-        {steps.map((s, i) => (
-          <li class="step">
-            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3 class="step-title">{s.title}</h3>
-              <p class="step-text">{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="faq section section--tight-top" aria-labelledby="faq-title">
-    <div class="container">
-      <h2 id="faq-title" class="block-title">Domande frequenti</h2>
-
-      <div class="faq-list">
-        {faqs.map((f) => (
-          <details class="faq-item">
-            <summary>{f.q}</summary>
-            <p set:html={f.a} />
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Articolo collegato (MARKUP SEMANTICO: <aside>) -->
-  <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
-
-  <div class="cta-wrap">
-    <a class="cta-main" href="https://wa.me/393924588449" target="_blank" rel="noopener noreferrer">
-      Parliamo della tua idea, del tuo progetto: <br />prenota una consulenza gratuita di 30 minuti
-    </a>
-  </div>
-
-</main>
+<PacchettiServizio
+  title="Realizzazione siti web"
+  heading="Scegli il pacchetto più adatto"
+  sub="Due soluzioni, prezzi chiari. Il sito resta sempre tuo."
+  packages={packages}
+  defaultPkg={defaultPkg}
+  included={included}
+  faqs={faqs}
+/>
+<Footer />
 </Layout>
-
-<style>
-  /* ================= TOKEN ================= */
-  main {
-    --bg: #090203;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --line: rgba(245, 243, 238, 0.12);
-    --brand: var(--accent, #3b82f6);
-    --card-bg: #131315;
-    --sea: #7dd3e0;
-    --teal: #60a5fa;
-    --price: #60a5fa;
-    --grad: linear-gradient(90deg, #60a5fa 0%, #1855ff 100%);
-    background: var(--bg);
-  }
-
-  .container {
-    position: relative;
-    z-index: 2;
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-  .container--wide { max-width: 1180px; }
-
-  .section { padding: 96px 0; }
-  .section--tight-bottom { padding-bottom: 56px; }
-  .section--tight-top { padding-top: 0; }
-
-  .block-title {
-    margin: 0 0 40px;
-    text-align: center;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: clamp(24px, 3.4vw, 36px);
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  /* ================= HERO ================= */
-  .hero {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 78vh;
-    overflow: hidden;
-  }
-
-  .hero-inner { max-width: 720px; }
-
-  .hero-title {
-    margin: 0 0 24px;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(30px, 5.5vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .title-line { display: block; }
-
-  .hero-tagline {
-    margin: 0 0 16px;
-    font-family: var(--font-serif, Georgia, 'Times New Roman', serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(19px, 2.4vw, 26px);
-    color: var(--brand);
-  }
-
-  .hero-desc {
-    margin: 0;
-    font-family: var(--font-body, inherit);
-    font-size: clamp(15px, 1.7vw, 17px);
-    line-height: 1.6;
-    color: var(--ink-dim);
-  }
-  .hero-slash { margin-right: 6px; font-style: normal; color: var(--brand); }
-
-  /* ================= PRODOTTI ================= */
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    gap: 28px;
-    padding: 36px 24px 32px;
-    text-align: center;
-    background: var(--card-bg);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    scroll-margin-top: 100px; /* evita che la navbar copra la card quando arrivi dalla home */
-    transition: transform 0.25s ease, border-color 0.25s ease;
-  }
-  .card:hover,
-  .card:target,
-  .card:focus-within {
-    border-color: var(--sea);
-  }
-  .card:hover { transform: translateY(-4px); }
-
-  .card-price {
-    margin: 0 0 18px;
-    font-style: italic;
-    font-size: 15px;
-    color: var(--price);
-  }
-
-  .card-title {
-    margin: 0 0 10px;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 17px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    color: var(--ink);
-  }
-
-  .card-desc {
-    margin: 0 0 20px;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--ink-dim);
-  }
-
-  .card-ideal {
-    margin: 0;
-    font-style: italic;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-dim);
-  }
-  .card-ideal span { font-style: normal; color: var(--sea); }
-
-  .card-btn {
-    display: inline-block;
-    padding: 12px 28px;
-    background: var(--grad);
-    border-radius: 14px;
-    color: #fff;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: transform 0.2s ease, filter 0.2s ease;
-  }
-  /* Rende cliccabile tutta la card */
-  .card-btn::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 8px;
-  }
-  .card-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-  .card-btn:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
-
-  /* ================= PROCESSO ================= */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step {
-    display: flex;
-    gap: 20px;
-    padding: 28px;
-    background: var(--card-bg);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-
-  .step-num {
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: 32px;
-    line-height: 1;
-    color: var(--teal);
-  }
-
-  .step-title {
-    margin: 0 0 8px;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 17px;
-    color: var(--ink);
-  }
-
-  .step-text {
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--ink-dim);
-  }
-
-  /* ================= FAQ ================= */
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .faq-item {
-    padding: 18px 24px;
-    background: var(--card-bg);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-
-  .faq-item summary {
-    cursor: pointer;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--ink);
-  }
-
-  .faq-item p {
-    margin: 12px 0 0;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--ink-dim);
-  }
-
-  /* ================= CTA PRINCIPALE ================= */
-  .cta-wrap {
-    display: flex;
-    justify-content: center;
-    margin: 0 5%;
-    padding-bottom: 96px;
-  }
-
-  .cta-main {
-    display: inline-block;
-    padding: 18px 40px;
-    background: var(--grad);
-    border-radius: 999px;
-    color: #fff;
-    text-align: center;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: transform 0.2s ease, filter 0.2s ease;
-  }
-  .cta-main:hover { transform: translateY(-2px); filter: brightness(1.1); }
-
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 1100px) {
-    .products-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 720px) {
-    .hero { min-height: 70vh; }
-    .steps { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 620px) {
-    .products-grid { grid-template-columns: 1fr; }
-    .cta-main { padding: 16px 24px; }
-  }
-
-  /* ================= ACCESSIBILITÀ ================= */
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-    .card:hover, .card-btn:hover, .cta-main:hover { transform: none; }
-  }
-</style>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PianoPacchetti from './PianoPacchetti.astro';
 
 const products = [
   // desc può contenere <dfn> per il termine definito (GEO): nei dati strutturati finisce solo il testo.
@@ -7,45 +8,130 @@ const products = [
     title: 'Sito vetrina',
     price: 'A partire da 400 €',
     priceFrom: 400, // usato solo nei dati strutturati
-    serviceType: 'Realizzazione sito vetrina e landing page', // usato solo nei dati strutturati
+    serviceType: 'Realizzazione sito web e landing page', // usato solo nei dati strutturati
     desc: 'Un <dfn>sito vetrina</dfn> presenta la tua attività online in una o due pagine ordinate e veloci: chi sei, cosa fai e come contattarti. Ti dà credibilità senza complicazioni.',
     ideal: 'consulenti indipendenti, associazioni, piccole realtà locali e landing page.',
     cta: 'Richiedi un sito vetrina',
-    href: '#contatti',
+    href: '/realizzazione-siti-web',
   },
   {
     title: 'Sito web professionale',
     price: 'A partire da 1.300 €',
     priceFrom: 1300,
     serviceType: 'Realizzazione siti web professionali con SEO e GEO',
-    desc: "Un <dfn>sito web professionale</dfn> è costruito per portarti clienti: ti fa trovare su Google e suggerire da assistenti IA come ChatGPT e Gemini. Fa conoscere il tuo valore e trasforma l'interesse in richieste.",
+    desc: "Un <dfn>sito web professionale</dfn> è costruito per portarti clienti: ti fa trovare su Google e suggerire i tuoi servizi dagli assistenti IA come ChatGPT e Gemini. Fa conoscere il tuo valore e trasforma l'interesse in richieste.",
     ideal: 'professionisti, studi e aziende che vogliono un sito web aziendale che acquisisca clienti online.',
     cta: 'Richiedi un sito web professionale',
-    href: '#contatti',
+    href: '/realizzazione-siti-web',
   },
   {
     title: 'Sito e-commerce',
     price: 'A partire da 1.500 €',
     priceFrom: 1500,
     serviceType: 'Realizzazione e-commerce',
-    desc: 'Un <dfn>e-commerce</dfn> è il tuo negozio online: vendi i tuoi prodotti 24 ore su 24, con un sito sempre aggiornato e semplice da gestire.',
+    desc: 'Un <dfn>e-commerce</dfn> è come il tuo negozio, ma online ed automatico!: vendi i tuoi prodotti 24 ore su 24 in qualsiasi luogo.',
     ideal: 'negozi, artigiani e chi vuole creare un sito per vendere online.',
     cta: 'Scopri la realizzazione e-commerce',
     href: '/realizzazione-ecommerce',
   },
   {
-    title: 'Assistenza e restyling siti web',
+    title: 'Manutenzione e Gestione sito web',
     price: 'A partire da 50 €',
     priceFrom: 50,
-    serviceType: 'Manutenzione e restyling siti web',
-    desc: 'Manutenzione continua, risoluzione dei bug e <dfn>restyling</dfn>, cioè il rinnovo grafico e tecnico del tuo sito web, su misura.',
+    serviceType: 'Manutenzione e gestione siti web',
+    desc: 'Manutenzione continua, risoluzione dei bug e <dfn>gestione</dfn> del tuo sito web.',
     ideal: 'chi ha già un sito da aggiornare, velocizzare o rinnovare.',
     cta: 'Richiedi assistenza per il sito',
-    href: '#contatti',
+    href: 'https://wa.me/393924588449',
   },
 ];
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+/* ================= RIQUADRI MOSTRATI =================
+   Due riquadri affiancati:
+   1) Siti web, con selettore tra vetrina / professionale / e-commerce
+   2) Assistenza, manutenzione e gestione (senza selettore)
+   I prezzi vengono dall'elenco qui sopra (usato anche per i dati strutturati). */
+const eur = (n: number) => new Intl.NumberFormat('it-IT', { useGrouping: 'always' }).format(n);
+const [vetrina, professionale, ecommerce, gestione] = products;
+
+const sitiPackages = [
+  {
+    id: 'home-sito-vetrina',
+    tab: 'Vetrina',
+    kicker: 'Per iniziare',
+    title: 'Sito vetrina',
+    subtitle: 'La tua attività online, chiara e credibile',
+    price: eur(vetrina.priceFrom),
+    features: [
+      '1 o 2 pagine ordinate e veloci',
+      'Chi sei, cosa fai e come contattarti',
+      'Pulsante WhatsApp e collegamento a Google Maps',
+      'SEO di base per farti trovare',
+    ],
+    ideal: vetrina.ideal,
+    cta: 'Scopri il sito vetrina',
+    href: '/realizzazione-siti-web#sito-leggero',
+  },
+  {
+    id: 'home-sito-professionale',
+    tab: 'Professionale',
+    badge: 'Top',
+    kicker: 'Il più richiesto',
+    title: 'Sito web professionale',
+    subtitle: 'Costruito per portarti clienti',
+    price: eur(professionale.priceFrom),
+    features: [
+      'Pagine dedicate a ogni tuo servizio',
+      'SEO per apparire su Google',
+      'Ottimizzazione per ChatGPT e Gemini',
+      'Testi scritti per trasformare visite in richieste',
+    ],
+    ideal: 'professionisti, studi e aziende che vogliono acquisire clienti online.',
+    cta: 'Scopri il sito professionale',
+    href: '/realizzazione-siti-web#sito-professionale',
+  },
+  {
+    id: 'home-ecommerce',
+    tab: 'E-commerce',
+    kicker: 'Vendi online 24/7',
+    title: 'Sito e-commerce',
+    subtitle: 'Il tuo negozio, aperto 24 ore su 24',
+    price: eur(ecommerce.priceFrom),
+    features: [
+      'WooCommerce o Shopify',
+      'Catalogo prodotti e pagamenti sicuri',
+      'Spedizioni e gestione ordini',
+      'SEO sulle pagine prodotto',
+    ],
+    ideal: ecommerce.ideal,
+    cta: "Scopri l'e-commerce",
+    href: '/realizzazione-ecommerce',
+  },
+];
+
+const gestionePackage = [
+  {
+    id: 'home-gestione-sito',
+    tab: 'Gestione',
+    kicker: 'Per chi ha già un sito',
+    title: 'Assistenza e manutenzione',
+    subtitle: 'Il tuo sito sempre aggiornato, veloce e sicuro',
+    price: eur(gestione.priceFrom),
+    note: '<span>Assistenza diretta con me</span> · preventivo gratuito',
+    features: [
+      'Manutenzione continua e aggiornamenti',
+      'Risoluzione dei bug',
+      'Gestione dei contenuti del sito',
+      'Velocizzazione e rinnovo del sito',
+      'Assistenza diretta su WhatsApp',
+    ],
+    ideal: gestione.ideal,
+    cta: 'Richiedi assistenza per il sito',
+    href: `https://wa.me/393924588449?text=${encodeURIComponent('Ciao Alessandro, ho bisogno di assistenza per il mio sito')}`,
+  },
+];
 
 /* ================= DATI STRUTTURATI DEI PACCHETTI =================
    Generati dall'elenco qui sopra: se cambi un testo o un prezzo, si aggiornano da soli.
@@ -64,7 +150,6 @@ const schema = {
   itemListElement: products.map((p, i) => ({
     '@type': 'Offer',
     position: i + 1,
-    // Solo l'e-commerce ha una pagina dedicata; gli altri pacchetti sono su questa pagina
     url: p.href.startsWith('/') ? new URL(p.href, SITE).href : pageUrl,
     priceCurrency: 'EUR',
     priceSpecification: {
@@ -107,21 +192,9 @@ const schema = {
 
   <section class="products section section--tight-top">
     <div class="container container--wide">
-      <div class="products-grid">
-        {products.map((p) => (
-          <article class="card">
-            <div class="card-top">
-              <!-- Titolo prima del prezzo nel codice (SEO/GEO); a schermo il prezzo resta sopra -->
-              <h3 class="card-title">{p.title}</h3>
-              <p class="card-price">{p.price}</p>
-              {p.desc && <p class="card-desc" set:html={p.desc} />}
-              {p.ideal && (
-                <p class="card-ideal"><span aria-hidden="true">✦</span> Ideale per: {p.ideal}</p>
-              )}
-            </div>
-            <a class="card-btn" href={p.href}>{p.cta}</a>
-          </article>
-        ))}
+      <div class="plans">
+        <PianoPacchetti packages={sitiPackages} defaultPkg="home-sito-professionale" label="Scegli il sito" group="pacchetto-home" />
+        <PianoPacchetti packages={gestionePackage} />
       </div>
 
 
@@ -206,95 +279,14 @@ const schema = {
   }
   .hero-slash { color: var(--brand); margin-right: 6px; }
 
-  /* ================= PRODOTTI ================= */
-  .products-grid {
+  /* ================= RIQUADRI ================= */
+  .plans {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+    align-items: start;
   }
-
-  .card {
-    background: var(--card-bg);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 36px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    gap: 28px;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-  }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: var(--btn-blue-hover);
-  }
-
-  .card-top { display: flex; flex-direction: column; }
-  .card-price { order: -1; } /* prezzo sopra il titolo solo a schermo */
-
-  .card-kicker {
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 14px;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0 0 18px;
-  }
-
-  .card-price {
-    font-style: italic;
-    font-size: 15px;
-    color: var(--teal);
-    margin: 0 0 18px;
-  }
-
-  .card-title {
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0 0 10px;
-  }
-
-  .card-desc {
-    color: var(--ink-dim);
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin: 0 0 20px;
-  }
-
-  .card-desc :global(dfn) { font-style: normal; font-weight: 600; color: var(--ink); }
-
-  .card-ideal {
-    font-style: italic;
-    color: var(--ink-dim);
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0;
-  }
-  .card-ideal span { color: var(--teal); font-style: normal; }
-
-  .card-btn {
-    display: inline-block;
-    background: var(--btn-blue);
-    color: #fff;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: 11.5px;
-    line-height: 1.4;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    text-align: center;
-    padding: 12px 28px;
-    border-radius: 14px;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-  .card-btn:hover { transform: translateY(-2px); background: var(--btn-blue-hover); }
+  .plans > :global(.plan) { max-width: none; width: 100%; }
 
   /* ================= CTA PRINCIPALE ================= */
   .cta-wrap {
@@ -322,21 +314,19 @@ const schema = {
   .cta-main:hover { transform: translateY(-2px); background: var(--btn-blue-hover); }
 
   /* ================= FOCUS ================= */
-  .card-btn:focus-visible,
   .cta-main:focus-visible {
     outline: 2px solid var(--sea);
     outline-offset: 3px;
   }
 
   /* ================= RESPONSIVE ================= */
-  @media (max-width: 960px) {
-    .products-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) {
+    .plans { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
   }
 
   @media (max-width: 620px) {
     .section { padding: 64px 0; }
     .section--tight-bottom { padding-bottom: 40px; }
-    .products-grid { grid-template-columns: 1fr; }
     .cta-main { padding: 16px 24px; font-size: 12.5px; }
   }
 

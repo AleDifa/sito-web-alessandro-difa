@@ -2,215 +2,131 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
+import PacchettiServizio from '../components/PacchettiServizio.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Term } from '../lib/schema';
 
-import '../styles/global.css';
-import ServiceFaq from '../components/ServiceFaq.astro';
-import RelatedArticle from '../components/RelatedArticle.astro';
-import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+// Apre la chat WhatsApp con il messaggio già scritto
+const whatsapp = (msg) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
-// SEO: title ~55-60 caratteri, description ~150-160 caratteri
-const seoTitle = "Realizzazione e-commerce ad Ancona: WooCommerce e Shopify";
-const seoDescription = "Realizzazione e-commerce su WooCommerce e Shopify ad Ancona e nelle Marche: negozio online veloce, pagamenti sicuri e spedizioni. Prezzi da 2000€.";
-const path = '/realizzazione-ecommerce';
+/* ================= PACCHETTO ================= */
+const packages = [
+  {
+    id: 'negozio-online',
+    tab: 'E-commerce',
+    kicker: 'Vendi online 24/7',
+    title: 'Negozio online',
+    subtitle: 'Il tuo negozio, ma senza saracinesca',
+    price: '1.500',
+    features: [
+      'Wordpress con WooCommerce o Shopify, scelgo con te la piattaforma giusta',
+      'Catalogo prodotti con schede curate',
+      'Pagamenti online sicuri: carte, PayPal e altri metodi',
+      'Spedizioni e gestione fiscale configurate',
+      'SEO sulle pagine prodotto',
+    ],
+    ideal: 'negozi, artigiani e chi vuole vendere online anche mentre dorme.',
+    cta: 'Chiedi info sul negozio online',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni sulla realizzazione di un e-commerce'),
+  },
+];
 
-// Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
-const article = {
-  href: "/woocommerce-o-shopify",
-  title: "WooCommerce o Shopify: quale scegliere?",
-  desc: "Le differenze tra un e-commerce su WordPress e uno su Shopify: costi, gestione e flessibilità.",
-};
+/* ================= COSA RICEVERAI ================= */
+const included = [
+  { title: 'Gestione inclusa', text: 'per un periodo iniziale riceverai assistenza e gestione inclusi nel prezzo' },
+  { title: 'Foto di tua proprietà', text: 'scattate da me, se siamo vicini, o create apposta per i tuoi prodotti' },
+  { title: 'Accesso al portale del sito', text: 'la tua area personale per gestire prodotti, prezzi e ordini quando vuoi' },
+  { title: 'Dominio e sito tuoi', text: 'il dominio è intestato a te e il negozio è di tua proprietà' },
+  { title: 'Visibilità su Google e IA', text: 'SEO e GEO inclusi, per far trovare i tuoi prodotti su Google e citare da ChatGPT e Gemini' },
+  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+];
 
-// FAQ sulla tematica del servizio: mostrate in pagina (ServiceFaq) e nello schema (FAQPage).
+/* ================= FAQ ================= */
 // Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
-const faq: Faq[] = [
+const faqs = [
   {
-    q: "Meglio WooCommerce o Shopify?",
-    a: "Dipende da catalogo, budget e da quanto vuoi personalizzare il negozio. WooCommerce (su WordPress) è più flessibile, Shopify è più semplice da gestire. Ti aiuto a scegliere durante la pianificazione; le differenze sono spiegate in <a href=\"/woocommerce-o-shopify\">WooCommerce o Shopify: quale scegliere?</a>",
+    q: 'Con chi parlo, davvero?',
+    a: 'Con me, Alessandro. Niente call center: dalla prima chiamata al primo ordine, e anche dopo, parli con chi realizza il tuo negozio.',
   },
   {
-    q: "Quanto costa realizzare un e-commerce?",
-    a: "Si parte da 2000€. Il prezzo finale dipende dal numero di prodotti, dalle funzioni richieste e dalle integrazioni (pagamenti, spedizioni, gestionale). Sono possibili pagamenti a rate.",
+    q: 'Quanto costa realizzare un e-commerce?',
+    a: 'Si parte da 2.000€. Il prezzo finale dipende dal numero di prodotti, dalle funzioni richieste e dalle integrazioni (pagamenti, spedizioni, gestionale).',
   },
   {
-    q: "Quanto tempo serve per mettere online il negozio?",
-    a: "In genere qualche settimana: dipende soprattutto da quanti prodotti ci sono e da quando sono pronti foto e testi.",
+    q: 'Posso pagare a rate?',
+    a: 'Sì. Puoi dividere il pagamento in rate: le concordiamo insieme in base al progetto.',
   },
   {
-    q: "Quali pagamenti posso accettare?",
-    a: "Carte, PayPal e altri metodi tramite un <dfn id=\"gateway-pagamento\">gateway di pagamento</dfn>, cioè il servizio che gestisce in modo sicuro i pagamenti online collegando il negozio alla banca.",
+    q: 'Quanto costa al mese?',
+    a: 'Il negozio si paga una volta sola. Le spese ricorrenti sono dominio e hosting (o l\'abbonamento Shopify, se scegli Shopify) e le commissioni del servizio di pagamento sulle vendite: te le indico con precisione nel preventivo. Se vuoi che mi occupi io di manutenzione e aggiornamenti, concordiamo un piccolo canone mensile.',
   },
   {
-    q: "Potrò gestire prodotti e ordini da solo?",
-    a: "Sì. Alla consegna ti mostro come aggiungere prodotti, aggiornare prezzi e gestire gli ordini; se preferisci, posso seguire io la manutenzione.",
+    q: 'Meglio WooCommerce o Shopify?',
+    a: 'Dipende da catalogo, budget e da quanto vuoi personalizzare il negozio. WooCommerce (su WordPress) è più flessibile, Shopify è più semplice da gestire. Ti aiuto a scegliere durante la pianificazione; le differenze sono spiegate in <a href="/woocommerce-o-shopify">WooCommerce o Shopify: quale scegliere?</a>',
+  },
+  {
+    q: 'Cosa succede dopo che pago?',
+    a: 'Ti scrivo su WhatsApp e fissiamo una chiamata per analizzare catalogo, clienti e piattaforma. Poi raccolgo foto e testi dei prodotti, configuro pagamenti e spedizioni, ti mostro il negozio man mano e, quando sei soddisfatto, lo mettiamo online pronto a ricevere ordini.',
+  },
+  {
+    q: 'Quanto tempo serve per mettere online il negozio?',
+    a: 'In genere qualche settimana: dipende soprattutto da quanti prodotti ci sono e da quando sono pronti foto e testi.',
+  },
+  {
+    q: 'Quanto tempo serve per vedere i primi ordini?',
+    a: 'Dipende da settore, prodotti e da come fai conoscere il negozio. Da Google le prime visite arrivano in genere dopo qualche settimana, mentre per posizionamenti stabili servono di solito dai 3 ai 6 mesi. Con social e pubblicità i primi ordini possono arrivare anche da subito.',
+  },
+  {
+    q: 'Quali pagamenti posso accettare?',
+    a: 'Carte, PayPal e altri metodi tramite un <dfn id="gateway-pagamento">gateway di pagamento</dfn>, cioè il servizio che gestisce in modo sicuro i pagamenti online collegando il negozio alla banca.',
+  },
+  {
+    q: 'Potrò gestire prodotti e ordini da solo?',
+    a: 'Sì. Alla consegna ti mostro come aggiungere prodotti, aggiornare prezzi e gestire gli ordini; se preferisci, posso seguire io la manutenzione.',
+  },
+  {
+    q: 'E se non mi trovo bene?',
+    a: 'Il negozio è tuo e di tua proprietà. Hai accesso libero alla tua area e al tuo dominio: con il codice segreto di trasferimento (<strong>authcode</strong>) puoi portare il sito dove vuoi, quando vuoi.',
   },
 ];
 
 // Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
 const terms: Term[] = [
-  { id: "gateway-pagamento", name: "Gateway di pagamento", description: "Servizio che gestisce in modo sicuro i pagamenti online con carta e altri metodi, collegando il negozio alla banca." }
+  { id: 'gateway-pagamento', name: 'Gateway di pagamento', description: 'Servizio che gestisce in modo sicuro i pagamenti online con carta e altri metodi, collegando il negozio alla banca.' },
 ];
 
-/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
-   Descrive solo ciò che è visibile: titolo, descrizione, FAQ, termini definiti. */
+// SEO: title ~55-60 caratteri, description ~150-160 caratteri
+const seoTitle = "Realizzazione e-commerce ad Ancona: WooCommerce e Shopify";
+const seoDescription = "Realizzazione e-commerce su WooCommerce e Shopify ad Ancona e nelle Marche: negozio online veloce, pagamenti sicuri e spedizioni. Prezzi da 1500€.";
+const path = '/realizzazione-ecommerce';
+
+/* SCHEMA / JSON-LD: Service + FAQPage + DefinedTerm + Breadcrumb. */
 const schema = [
   serviceSchema({
     path,
-    name: "Realizzazione e-commerce",
+    name: 'Realizzazione e-commerce',
     description: seoDescription,
-    serviceType: "Realizzazione e-commerce",
-    article: article.href,
+    serviceType: 'Realizzazione e-commerce',
   }),
-  faqSchema(faq, path),
-  ...(terms.length ? termsSchema(terms, path, "Glossario: Realizzazione e-commerce") : []),
+  faqSchema(faqs, path),
+  ...termsSchema(terms, path, 'Glossario: Realizzazione e-commerce'),
   breadcrumbSchema([
     { name: 'Servizi', path: '/servizi' },
-    { name: "Realizzazione e-commerce", path },
+    { name: 'Realizzazione e-commerce', path },
   ]),
 ];
 ---
 
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
-  <Navbar />
-
-  <main>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero section section--tight-bottom">
-
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob blob--a"></span>
-        <span class="blob blob--b"></span>
-        <span class="hero-grain"></span>
-      </div>
-
-      <span class="hero-badge">©2026</span>
-
-      <div class="container">
-        <div class="hero-inner">
-
-          <h1 class="hero-title">
-            <span class="title-line">Realizzazione E-commerce</span>
-          </h1>
-
-          <p class="hero-tagline">
-            Il tuo negozio, ma senza saracinesca
-          </p>
-
-          <p class="hero-desc">
-            <span class="hero-slash" aria-hidden="true">↳</span> Sviluppo siti e-commerce professionali (WordPress e Shopify): un secondo punto vendita aperto 24 ore su 24, 7 giorni su 7, per vendere anche mentre dormi.
-          </p>
-
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ============ PROCESSO ============ -->
-    <section class="section process-section">
-      <div class="container">
-
-        <div class="section-head">
-          <h2 class="section-kicker">Aperto 24 ore su 24</h2>
-          <p class="section-intro">
-            Mentre il negozio fisico ha un orario di chiusura, il tuo negozio online no. Qualcuno può scoprirti, guardare i tuoi prodotti e comprare anche alle undici di sera o in vacanza. Un cliente in più che, senza un e-commerce, non avresti mai incontrato.
-          </p>
-        </div>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step-index">01</span>
-            <div class="step-body">
-              <h3 class="step-title">Pianificazione</h3>
-              <p class="step-text">Analizziamo il catalogo prodotti, il target e la piattaforma ideale (Shopify o WooCommerce).</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-index">02</span>
-            <div class="step-body">
-              <h3 class="step-title">Design & UX</h3>
-              <p class="step-text">Progettiamo un'esperienza d'acquisto fluida, veloce e ottimizzata per smartphone.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-index">03</span>
-            <div class="step-body">
-              <h3 class="step-title">Configurazione</h3>
-              <p class="step-text">Integrazione di sistemi di pagamento sicuri, spedizioni e gestione fiscale.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-index">04</span>
-            <div class="step-body">
-              <h3 class="step-title">Lancio & Vendite</h3>
-              <p class="step-text">Mettiamo online il negozio pronti a raccogliere i primi ordini e fatturare.</p>
-            </div>
-          </li>
-        </ol>
-
-      </div>
-    </section>
-
-    <!-- ============ PREZZO ============ -->
-    <section class="section price-section">
-      <div class="container">
-        <div class="price-card">
-          <h2 class="section-kicker">Prezzi</h2>
-          <p class="price-amount">A partire da 2000€</p>
-          <p class="price-note">I prezzi variano in base agli obiettivi del progetto</p>
-          <p class="price-note price-note--muted">Pagamenti anche a rate*</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
-    <ServiceFaq faq={faq} />
-    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
-
-  </main>
-
-  <Contact />
-  <Footer />
+<Navbar />
+<PacchettiServizio
+  title={["Realizzazione", "E-commerce"]}
+  heading="Il tuo negozio, ma online"
+  sub="Un secondo punto vendita aperto 24 ore su 24, sempre tuo."
+  packages={packages}
+  included={included}
+  faqs={faqs}
+  faqBg="/img/sfondo-quarzo-rutilato.webp"
+  faqBgRatio="1200 / 757"
+/>
+<Footer />
 </Layout>
-
-<style>
-  main {
-    --bg: #0b0b0c;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --ink-faint: rgba(245, 243, 238, 0.38);
-    --accent: var(--accent, #3b82f6);
-    --line: rgba(245, 243, 238, 0.12);
-    background: var(--bg);
-  }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-  .section { padding: 96px 0; }
-  .section--tight-bottom { padding-bottom: 56px; }
-  .hero { position: relative; min-height: 78vh; display: flex; align-items: center; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; }
-  .blob--a { width: 420px; height: 420px; top: -120px; left: -80px; background: radial-gradient(circle at 30% 30%, #2dd4bf, transparent 70%); }
-  .blob--b { width: 380px; height: 380px; top: 10%; right: -100px; background: radial-gradient(circle at 60% 40%, #a855f7, transparent 70%); }
-  .hero-grain { position: absolute; inset: 0; opacity: 0.04; }
-  .hero-badge { position: absolute; top: 32px; right: 32px; z-index: 3; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; color: var(--accent); }
-  .hero-inner { max-width: 720px; }
-  .hero-title { font-family: var(--font-display, sans-serif); font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 5.5vw, 72px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 24px; }
-  .title-line { display: block; }
-  .hero-tagline { font-family: var(--font-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(19px, 2.4vw, 26px); color: var(--accent); margin: 0 0 16px; }
-  .hero-desc { font-family: var(--font-body, inherit); font-weight: 400; color: var(--ink-dim); font-size: clamp(15px, 1.7vw, 17px); line-height: 1.6; max-width: 480px; margin: 0; }
-  .hero-slash { font-style: normal; color: var(--accent); margin-right: 6px; }
-  .section-kicker { display: inline-block; font-family: var(--font-display, sans-serif); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 14px; }
-  .section-head { max-width: 620px; margin-bottom: 48px; }
-  .section-intro { color: var(--ink-dim); font-size: clamp(15px, 1.7vw, 17px); line-height: 1.6; margin: 0; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .step { background: var(--bg); padding: 32px; display: flex; gap: 20px; }
-  .step-index { font-family: var(--font-display, sans-serif); font-weight: 800; font-size: 15px; color: var(--accent); flex-shrink: 0; padding-top: 2px; }
-  .step-title { font-family: var(--font-display, sans-serif); font-weight: 700; font-size: 18px; color: var(--ink); margin: 0 0 8px; }
-  .step-text { color: var(--ink-dim); font-size: 15px; line-height: 1.6; margin: 0; }
-  .price-card { border: 1px solid var(--line); padding: 48px; }
-  .price-amount { font-family: var(--font-display, sans-serif); font-weight: 800; font-size: clamp(28px, 4vw, 40px); color: var(--ink); margin: 0 0 12px; }
-  .price-note { color: var(--ink-dim); font-size: 15px; margin: 0 0 4px; }
-  .price-note--muted { color: var(--ink-faint); }
-  @media (max-width: 720px) { .hero { min-height: 70vh; } .steps { grid-template-columns: 1fr; } .price-card { padding: 32px 24px; } }
-  h2.section-kicker { margin-top: 0; line-height: 1.3; }
-</style>

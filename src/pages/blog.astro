@@ -251,20 +251,20 @@ const schema = [
 
   /* Mobile: una colonna, notizie separate da filetti come su un quotidiano */
   @media (max-width: 640px) {
-    .news-main { gap: 24px; }
-    .news-row { padding-top: 24px; }
+    .news-main { gap: 32px; }
+    .news-row { padding-top: 32px; }
     .news-row--pair,
     .news-row--small {
       grid-template-columns: 1fr;
       gap: 0;
     }
-    .news-row--pair > * + *,
-    .news-row--small > * + * {
-      margin-top: 20px;
-      padding-top: 20px;
+    .news-row--pair > :global(* + *),
+    .news-row--small > :global(* + *) {
+      margin-top: 28px;
+      padding-top: 28px;
       border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
     }
-    .news-side { padding-top: 24px; }
+    .news-side { padding-top: 32px; }
     .news-side-inner { max-width: none; }
   }
 </style>

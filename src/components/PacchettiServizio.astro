@@ -1,0 +1,304 @@
+---
+/* Pagina servizio con pacchetti: banda giornale + riquadro pacchetti (con selettore
+   a pillole se i pacchetti sono più di uno) + "Cosa riceverai" + FAQ con sfondo quarzi.
+   Usato da realizzazione-siti-web e realizzazione-ecommerce. */
+
+import PianoPacchetti, { type Package } from './PianoPacchetti.astro';
+export type { Package };
+export interface Item { title: string; text: string }
+export interface FaqItem { q: string; a: string }
+
+interface Props {
+  title: string | string[]; // H1 (con un array ogni parte va su una riga)
+  heading: string;   // H2 sopra il riquadro
+  sub?: string;
+  packages: Package[];
+  defaultPkg?: string;
+  included: Item[];
+  faqs: FaqItem[];
+  faqBg?: string;    // foto di sfondo delle FAQ
+  faqBgRatio?: string; // proporzioni della foto, es. "1264 / 848"
+}
+
+const {
+  title, heading, sub, packages, defaultPkg, included, faqs,
+  faqBg = '/img/sfondo-cristalli-quarzo.webp',
+  faqBgRatio = '1264 / 848',
+} = Astro.props;
+const titleLines = Array.isArray(title) ? title : [title];
+---
+
+<main>
+
+<!-- ================= PACCHETTI ================= -->
+<section class="pricing section" aria-labelledby="pacchetti-title">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="hero-title">{titleLines.map((t) => <span class="title-line">{t}</span>)}</h1>
+      <h2 id="pacchetti-title" class="page-title">{heading}</h2>
+      {sub && <p class="page-sub">{sub}</p>}
+    </header>
+
+    <PianoPacchetti packages={packages} defaultPkg={defaultPkg} />
+  </div>
+</section>
+
+<!-- ================= COSA RICEVERAI ================= -->
+<section class="included section section--tight-top" aria-labelledby="ricevi-title">
+  <div class="container">
+    <h2 id="ricevi-title" class="block-title">Cosa riceverai</h2>
+
+    <ul class="inc-list">
+      {included.map((it) => (
+        <li>
+          <span class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg>
+          </span>
+          <span><strong>{it.title}</strong>: {it.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq section" aria-labelledby="faq-title" style={`--faq-bg: url("${faqBg}"); --faq-bg-ratio: ${faqBgRatio};`}>
+  <div class="container">
+    <h2 id="faq-title" class="block-title">Domande frequenti</h2>
+
+    <div class="faq-list">
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p set:html={f.a} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+  /* ================= TOKEN ================= */
+  main {
+    --bg: #090203;
+    --ink: #f5f3ee;
+    --ink-dim: rgba(245, 243, 238, 0.62);
+    --ink-faint: rgba(245, 243, 238, 0.42);
+    --line: rgba(245, 243, 238, 0.1);
+    --brand: var(--accent, #60a5fa);
+    --brand-strong: #0a66c2;
+    --brand-strong-hover: #004182;
+    --brand-soft: rgba(96, 165, 250, 0.14);
+    --card-bg: #131315;
+    --track-bg: #0c0c0e;
+    background: var(--bg);
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section { padding: 96px 0; }
+  .section--tight-top { padding-top: 0; }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-family: var(--font-body, sans-serif);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+  .eyebrow--center { text-align: center; }
+
+  .block-title {
+    margin: 0 0 40px;
+    text-align: center;
+    font-family: var(--font-display, sans-serif);
+    font-weight: 700;
+    font-size: clamp(26px, 3.6vw, 38px);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* ================= INTESTAZIONE + BANDA GIORNALE ================= */
+  /* Stessa banda di giornale strappato della home (GoogleBusiness.astro):
+     texture webp + bordi strappati ritagliati dalla maschera SVG. */
+  .pricing {
+    position: relative;
+    overflow: hidden;
+    margin-top: 80px;
+    padding: clamp(90px, 10vw, 150px) 0;
+  }
+  .pricing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url("/img/banda-giornale-strappato.webp") center / 100% 100% no-repeat;
+    -webkit-mask: url("/img/banda-giornale-strappato-mask.svg") center / 100% 100% no-repeat;
+            mask: url("/img/banda-giornale-strappato-mask.svg") center / 100% 100% no-repeat;
+  }
+
+  .page-head {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  /* H1: stesso font e grandezza di prima; colore scuro per leggersi sulla carta */
+  .hero-title {
+    margin: 0 0 24px;
+    font-family: var(--font-display, sans-serif);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(30px, 5.5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #842020;
+  }
+
+  .title-line { display: block; white-space: nowrap; }
+
+  .page-title {
+    margin: 0 0 12px;
+    font-family: var(--font-display, sans-serif);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.15;
+    color: #1a1414;
+  }
+
+  .page-sub {
+    margin: 0;
+    font-size: clamp(15px, 1.7vw, 17px);
+    line-height: 1.6;
+    color: rgba(26, 20, 20, 0.75);
+  }
+
+  .check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+  }
+  .check svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ================= COSA RICEVERAI ================= */
+  .inc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .inc-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-dim);
+  }
+  .inc-list strong { color: var(--ink); font-weight: 600; }
+
+  /* ================= FAQ ================= */
+  /* Foto dei quarzi sfumata nel nero sopra e sotto, scurita per leggere le domande.
+     La foto sta in un livello ad altezza fissa: aprendo una FAQ la sezione
+     si allunga ma la foto non si ingrandisce. */
+  .faq {
+    position: relative;
+    overflow: hidden;
+  }
+  .faq::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    aspect-ratio: var(--faq-bg-ratio, 1264 / 848);
+    min-height: 720px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--bg) 0%, rgba(9, 2, 3, 0.55) 22%, rgba(9, 2, 3, 0.55) 70%, var(--bg) 100%),
+      var(--faq-bg) center / cover no-repeat;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    padding: 18px 24px;
+    background: rgba(19, 19, 21, 0.82);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-family: var(--font-display, sans-serif);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .faq-item p {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+  }
+  .faq-item p :global(a) { color: var(--brand); }
+  .faq-item p :global(strong),
+  .faq-item p :global(dfn) { font-style: normal; font-weight: 600; color: var(--ink); }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px) {
+    .pricing { padding: 130px 0; }
+    .pricing::before {
+      background: #f1f0ee url("/img/banda-giornale-mobile.webp") center / cover no-repeat;
+      -webkit-mask-image: url("/img/banda-strappo-sopra.svg"), linear-gradient(#000, #000), url("/img/banda-strappo-sotto.svg");
+              mask-image: url("/img/banda-strappo-sopra.svg"), linear-gradient(#000, #000), url("/img/banda-strappo-sotto.svg");
+      -webkit-mask-position: center top, center 120px, center bottom;
+              mask-position: center top, center 120px, center bottom;
+      -webkit-mask-size: 900px 125px, 100% calc(100% - 240px), 900px 125px;
+              mask-size: 900px 125px, 100% calc(100% - 240px), 900px 125px;
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+    }
+  }
+
+  /* ================= ACCESSIBILITÀ ================= */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
