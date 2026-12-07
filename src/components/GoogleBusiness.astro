@@ -1,7 +1,13 @@
 ---
+/* onlyMaps: mostra solo la sezione "Come comparire su Google Maps"
+   (usato nella pagina ottimizzazione-profilo-google-business).
+   mapsTitle: testo dell'h2 della sezione Maps (se assente, quello della home). */
+interface Props { onlyMaps?: boolean; mapsTitle?: string }
+const { onlyMaps = false, mapsTitle } = Astro.props;
 ---
 
 <!-- ========== GOOGLE SEARCH ========== -->
+{!onlyMaps && (
 <section class="rank-hero" id="google-search">
   <div class="rank-glow rank-glow-1"></div>
   <div class="rank-glow rank-glow-2"></div>
@@ -11,7 +17,7 @@
 
       <div class="rank-content">
         <h2 class="rank-title animate-fade-up delay-1">
-          Posizionamento su Google:<br>
+          Posizionamento su Google:<br />
           il tuo sito in <span class="rank-title-highlight">prima pagina di google</span>
         </h2>
 
@@ -75,7 +81,7 @@
                 <div class="serp-body">
                   <span class="serp-url muted">concorrente-a.it</span>
                   <span class="serp-title muted">Concorrente A</span>
-             <!--     <span class="serp-desc muted">Descrizione generica del servizio offerto...</span>--> 
+             {/* <span class="serp-desc muted">Descrizione generica del servizio offerto...</span> */} 
                 </div>
               </div>
 
@@ -86,7 +92,7 @@
                 <div class="serp-body">
                   <span class="serp-url muted">concorrente-b.it</span>
                   <span class="serp-title muted">Concorrente B</span>
-             <!--      <span class="serp-desc muted">Altro competitor nel tuo stesso settore...</span>-->
+             {/* <span class="serp-desc muted">Altro competitor nel tuo stesso settore...</span> */}
                 </div>
               </div>
             </div>
@@ -99,6 +105,7 @@
     </div>
   </div>
 </section>
+)}
 
 
 <!-- ========== GOOGLE MAPS ========== -->
@@ -106,7 +113,9 @@
   <div class="gb-glow"></div>
 
   <div class="container">
-    <h2 class="gb-title animate-fade-up delay-1">Come comparire<br>su Google Maps</h2>
+    <h2 class="gb-title animate-fade-up delay-1">
+      {mapsTitle ?? <Fragment>Come comparire<br />su Google Maps</Fragment>}
+    </h2>
 
     <div class="gb-visual">
       <div class="gb-map-mock">

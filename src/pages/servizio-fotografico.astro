@@ -271,7 +271,9 @@ const schema = [
       // Di norma è l'altezza reale del tratto; nei giri attorno a un cerchio è
       // distribuita da poco sopra a poco sotto il centro del cerchio.
       const vh = window.innerHeight;
-      anchors = [{ len: textLen / 2 + 15, y: vh * 0.5 - (mr.top + window.scrollY) }];
+      // posizione di <main> nella pagina senza usare window.scrollY (che resta 0 se a
+      // scorrere è il <body>, come nel browser interno di Instagram)
+      anchors = [{ len: textLen / 2 + 15, y: vh * 0.5 - main.offsetTop }];
       let len = 0;
       const loopLen = new Map<number, number>();
       segs.forEach((s) => {
@@ -331,16 +333,26 @@ const schema = [
     };
 
     let ticking = false;
-    window.addEventListener('scroll', () => {
+    const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => { update(); ticking = false; });
-    }, { passive: true });
+    };
+    // capture: true → riceve lo scroll di qualunque elemento, non solo della finestra.
+    // Nel browser interno di Instagram a scorrere può essere il <body> (html e body
+    // hanno overflow-x: hidden) e quell'evento non arriva a window.
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
 
     let t: number | undefined;
     const rebuild = () => { clearTimeout(t); t = window.setTimeout(build, 120); };
     new ResizeObserver(rebuild).observe(main);
-    window.addEventListener('resize', rebuild);
+    // la barra di Instagram/Safari che compare e sparisce cambia l'altezza della
+    // finestra: ricalcolo solo se cambia la larghezza, altrimenti aggiorno e basta
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== lastW) { lastW = window.innerWidth; rebuild(); }
+      else onScroll();
+    });
     document.fonts.ready.then(build);
   }
 </script>

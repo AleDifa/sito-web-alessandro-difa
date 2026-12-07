@@ -10,7 +10,7 @@ export interface Package {
   kicker: string;
   title: string;
   subtitle: string;
-  price: string;      // es. "1.300"
+  price?: string;     // es. "1.300"; se manca mostra "Preventivo su misura"
   note?: string;      // riga sotto il prezzo (HTML); '' per nasconderla
   features: string[]; // possono contenere link
   ideal: string;
@@ -72,10 +72,14 @@ const panelRules = multi
       <h3 class="panel-title">{p.title}</h3>
       <p class="panel-sub">{p.subtitle}</p>
 
-      <p class="price">
-        <span class="price-from">a partire da</span>
-        <span class="price-num">{p.price}€</span>
-      </p>
+      {p.price ? (
+        <p class="price">
+          <span class="price-from">a partire da</span>
+          <span class="price-num">{p.price}€</span>
+        </p>
+      ) : (
+        <p class="price"><span class="price-num price-num--text">Preventivo su misura</span></p>
+      )}
       {p.note !== '' && <p class="price-note" set:html={p.note ?? '<span>Pagabile anche a rate</span> · preventivo gratuito'} />}
 
       <ul class="checks">
@@ -252,6 +256,8 @@ const panelRules = multi
     letter-spacing: -0.03em;
     color: var(--ink);
   }
+
+  .price-num--text { font-size: clamp(30px, 5vw, 40px); letter-spacing: -0.01em; }
 
   .price-note {
     margin: 0 0 28px;

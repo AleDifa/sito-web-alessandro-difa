@@ -3,17 +3,20 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import ServiceFaq from '../components/ServiceFaq.astro';
 import RelatedArticle from '../components/RelatedArticle.astro';
-import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema } from '../lib/schema';
+import PianoPacchetti, { type Package } from '../components/PianoPacchetti.astro';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq } from '../lib/schema';
 
 const citta = "Ancona";
 
 // SEO: title ~60 caratteri, description ~155 caratteri
-const seoTitle = `Gestione Social Media | Instagram, Facebook, LinkedIn`;
-const seoDescription = `Gestione social media ad ${citta}: strategia, piano editoriale e testi per Instagram, Facebook e LinkedIn. Più visibilità e clienti per la tua attività.`;
+const seoTitle = `Gestione Social Media ad ${citta} | Instagram, Facebook, LinkedIn`;
+const seoDescription = `Gestione social media ad ${citta}: calendario editoriale, creazione di foto e video, pubblicazione e analisi dei risultati su Instagram, Facebook e LinkedIn.`;
 const path = '/gestione-social-media';
 
-const tags = ["Social Media", "Analytics", "Performance"];
+// Apre la chat WhatsApp con il messaggio già scritto
+const whatsapp = (msg: string) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
 // Articolo del blog collegato a questo servizio
 const article = {
@@ -22,15 +25,61 @@ const article = {
   desc: "Quali canali scegliere, come fare un piano editoriale, cosa pubblicare e come misurare i risultati.",
 };
 
-// FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
-const faq = [
+// Servizi della sezione: elenco semplice, ogni voce è un <h3>
+const services = [
+  "Studio del calendario editoriale",
+  "Pubblicazione dei contenuti",
+  "Creazione di contenuti foto e video",
+  "Monitoraggio e analisi dell'andamento delle campagne",
+];
+
+/* ================= PACCHETTI =================
+   Stesso riquadro dei siti web: il selettore cambia il pacchetto mostrato.
+   Senza "price" il riquadro mostra "Preventivo su misura". */
+const packages: Package[] = [
+  {
+    id: 'social-mensile',
+    tab: 'Mensile',
+    kicker: 'Gestione continuativa',
+    title: 'Gestione social mensile',
+    subtitle: 'Gestisco e creo i contenuti dei tuoi social ogni mese',
+    features: [
+      'Calendario editoriale preparato ogni mese',
+      'Creazione di contenuti foto e video',
+      'Pubblicazione su Instagram, Facebook e LinkedIn',
+      'Monitoraggio e analisi dei risultati',
+    ],
+    ideal: 'attività che vogliono essere presenti sui social con costanza, senza doverci pensare.',
+    cta: 'Chiedi info sulla gestione mensile',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni sulla gestione social mensile'),
+  },
+  {
+    id: 'social-per-numero',
+    tab: 'Per numero',
+    kicker: 'Su misura',
+    title: 'Pacchetto a numero di contenuti',
+    subtitle: 'Scegli tu quanti contenuti ti servono',
+    features: [
+      'Numero di post, storie e reel deciso da te',
+      'Creazione di contenuti foto e video',
+      'Testi pronti per ogni contenuto',
+      'Pubblicazione sui tuoi social o consegna dei file',
+    ],
+    ideal: 'lanci, eventi, periodi di stagione o chi vuole provare prima di una gestione continuativa.',
+    cta: 'Chiedi info sul pacchetto a contenuti',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni sul pacchetto social a numero di contenuti'),
+  },
+];
+
+// FAQ: mostrate in pagina (ServiceFaq) e nello schema (FAQPage). Possono contenere <dfn> e link.
+const faq: Faq[] = [
   {
     q: "Quali social gestisci?",
     a: "Instagram, Facebook e LinkedIn. Scegliamo insieme quelli più utili per la tua attività.",
   },
   {
     q: "Devo occuparmi io dei contenuti?",
-    a: "No: strategia, piano editoriale e testi li curo io. Ti chiedo solo approvazione e materiale fotografico quando serve.",
+    a: "No: calendario editoriale, testi, foto e video li curo io. Ti chiedo solo di approvare i contenuti prima della pubblicazione.",
   },
   {
     q: "Cos'è il piano editoriale?",
@@ -42,7 +91,7 @@ const faq = [
   },
   {
     q: `Lavori solo ad ${citta}?`,
-    a: `Ho base ad ${citta}, ma seguo clienti anche da remoto.`,
+    a: `Ho base ad ${citta} e lavoro in tutte le Marche; seguo clienti anche da remoto.`,
   },
 ];
 
@@ -68,243 +117,178 @@ const schema = [
 ---
 
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
-
   <Navbar />
 
   <main>
-    <!-- HERO -->
-    <section class="section hero" aria-labelledby="titolo-social">
-      <div class="glow" aria-hidden="true"></div>
+
+    <!-- ============ HERO: h1 + descrizione ============ -->
+    <section class="hero" aria-labelledby="titolo-pagina">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+      </div>
+
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/servizi">Servizi</a> <span>/</span>
-          <span aria-current="page">Social Media</span>
-        </nav>
-
-        <div class="intro-block">
-          <p class="eyebrow">Servizio</p>
-          <h1 class="section-title" id="titolo-social">
-            <span class="accent">Gestione social media</span>
-          </h1>
-          <p class="lead">
-            Creazione contenuti per Facebook, Instagram e LinkedIn
-          </p>
-          <ul class="badges" aria-label="Aree del servizio">
-            {tags.map((t) => <li class="badge">{t}</li>)}
-          </ul>
-          <div class="cta-row">
-            <a href="#contatti" class="button">Richiedi una consulenza gratuita</a>
-          </div>
-        </div>
+        <h1 class="hero-title" id="titolo-pagina">Gestione social media</h1>
+        <p class="hero-desc">Mi occupo di gestire e creare contenuti per te su Facebook, Instagram e LinkedIn.</p>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section" aria-labelledby="titolo-faq">
-      <div class="container faq-wrap">
-        <h2 id="titolo-faq" class="h2 center">Domande frequenti</h2>
-        {faq.map((f) => (
-          <details class="faq">
-            <summary><h3>{f.q}</h3></summary>
-            <p set:html={f.a} />
-          </details>
-        ))}
+    <!-- ============ SERVIZI: h2 + h3 ============ -->
+    <section class="section" aria-labelledby="titolo-servizi">
+      <div class="container">
+        <h2 class="section-title" id="titolo-servizi">Strategia social che porti risultati concreti ad Ancona e nelle Marche</h2>
+
+        <ul class="services">
+          {services.map((s) => (
+            <li class="service"><h3 class="service-title">{s}</h3></li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <!-- Articolo collegato (MARKUP SEMANTICO: <aside>) -->
+    <!-- ============ PACCHETTI (come per i siti web) ============ -->
+    <section class="section packages-section" aria-labelledby="titolo-pacchetti">
+      <div class="container">
+        <h2 class="section-title section-title--center" id="titolo-pacchetti">Pacchetti gestione e creazione contenuti social</h2>
+        <PianoPacchetti packages={packages} defaultPkg="social-mensile" label="Scegli la formula" group="pacchetto-social" />
+      </div>
+    </section>
+
+    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
+    <ServiceFaq faq={faq} />
     <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
-    <!-- CTA -->
-    <section class="section" aria-labelledby="titolo-cta">
-      <div class="container">
-        <div class="cta-box">
-          <h2 id="titolo-cta" class="h2">Pronto a far crescere i tuoi social?</h2>
-          <div class="cta-row">
-            <a href="#contatti" class="button">Contattami</a>
-            <a href="/servizi" class="button ghost">Tutti i servizi</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <Contact />
   </main>
 
+  <Contact />
   <Footer />
 </Layout>
 
+
 <style>
-  .section { position: relative; }
+  /* ================= TOKEN ================= */
+  main {
+    --bg: #0b0b0c;
+    --ink: #f5f3ee;
+    --ink-dim: rgba(245, 243, 238, 0.62);
+    --accent: #3b82f6;
+    background: var(--bg);
+  }
 
-  /* HERO */
-  .hero { overflow: hidden; }
-  .glow {
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section { padding: 96px 0; }
+
+  /* ================= HERO (stesso sfondo di ottimizzazione-profilo-google-business) ================= */
+  .hero {
+    position: relative;
+    padding: 160px 0 72px;
+    overflow-x: clip;
+  }
+
+  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+  .blob {
     position: absolute;
-    top: -20%;
-    left: 50%;
-    width: 900px;
-    height: 600px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(0, 102, 232, 0.28), transparent);
-    filter: blur(40px);
-    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.35;
   }
-  .hero .container { position: relative; z-index: 1; }
-
-  .breadcrumb {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    font-size: 13px;
-    margin-bottom: 24px;
-    color: var(--text);
-    opacity: 0.6;
+  .blob--a {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    left: -80px;
+    background: radial-gradient(circle at 30% 30%, #2dd4bf, transparent 70%);
   }
-  .breadcrumb a { color: inherit; text-decoration: none; }
-  .breadcrumb a:hover { text-decoration: underline; }
-
-  .intro-block {
-    max-width: 760px;
-    margin: 0 auto 24px;
-    text-align: center;
-    padding: 0 16px;
+  .blob--b {
+    width: 380px;
+    height: 380px;
+    top: 10%;
+    right: -100px;
+    background: radial-gradient(circle at 60% 40%, #a855f7, transparent 70%);
   }
 
-  .eyebrow {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue-light, #60a5fa);
-    background: rgba(96, 165, 250, 0.1);
-    border: 1px solid rgba(96, 165, 250, 0.25);
-    padding: 6px 14px;
-    border-radius: 9999px;
-    margin-bottom: 18px;
-  }
-
-  .accent {
-    background: linear-gradient(90deg, #60a5fa, #0066e8 50%, #a78bfa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .lead {
-    margin: 16px auto 0;
-    max-width: 560px;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--text);
-    opacity: 0.85;
-  }
-
-  .badges {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    padding: 0;
-    margin: 22px 0 28px;
-  }
-  .badge {
-    font-size: 13px;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    background: var(--bg-card, #121212);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    color: var(--text);
-  }
-
-  /* TITOLI */
-  .h2 {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 3vw, 32px);
-    line-height: 1.2;
-    margin: 0 0 24px;
-    color: var(--text, #fff);
-  }
-  .center { text-align: center; }
-
-  h3 {
-    font-size: 17px;
-    margin: 0;
-    color: var(--text, #fff);
-  }
-
-  /* FAQ */
-  .faq-wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
-  .faq {
-    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    padding: 16px 0;
-  }
-  .faq summary {
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: "+";
-    font-size: 22px;
-    color: var(--blue-light, #60a5fa);
-    transition: transform 0.2s ease;
-  }
-  .faq[open] summary::after { transform: rotate(45deg); }
-  .faq summary h3 { margin: 0; }
-  .faq p {
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 10px 0 0;
-    color: var(--text);
-    opacity: 0.8;
-  }
-
-  /* CTA */
-  .cta-box {
+  .hero-title {
     max-width: 820px;
-    margin: 0 auto 40px;
-    padding: 40px 24px;
-    text-align: center;
-    border-radius: 24px;
-    background: linear-gradient(135deg, rgba(0, 102, 232, 0.25), rgba(167, 139, 250, 0.15));
-    border: 1px solid rgba(96, 165, 250, 0.3);
-  }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+    margin: 0 0 20px;
+    font-family: var(--font-display, sans-serif);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(32px, 5.5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
   }
 
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 26px;
-    border: 1px solid transparent;
-    border-radius: 9999px;
-    background: #0066e8;
-    color: #ffffff;
-    font-size: 15px;
+  .hero-desc {
+    max-width: 620px;
+    margin: 0;
+    font-family: var(--font-display, serif);
+    font-style: italic;
+    font-size: clamp(19px, 2.4vw, 26px);
+    line-height: 1.4;
+    color: var(--ink-dim);
+  }
+
+  /* ================= SERVIZI ================= */
+  .section-title {
+    max-width: 680px;
+    margin: 0 0 32px;
+    font-family: var(--font-display, serif);
+    font-weight: 700;
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .section-title--center { margin-left: auto; margin-right: auto; text-align: center; }
+
+  /* Elenco semplice con un segno di spunta davanti a ogni voce */
+  .services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+  }
+
+  .service {
+    position: relative;
+    padding-left: 34px;
+  }
+  .service::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .service-title {
+    margin: 0;
+    font-family: var(--font-body, sans-serif);
     font-weight: 500;
-    text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    font-size: clamp(16px, 1.9vw, 19px);
+    line-height: 1.5;
+    color: var(--ink);
   }
-  .button:hover { background: #0052ba; transform: translateY(-1px); }
-  .button.ghost {
-    background: transparent;
-    border-color: var(--border, rgba(255, 255, 255, 0.25));
-    color: var(--text, #fff);
-  }
-  .button.ghost:hover { border-color: #60a5fa; background: rgba(96, 165, 250, 0.1); }
 
-  @media (prefers-reduced-motion: reduce) {
-    .button, .faq summary::after { transition: none; }
+  /* ================= PACCHETTI ================= */
+  .packages-section { padding-top: 0; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 720px) {
+    .hero { padding: 120px 0 48px; }
+    .section { padding: 64px 0; }
+    .packages-section { padding-top: 0; }
   }
 </style>
