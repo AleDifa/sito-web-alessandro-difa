@@ -25,24 +25,45 @@ const article = {
 // Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
 const faq: Faq[] = [
   {
-    q: "Che tipo di foto e video realizzi?",
-    a: "Foto per campionari, cataloghi, brochure, siti web e pubblicità, e video brevi pensati per Instagram, Facebook, TikTok e per il sito.",
+    q: "Come funziona il servizio fotografico?",
+    a: "Prima ci sentiamo per capire cosa ti serve e dove userai le foto. Poi fissiamo il giorno degli scatti, li realizzo, seleziono e ritocco le immagini migliori e te le consegno pronte all'uso.",
+  },
+  {
+    q: "Dove viene realizzato il servizio fotografico?",
+    a: "Direttamente nella tua attività: vengo io in azienda, in negozio, in ufficio o nei reparti, ad Ancona e nelle Marche. Così le foto mostrano il tuo vero luogo di lavoro.",
+  },
+  {
+    q: "Come verranno consegnate le fotografie?",
+    a: "Con un link per scaricarle online, in alta risoluzione e in una versione più leggera, già ottimizzata per il sito web e per i social.",
   },
   {
     q: "Quanto costa un servizio fotografico aziendale?",
     a: "Ogni progetto ha un preventivo personalizzato: dipende dal numero di scatti, dai luoghi, dalla durata delle riprese e dalla post-produzione.",
   },
   {
-    q: "In che formato ricevo foto e video?",
-    a: "In file pronti all'uso: ottimizzati per il web (leggeri, per non rallentare il sito), in alta risoluzione per la stampa e nei formati adatti ai social.",
+    q: "Posso usare le foto anche su Google Maps e sui social?",
+    a: "Sì: le foto della tua attività sono utili ovunque, dalla scheda Google ai post. Durante gli scatti prevedo formati orizzontali, verticali e quadrati.",
   },
-  {
+    {
     q: "Come mi preparo al servizio?",
     a: "Basta una lista delle pagine e dei materiali in cui userai le foto, ambienti in ordine e persone pronte. Trovi una checklist completa in <a href=\"/foto-aziendali-per-il-sito-web\">foto aziendali per il sito web</a>.",
   },
+
+];
+
+// Cerchi "cosa fotografo": title = <h3> dorato in maiuscolo, desc = descrizione
+const shoots = [
   {
-    q: "Posso usare le foto anche su Google Maps e sui social?",
-    a: "Sì: le foto della tua attività sono utili ovunque, dalla scheda Google ai post. Durante gli scatti prevedo formati orizzontali, verticali e quadrati.",
+    title: "fotografo per aziende",
+    desc: "Persone, ambienti e prodotti: immagini vere della tua attività che rendono il sito credibile e riconoscibile, ottimizzate per caricare veloci.",
+  },
+  {
+    title: "fotografo prodotti",
+    desc: "Scatti e brevi video pensati per Post, Storie e Reel, per raccontare la tua attività.",
+  },
+  {
+    title: "fotografo servizi",
+    desc: "Documento i tuoi servizi con scatti che raccontano la tua attività tutti i giorni.",
   },
 ];
 
@@ -73,7 +94,18 @@ const schema = [
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
+
   <main>
+
+    <!-- Scritta decorativa: scorre lungo un percorso attorno ai cerchi (script in fondo) -->
+    <div class="ciak" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <path id="ciak-fwd" fill="none" />
+        <path id="ciak-rev" fill="none" />
+        <path id="ciak-tmp" fill="none" />
+        <text class="ciak-text"><textPath href="#ciak-rev">CIAK, SI GIRA!</textPath></text>
+      </svg>
+    </div>
 
     <!-- ============ HERO ============ -->
     <section class="hero section section--tight-bottom">
@@ -81,24 +113,19 @@ const schema = [
       <div class="hero-bg" aria-hidden="true">
         <span class="blob blob--a"></span>
         <span class="blob blob--b"></span>
-        <span class="hero-grain"></span>
       </div>
 
-      <span class="hero-badge">©2026</span>
 
       <div class="container">
         <div class="hero-inner">
 
           <h1 class="hero-title">
-            <span class="title-line">SERVIZI FOTOGRAFICI E VIDEO</span>
+            <span class="title-line">SERVIZI FOTOGRAFICI</span>
           </h1>
 
-          <p class="hero-tagline">
-            Foto e video professionali per siti web ad Ancona
-          </p>
 
           <p class="hero-desc">
-            <span class="hero-slash" aria-hidden="true">↳</span> Servizi fotografici per campionari, cataloghi, brochure, siti internet o pubblicità per aziende, imprese e attività commerciali.
+            <span class="hero-slash" aria-hidden="true">↳</span>  foto e video professionali ad Ancona
           </p>
 
         </div>
@@ -106,60 +133,23 @@ const schema = [
 
     </section>
 
-    <!-- ============ PROCESSO ============ -->
-    <section class="section process-section">
+    <!-- ============ COSA FOTOGRAFO (cerchi) ============ -->
+    <section class="section shoots-section" aria-labelledby="shoots-title">
       <div class="container">
-
         <div class="section-head">
-          <h2 class="section-kicker">Come lavoro</h2>
-          <p class="section-intro">
-            Realizziamo contenuti video brevi e di impatto, pensati specificamente per i social media (Instagram, Facebook, TikTok) e per valorizzare al massimo il tuo sito web.
-          </p>
+          <h2 class="shoots-heading" id="shoots-title">Fotografo di prodotti e servizi: mi sposto io nella tua sede per realizzare foto e video</h2>
         </div>
 
-        <ol class="steps">
-          <li class="step">
-            <span class="step-index">01</span>
-            <div class="step-body">
-              <h3 class="step-title">Briefing & Scatti</h3>
-              <p class="step-text">Pianificazione delle riprese in base all'identità e alle necessità dell'azienda.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-index">02</span>
-            <div class="step-body">
-              <h3 class="step-title">Produzione</h3>
-              <p class="step-text">Realizzazione di foto professionali e riprese video in alta definizione.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-index">03</span>
-            <div class="step-body">
-              <h3 class="step-title">Post-Produzione</h3>
-              <p class="step-text">Editing, color correction e ottimizzazione dei materiali multimediali.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-index">04</span>
-            <div class="step-body">
-              <h3 class="step-title">Consegna</h3>
-              <p class="step-text">Fornitura dei file pronti per l'uso sul web, cataloghi o social.</p>
-            </div>
-          </li>
-        </ol>
-
-      </div>
-    </section>
-
-    <!-- ============ PREZZO ============ -->
-    <section class="section price-section">
-      <div class="container">
-        <div class="price-card">
-          <h2 class="section-kicker">Prezzi</h2>
-          <p class="price-amount">Preventivi personalizzati</p>
-          <p class="price-note">Ogni progetto visivo viene cucito su misura sulle esigenze specifiche dell'azienda</p>
-          <p class="price-note price-note--muted">Pagamenti anche a rate*</p>
-        </div>
+        <ul class="shoots">
+          {shoots.map((s) => (
+            <li class="shoot">
+              <article class="shoot-circle">
+                <h3 class="shoot-title">{s.title}</h3>
+                <p class="shoot-desc">{s.desc}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
@@ -173,6 +163,188 @@ const schema = [
   <Footer />
 </Layout>
 
+<script>
+  type P = { x: number; y: number };
+  type Seg =
+    | { t: 'L'; a: P; b: P; loop?: number }
+    | { t: 'C'; a: P; c1: P; c2: P; b: P; loop?: number }
+    | { t: 'A'; a: P; b: P; r: number; sweep: 0 | 1; loop?: number };
+
+  const box = document.querySelector<HTMLElement>('.ciak');
+  const main = box?.parentElement;
+  const fwd = document.querySelector<SVGPathElement>('#ciak-fwd');
+  const rev = document.querySelector<SVGPathElement>('#ciak-rev');
+  const tmp = document.querySelector<SVGPathElement>('#ciak-tmp');
+  const textPath = box?.querySelector('textPath');
+  const text = box?.querySelector<SVGTextElement>('.ciak-text');
+
+  if (box && main && fwd && rev && tmp && textPath && text) {
+    const DEG = Math.PI / 180;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const f = (n: number) => n.toFixed(1);
+    const P2 = (p: P) => `${f(p.x)} ${f(p.y)}`;
+    const segD = (s: Seg) =>
+      s.t === 'L' ? ` L${P2(s.b)}`
+      : s.t === 'C' ? ` C${P2(s.c1)} ${P2(s.c2)} ${P2(s.b)}`
+      : ` A${f(s.r)} ${f(s.r)} 0 0 ${s.sweep} ${P2(s.b)}`;
+
+    let total = 0, textLen = 0, mStart = 0, mEnd = 0;
+    let anchors: { len: number; y: number }[] = []; // lunghezza sul percorso → altezza nella pagina
+    let useFwd = false;
+
+    const build = () => {
+      const W = main.offsetWidth;
+      const mr = main.getBoundingClientRect();
+      const fs = W < 720 ? 26 : Math.max(34, Math.min(60, W * 0.042));
+      box.style.setProperty('--ciak-size', `${fs}px`);
+
+      // misura la scritta su una linea dritta
+      rev.setAttribute('d', 'M0 0 H 5000');
+      textPath.setAttribute('href', '#ciak-rev');
+      textLen = text.getComputedTextLength();
+
+      const circles = [...main.querySelectorAll<HTMLElement>('.shoot-circle')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - mr.left + r.width / 2, y: r.top - mr.top + r.height / 2, r: r.width / 2 };
+      });
+      const faqTitle = main.querySelector<HTMLElement>('#svc-faq-title');
+      if (!circles.length || !faqTitle) return;
+
+      const segs: Seg[] = [];
+      const L = fs * 0.75 + 10;  // x del tratto verticale
+      const top = 90;            // sotto la navbar
+      let cur: P = { x: L, y: top };
+      let curT: P = { x: 0, y: 1 };
+      let loopId = 0;            // >0 mentre si gira attorno a un cerchio centrale
+
+      const pt = (c: P, R: number, a: number): P => ({ x: c.x + R * Math.cos(a * DEG), y: c.y + R * Math.sin(a * DEG) });
+      // tangente: dir +1 = angolo crescente (orario sullo schermo), -1 = antiorario
+      const tan = (a: number, dir: 1 | -1): P =>
+        dir > 0 ? { x: -Math.sin(a * DEG), y: Math.cos(a * DEG) } : { x: Math.sin(a * DEG), y: -Math.cos(a * DEG) };
+
+      const lineTo = (b: P) => { segs.push({ t: 'L', a: cur, b }); cur = b; };
+      const joinTo = (b: P, t: P) => {
+        const k = Math.min(Math.hypot(b.x - cur.x, b.y - cur.y) * 0.45, fs * 4); // curve morbide che non escono dallo schermo
+        segs.push({ t: 'C', a: cur, c1: { x: cur.x + curT.x * k, y: cur.y + curT.y * k }, c2: { x: b.x - t.x * k, y: b.y - t.y * k }, b });
+        cur = b; curT = t;
+      };
+      const arc = (c: P, R: number, a0: number, a1: number, loop = 0) => {
+        const dir: 1 | -1 = a1 > a0 ? 1 : -1;
+        joinTo(pt(c, R, a0), tan(a0, dir));
+        const n = Math.ceil(Math.abs(a1 - a0) / 90);
+        for (let i = 1; i <= n; i++) {
+          const b = pt(c, R, a0 + ((a1 - a0) * i) / n);
+          segs.push({ t: 'A', a: cur, b, r: R, sweep: dir > 0 ? 1 : 0, loop });
+          cur = b;
+        }
+        curT = tan(a1, dir);
+      };
+
+      lineTo({ x: L, y: top + textLen + 30 });          // tratto verticale iniziale
+      circles.forEach((c, i) => {
+        const R = c.r + fs * 1.05;                      // distanza della scritta dal cerchio
+        const last = i === circles.length - 1;
+        if (i === 0 && !last) arc(c, R, -75, 25);        // lato destro del primo cerchio
+        else if (!last) arc(c, R, 195, -180, ++loopId);  // giro completo attorno ai cerchi centrali: finisce a sinistra, verso il basso
+        else arc(c, R, -150, -200);                      // lato sinistro dell'ultimo (entra da in alto a sinistra)
+      });
+      // arrivo: orizzontale al centro, sopra "Domande frequenti"
+      const yH = faqTitle.getBoundingClientRect().top - mr.top - fs * 0.6;
+      const xH = Math.max(10, (W - textLen) / 2);
+      joinTo({ x: xH, y: yH }, { x: 1, y: 0 });
+      lineTo({ x: xH + textLen, y: yH });
+
+      // percorso in avanti e al contrario
+      const start = segs[0].a;
+      fwd.setAttribute('d', `M${P2(start)}` + segs.map(segD).join(''));
+      let d = `M${P2(cur)}`;
+      for (let i = segs.length - 1; i >= 0; i--) {
+        const s = segs[i];
+        if (s.t === 'L') d += ` L${P2(s.a)}`;
+        else if (s.t === 'C') d += ` C${P2(s.c2)} ${P2(s.c1)} ${P2(s.a)}`;
+        else d += ` A${f(s.r)} ${f(s.r)} 0 0 ${1 - s.sweep} ${P2(s.a)}`;
+      }
+      rev.setAttribute('d', d);
+      total = fwd.getTotalLength();
+
+      // ancore: per ogni tratto, l'altezza della pagina a cui la scritta ci arriva.
+      // Di norma è l'altezza reale del tratto; nei giri attorno a un cerchio è
+      // distribuita da poco sopra a poco sotto il centro del cerchio.
+      const vh = window.innerHeight;
+      anchors = [{ len: textLen / 2 + 15, y: vh * 0.5 - (mr.top + window.scrollY) }];
+      let len = 0;
+      const loopLen = new Map<number, number>();
+      segs.forEach((s) => {
+        if (!s.loop) return;
+        tmp.setAttribute('d', `M${P2(s.a)}` + segD(s));
+        loopLen.set(s.loop, (loopLen.get(s.loop) ?? 0) + tmp.getTotalLength());
+      });
+      const loopDone = new Map<number, number>();
+      segs.forEach((s) => {
+        tmp.setAttribute('d', `M${P2(s.a)}` + segD(s));
+        const l = tmp.getTotalLength();
+        len += l;
+        let y = s.b.y;
+        if (s.loop) {
+          const c = circles[s.loop];
+          const done = (loopDone.get(s.loop) ?? 0) + l;
+          loopDone.set(s.loop, done);
+          y = c.y - c.r * 0.5 + (done / loopLen.get(s.loop)!) * c.r;
+        }
+        const prev = anchors[anchors.length - 1];
+        if (len > prev.len) anchors.push({ len, y: Math.max(y, prev.y + 1) });
+      });
+
+      mStart = textLen / 2 + 15;
+      mEnd = total - textLen / 2;
+      useFwd = false;
+      update();
+    };
+
+    const update = () => {
+      if (!total) return;
+      let m = mStart;
+      if (!reduce) {
+        // centro dello schermo, misurato dall'inizio di <main>
+        const target = window.innerHeight * 0.5 - main.getBoundingClientRect().top;
+        if (target >= anchors[anchors.length - 1].y) m = mEnd;
+        else {
+          let i = 1;
+          while (i < anchors.length && anchors[i].y < target) i++;
+          const a = anchors[i - 1], b = anchors[i];
+          const k = Math.max(0, Math.min(1, (target - a.y) / (b.y - a.y)));
+          m = a.len + (b.len - a.len) * k;
+        }
+        m = Math.min(mEnd, Math.max(mStart, m));
+      }
+
+      // verso di lettura: se in quel punto il percorso va verso destra uso il
+      // percorso in avanti, se va verso sinistra quello al contrario
+      const p1 = fwd.getPointAtLength(Math.max(0, m - 3));
+      const p2 = fwd.getPointAtLength(Math.min(total, m + 3));
+      const dx = (p2.x - p1.x) / (Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1);
+      if (m >= mEnd - 1 || dx > 0.25) useFwd = true;
+      else if (dx < -0.25 || m <= mStart + 1) useFwd = false;
+
+      textPath.setAttribute('href', useFwd ? '#ciak-fwd' : '#ciak-rev');
+      textPath.setAttribute('startOffset', f(useFwd ? m - textLen / 2 : total - (m + textLen / 2)));
+    };
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+
+    let t: number | undefined;
+    const rebuild = () => { clearTimeout(t); t = window.setTimeout(build, 120); };
+    new ResizeObserver(rebuild).observe(main);
+    window.addEventListener('resize', rebuild);
+    document.fonts.ready.then(build);
+  }
+</script>
+
 
 <style>
   /* ================= TOKEN ================= */
@@ -180,12 +352,10 @@ const schema = [
     --bg: #0b0b0c;
     --ink: #f5f3ee;
     --ink-dim: rgba(245, 243, 238, 0.62);
-    --ink-faint: rgba(245, 243, 238, 0.38);
     --accent: var(--accent, #3b82f6);
-    --line: rgba(245, 243, 238, 0.12);
     background: var(--bg);
+    position: relative; /* riferimento per la scritta "Ciak, si gira!" */
   }
-
   .container {
     max-width: 1040px;
     margin: 0 auto;
@@ -200,10 +370,11 @@ const schema = [
   /* ================= HERO ================= */
   .hero {
     position: relative;
-    min-height: 78vh;
+    min-height: 0;   /* era 78vh: lasciava un grande spazio vuoto sotto la hero */
+    padding-top: 140px; /* spazio sotto la navbar */
     display: flex;
     align-items: center;
-    overflow: hidden;
+    overflow-x: clip;  /* taglia solo ai lati: in basso lo sfumato continua senza bordo netto */
   }
 
   .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -228,18 +399,7 @@ const schema = [
     right: -100px;
     background: radial-gradient(circle at 60% 40%, #a855f7, transparent 70%);
   }
-  .hero-grain { position: absolute; inset: 0; opacity: 0.04; }
 
-  .hero-badge {
-    position: absolute;
-    top: 32px;
-    right: 32px;
-    z-index: 3;
-    font-weight: 800;
-    font-size: 14px;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-  }
 
   .hero-inner { max-width: 720px; }
 
@@ -255,15 +415,6 @@ const schema = [
   }
   .title-line { display: block; }
 
-  .hero-tagline {
-    font-family: var(--font-serif, Georgia, 'Times New Roman', serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(19px, 2.4vw, 26px);
-    color: var(--accent);
-    margin: 0 0 16px;
-  }
-
   .hero-desc {
     font-family: var(--font-body, inherit);
     font-weight: 400;
@@ -276,99 +427,122 @@ const schema = [
   .hero-slash { font-style: normal; color: var(--accent); margin-right: 6px; }
 
   /* ================= SECTION HEAD ================= */
-  .section-kicker {
-    display: inline-block;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-
   .section-head { max-width: 620px; margin-bottom: 48px; }
 
-  .section-intro {
-    color: var(--ink-dim);
-    font-size: clamp(15px, 1.7vw, 17px);
-    line-height: 1.6;
+  /* Distanza tra la hero ("foto e video professionali ad Ancona") e l'h2 dei cerchi:
+     la regolano .hero (min-height e padding-bottom) e questo padding-top. */
+  .shoots-section { padding-top: 0; }
+
+  .shoots-heading {
     margin: 0;
+    font-family: var(--font-display, serif);
+    font-weight: 700;
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.2;
+    color: var(--ink);
+    position: relative;
+    z-index: 2; /* sopra la linea rossa */
   }
 
-  /* ================= PROCESSO ================= */
-  .steps {
+  /* ================= CIAK, SI GIRA (serpente sullo scroll) =================
+     SVG grande quanto <main>: lo script disegna un percorso invisibile che parte
+     verticale a sinistra, gira attorno ai cerchi e torna verticale; la scritta
+     scorre lungo il percorso seguendo lo scroll. */
+  .ciak {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* sopra lo sfondo, sotto i contenuti (.container ha z-index 2) */
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .ciak svg { display: block; width: 100%; height: 100%; }
+  /* Linea rossa che disegna il percorso della scritta.
+     z-index non funziona sugli elementi dentro un SVG: il livello lo decide .ciak. */
+  #ciak-fwd { stroke: red; stroke-width: 2; }
+  .ciak-text {
+    font-family: var(--font-display, serif);
+    font-size: var(--ciak-size, 56px);
+    letter-spacing: 0.02em;
+    fill: var(--ink);
+  }
+
+  /* ================= COSA FOTOGRAFO (cerchi) ================= */
+  .shoots {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-
-  .step {
-    background: var(--bg);
-    padding: 32px;
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 120px; /* spazio per la scritta che passa tra un cerchio e l'altro */
+  }
+  /* Cerchi alternati a destra e a sinistra */
+  .shoot { display: flex; justify-content: flex-start; }
+  .shoot:nth-child(even) { justify-content: flex-end; }
+
+  .shoot-circle {
+    position: relative;
+    width: min(460px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 0 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 45%, #241325 0%, #120a13 60%, #0b070b 100%);
+    box-shadow:
+      0 0 0 2px rgba(255, 196, 0, 0.55),
+      0 0 40px 10px rgba(255, 170, 0, 0.45),
+      0 0 110px 40px rgba(168, 85, 247, 0.35);
+  }
+  /* Alone colorato dietro il cerchio (giallo, viola, rosa) */
+  .shoot-circle::before {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    z-index: -1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 196, 0, 0.55), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.55), transparent 45%),
+      radial-gradient(circle at 75% 15%, rgba(236, 72, 153, 0.4), transparent 40%);
+    filter: blur(30px);
   }
 
-  .step-index {
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: 15px;
-    color: var(--accent);
-    flex-shrink: 0;
-    padding-top: 2px;
+  .shoot-title {
+    margin: 0 0 18px;
+    font-weight: 400;
+    font-family: var(--font-display, serif);
+    font-size: clamp(17px, 2.2vw, 24px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #f5b72e;
   }
-
-  .step-title {
-    font-family: var(--font-display, sans-serif);
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--ink);
-    margin: 0 0 8px;
-  }
-
-  .step-text {
-    color: var(--ink-dim);
-    font-size: 15px;
-    line-height: 1.6;
+  .shoot-desc {
     margin: 0;
-  }
-
-  /* ================= PREZZO ================= */
-  .price-card {
-    border: 1px solid var(--line);
-    padding: 48px;
-  }
-
-  .price-amount {
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: clamp(28px, 4vw, 40px);
+    font-family: var(--font-display, serif);
+    font-size: clamp(14px, 1.6vw, 17px);
+    line-height: 1.45;
     color: var(--ink);
-    margin: 0 0 12px;
   }
-
-  .price-note {
-    color: var(--ink-dim);
-    font-size: 15px;
-    margin: 0 0 4px;
-  }
-  .price-note--muted { color: var(--ink-faint); }
 
   /* ================= RESPONSIVE ================= */
   @media (max-width: 720px) {
-    .hero { min-height: 70vh; }
-    .steps { grid-template-columns: 1fr; }
-    .price-card { padding: 32px 24px; }
+    .hero { padding-top: 110px; }
+    .hero-inner,
+    .shoots-section .section-head { padding-left: 22px; } /* lascia spazio alla scritta verticale "Ciak, si gira!" */
+    .shoots { gap: 90px; }
+    .shoot, .shoot:nth-child(even) { justify-content: center; }
+    /* cerchi più stretti: lascia spazio alla scritta che gira intorno */
+    .shoot-circle { width: 76%; padding: 0 9%; }
+    .shoot-title { font-size: 15px; }
+    .shoot-desc { font-size: 12.5px; }
   }
 
   /* ================= ACCESSIBILITÀ ================= */
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
-  h2.section-kicker { margin-top: 0; line-height: 1.3; }
 </style>

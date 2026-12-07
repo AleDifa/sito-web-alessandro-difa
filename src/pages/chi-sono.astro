@@ -155,7 +155,10 @@ const schema = [
         </p>
         <div class="cta-wrap linkedin-wrap">
           <a href={linkedin} target="_blank" rel="noopener noreferrer me" class="button linkedin">
-            Vedi il mio profilo LinkedIn ↗
+            Vedi il mio profilo LinkedIn
+            <svg class="linkedin-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -167,20 +170,10 @@ const schema = [
          Schema: Person.knowsAbout elenca queste stesse competenze. -->
     <section class="section" aria-labelledby="titolo-offerta">
       <div class="container">
-        <h2 id="titolo-offerta" class="h2 center">Cosa offro e come lavoro: siti web, fotografia, SEO e social media</h2>
+        <h2 id="titolo-offerta" class="h2 center">Cosa offro e come lavoro: siti web, fotografia prodotti e servizi, SEO e social media</h2>
         <ol class="offer">
           <li class="offer-step">
             <span class="offer-n" aria-hidden="true">01</span>
-            <h3>Analisi del mercato e della concorrenza</h3>
-            <p>
-              Capisco la tua attività, i tuoi clienti e cosa cercano su Google. Studio cosa fanno
-              i tuoi concorrenti, così ogni scelta si basa sui numeri e non sulle sensazioni.
-            </p>
-            <a class="offer-link" href="/analisi-di-mercato-e-strategia-360">Analisi di mercato e strategia →</a>
-          </li>
-
-          <li class="offer-step">
-            <span class="offer-n" aria-hidden="true">02</span>
             <h3>Realizzazione siti web nelle Marche</h3>
             <p>
               Ad Ancona, Pesaro, Macerata, Fermo e Ascoli realizzo siti su misura, costruiti per
@@ -194,7 +187,7 @@ const schema = [
           </li>
 
           <li class="offer-step">
-            <span class="offer-n" aria-hidden="true">03</span>
+            <span class="offer-n" aria-hidden="true">02</span>
             <h3>Visibilità su Google Maps e sui social</h3>
             <p>
               La <dfn>SEO locale</dfn> è l'ottimizzazione che ti fa trovare da chi cerca i tuoi
@@ -205,6 +198,7 @@ const schema = [
             <a class="offer-link" href="/gestione-social-media">Gestione social media →</a>
           </li>
 
+          
           <li class="offer-step">
             <span class="offer-n" aria-hidden="true">04</span>
             <h3>Manutenzione e supporto</h3>
@@ -214,6 +208,18 @@ const schema = [
             </p>
             <a class="offer-link" href="/servizi">Tutti i servizi →</a>
           </li>
+
+                    <li class="offer-step">
+            <span class="offer-n" aria-hidden="true">03</span>
+              <h3>Analisi del mercato e della concorrenza</h3>
+            <p>
+              Capisco la tua attività, i tuoi clienti e cosa cercano su Google. Studio cosa fanno
+              i tuoi concorrenti, così ogni scelta si basa sui numeri e non sulle sensazioni.
+            </p>
+            <a class="offer-link" href="/analisi-di-mercato-e-strategia-360">Analisi di mercato e strategia →</a>
+          </li>
+
+          
         </ol>
       </div>
     </section>
@@ -428,7 +434,9 @@ const schema = [
   .button.linkedin {
     background: #0a66c2;
     color: #fff;
+    gap: 10px;
   }
+  .linkedin-icon { flex-shrink: 0; }
   .button.linkedin:hover {
     background: #004182;
   }

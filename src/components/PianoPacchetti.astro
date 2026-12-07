@@ -152,7 +152,7 @@ const panelRules = multi
   .seg {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr); /* le pillole si stringono invece di allargare il riquadro */
+  /*   grid-auto-columns: minmax(0, 1fr); le pillole si stringono invece di allargare il riquadro */
     gap: 6px;
     padding: 6px;
     background: var(--track-bg);
@@ -224,7 +224,7 @@ const panelRules = multi
     margin: 0 0 6px;
     font-family: var(--font-display, sans-serif);
     font-weight: 700;
-    font-size: clamp(26px, 4vw, 32px);
+    font-size: clamp(24px, 4vw, 32px);
     line-height: 1.1;
     text-transform: uppercase;
     color: var(--ink);
@@ -320,7 +320,6 @@ const panelRules = multi
     text-align: center;
     font-weight: 800;
     font-size: 13px;
-    letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
     transition: transform 0.2s ease, background-color 0.2s ease;
