@@ -38,13 +38,6 @@ const sources = [
   { label: "Google for Developers, \"An image format for the Web\" (WebP)", href: "https://developers.google.com/speed/webp" },
 ];
 
-const toc = [
-  { id: "perche-servono", label: "Perché servono foto aziendali vere?" },
-  { id: "quali-foto", label: "Quali foto servono a un sito aziendale?" },
-  { id: "stock-o-vere", label: "Foto stock o foto vere?" },
-  { id: "come-prepararsi", label: "Come prepararsi al servizio fotografico?" },
-  { id: "ottimizzare", label: "Come ottimizzare le foto per Google?" },
-];
 ---
 
 <ArticleLayout
@@ -55,8 +48,7 @@ const toc = [
   tag="Foto e video"
   readTime="6 min"
   summary="Le foto aziendali vere fanno capire in un attimo chi sei, cosa fai e con che cura lavori: è ciò che le foto stock non possono fare. Per un sito servono ritratti, ambienti, prodotti e lavoro in corso, in formato leggero (come WebP) e con un testo alternativo che le descrive a Google."
-  image={{ src: "/img/video-drone-ancona-porto-mole-vanvitelliana.webp", alt: "Vista aerea del porto di Ancona e della Mole Vanvitelliana ripresa con il drone" }}
-  toc={toc}
+  images={[{ src: "/img/video-drone-ancona-porto-mole-vanvitelliana.webp", alt: "Vista aerea del porto di Ancona e della Mole Vanvitelliana ripresa con il drone" }]}
   faq={faq}
   terms={terms}
   sources={sources}

@@ -86,17 +86,17 @@ const titleLines = Array.isArray(title) ? title : [title];
 <style>
   /* ================= TOKEN ================= */
   main {
-    --bg: #090203;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --ink-faint: rgba(245, 243, 238, 0.42);
-    --line: rgba(245, 243, 238, 0.1);
-    --brand: var(--accent, #60a5fa);
+    /* colori: tutti dal :root di global.css */
+    --ink: var(--text);
+    --ink-dim: var(--text-muted);
+    --ink-faint: var(--text-subtle);
+    --line: var(--border);
+    --brand: var(--accent);
     --brand-strong: #0a66c2;
     --brand-strong-hover: #004182;
-    --brand-soft: rgba(96, 165, 250, 0.14);
-    --card-bg: #131315;
-    --track-bg: #0c0c0e;
+    --brand-soft: var(--blue-glow);
+    --card-bg: var(--bg-card);
+    --track-bg: var(--bg);
     background: var(--bg);
   }
 

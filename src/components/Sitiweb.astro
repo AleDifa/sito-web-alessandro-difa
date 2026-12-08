@@ -218,16 +218,14 @@ const schema = {
   /* ================= TOKEN ================= */
 
   .servizi {
-    --bg: #090203;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --line: rgba(245, 243, 238, 0.12);
-    --brand: var(--accent, #3b82f6);
-    --card-bg: #131315;
+    /* --bg non si ridefinisce qui: si usa quello di :root (global.css) */
+    --ink: var(--text);
+    --ink-dim: var(--text-muted);
+    --line: var(--border);
+    --brand: var(--accent);
+    --card-bg: var(--bg-card);
     --sea: #7dd3e0;
-    --teal: #60a5fa;
-    --btn-blue: #0a66c2;        /* blu LinkedIn */
-    --btn-blue-hover: #004182;  /* blu LinkedIn scuro (hover) */
+    --teal: var(--accent);
     background: var(--bg);
   }
 
@@ -297,8 +295,8 @@ const schema = {
 
   .cta-main {
     display: inline-block;
-    background: var(--btn-blue);
-    color: #fff;
+    background: none;   /* senza sfondo: solo testo */
+    color: var(--text);
     font-family: var(--font-display, sans-serif);
     font-weight: 800;
     font-size: 14px;
@@ -311,7 +309,7 @@ const schema = {
     border-radius: 999px;
     transition: transform 0.2s ease, background-color 0.2s ease;
   }
-  .cta-main:hover { transform: translateY(-2px); background: var(--btn-blue-hover); }
+  .cta-main:hover { transform: translateY(-2px); color: var(--accent); }
 
   /* ================= FOCUS ================= */
   .cta-main:focus-visible {

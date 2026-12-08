@@ -120,16 +120,17 @@ const panelRules = multi
   .plan {
     min-width: 0;
     width: 100%;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --ink-faint: rgba(245, 243, 238, 0.42);
-    --line: rgba(245, 243, 238, 0.1);
-    --brand: #60a5fa;
+    --ink: var(--text);
+    --ink-dim: var(--text-muted);
+    --ink-faint: var(--text-subtle);
+    --line: var(--border);
+    --brand: #0a66c2;              /* blu dei pannelli: etichette, spunte, bottoni */
     --brand-strong: #0a66c2;
     --brand-strong-hover: #004182;
-    --brand-soft: rgba(96, 165, 250, 0.14);
-    --card-bg: #131315;
-    --track-bg: #0c0c0e;
+    --brand-hover: #60a5fa;        /* colore al passaggio del mouse / tocco */
+    --brand-soft: rgba(10, 102, 194, 0.15);
+    --card-bg: var(--bg-card);
+    --track-bg: var(--bg);
     text-align: left;
     max-width: 560px;
     margin: 0 auto;
@@ -189,13 +190,13 @@ const panelRules = multi
     color: var(--ink-dim);
     transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
-  .seg-btn:hover { color: var(--ink); }
+  .seg-btn:hover { color: var(--brand-hover); }
 
   .seg-input:checked + .seg-btn {
     background: var(--brand-strong);
     color: #fff;
-    box-shadow: 0 10px 30px -8px rgba(10, 102, 194, 0.7);
   }
+  .seg-input:checked + .seg-btn:hover { background: var(--brand-strong-hover); color: #fff; }
   .seg-input:focus-visible + .seg-btn { outline: 2px solid var(--brand); outline-offset: 2px; }
 
   .seg-badge {
@@ -285,7 +286,12 @@ const panelRules = multi
     font-size: 16px;
     line-height: 1.45;
     color: var(--ink);
+    transition: color 0.2s ease;
   }
+  /* Voci della lista: al passaggio del mouse o al tocco */
+  .checks li:hover,
+  .checks li:active { color: var(--brand-hover); }
+  .checks li:hover .check svg { stroke: var(--brand-hover); }
 
   .check {
     flex: none;
@@ -334,6 +340,7 @@ const panelRules = multi
   .plan-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
   .checks li :global(a) { color: var(--brand); }
+  .checks li :global(a:hover) { color: var(--brand-hover); }
 
   @media (max-width: 560px) {
     .plan { padding: 28px 18px 24px; border-radius: 18px; }

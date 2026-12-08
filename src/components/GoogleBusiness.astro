@@ -47,16 +47,30 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
       </div>
 
       <div class="rank-visual animate-fade-up delay-2">
-        <div class="serp-tilt" id="serpTilt">
+        <div class="serp-phone">
           <div class="serp-card">
+
+            <!-- Barra di stato del telefono -->
+            <div class="serp-status" aria-hidden="true">
+              <span>9:41</span>
+              <span class="serp-notch"></span>
+              <span>5G ▮</span>
+            </div>
 
             <div class="serp-topbar">
               <div class="serp-logo">
                 <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g2">e</span>
               </div>
               <div class="serp-searchbar">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="serp-plus" aria-hidden="true">+</span>
                 <span class="serp-typed" id="serpTyped"></span><span class="serp-caret"></span>
+                <span class="serp-x" aria-hidden="true">×</span>
+              </div>
+              <div class="serp-tabs" aria-hidden="true">
+                <span>AI Mode</span>
+                <span class="active">Tutti</span>
+                <span>Immagini</span>
+                <span>Maps</span>
               </div>
             </div>
 
@@ -298,94 +312,119 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
   .rstat-label { font-size: 12.5px; color: var(--text-muted); }
   .rstat-divider { width: 1px; height: 34px; background: var(--border); margin: 0 24px; flex-shrink: 0; }
 
-  /* SERP card */
-  .serp-tilt { position: relative; width: 100%; min-width: 0; max-width: 420px; perspective: 1200px; }
+  /* SERP: ricerca Google vista da telefono (sfondo bianco) */
+  .serp-phone { position: relative; width: 100%; min-width: 0; max-width: 340px; margin: 0 auto; }
 
   .serp-card {
-    background: rgba(255,255,255,0.035);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 15px 15px 10px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transform-style: preserve-3d;
-    transition: transform 0.15s ease-out;
-    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
+    background: #fff;
+    border: 10px solid #1b1d22;
+    border-radius: 36px;
+    padding: 0 0 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+    color: #202124;
+    font-family: Arial, Helvetica, sans-serif;
   }
 
-  .serp-topbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-  .serp-logo { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+  .serp-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 18px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #202124;
+  }
+  .serp-notch { width: 70px; height: 16px; border-radius: 10px; background: #1b1d22; }
+
+  .serp-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 0;
+    border-bottom: 1px solid #ebebeb;
+    margin-bottom: 8px;
+  }
+  .serp-logo { font-family: 'Product Sans', Arial, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px; }
   .g1 { color: #4285F4; } .g2 { color: #EA4335; } .g3 { color: #FBBC05; } .g4 { color: #34A853; }
 
   .serp-searchbar {
+    width: 100%;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0,0,0,0.25);
-    border: 1px solid var(--border);
+    background: #fff;
     border-radius: 100px;
-    padding: 8px 14px;
-    color: var(--text-muted);
-    font-size: 12.5px;
+    padding: 9px 14px;
+    box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    color: #202124;
+    font-size: 13px;
   }
+  .serp-plus { font-size: 18px; line-height: 1; color: #202124; flex-shrink: 0; }
+  .serp-x { font-size: 18px; line-height: 1; color: #5f6368; flex-shrink: 0; }
   /* width: 0 -> il testo digitato non può mai allargare la card */
-  .serp-typed { flex: 1 1 0; width: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(240,240,240,0.85); }
-  .serp-caret { flex-shrink: 0; width: 1px; height: 12px; background: rgba(147,197,253,0.8); animation: caretBlink 0.9s step-end infinite; }
+  .serp-typed { flex: 1 1 0; width: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .serp-caret { flex-shrink: 0; width: 1px; height: 14px; background: #1a73e8; animation: caretBlink 0.9s step-end infinite; }
   @keyframes caretBlink { 50% { opacity: 0; } }
 
-  /* 3 righe da 130px: posizioni 0 / 130 / 260 */
-  .serp-results { position: relative; height: 380px; }
+  .serp-tabs { display: flex; gap: 16px; width: 100%; font-size: 12px; color: #5f6368; }
+  .serp-tabs span { padding: 4px 0 8px; }
+  .serp-tabs .active { color: #202124; font-weight: 700; border-bottom: 3px solid #202124; }
+
+  /* 3 risultati da 100px: posizioni 0 / 100 / 200 */
+  .serp-results { position: relative; height: 296px; margin: 0 10px; }
 
   .serp-row {
     --anim: 7s cubic-bezier(.65,0,.35,1) infinite alternate;
     position: absolute;
     inset: 0 0 auto 0;
-    height: 120px;
+    height: 92px;
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: 14px;
     box-sizing: border-box;
     overflow: hidden;
-    background: rgba(255,255,255,0.015);
+    background: #fff;
+    border: 1px solid #ebebeb;
   }
-  .serp-row-you { z-index: 2; animation: climbYou var(--anim); }
+  .serp-row-you { z-index: 2; animation: climbYou var(--anim); box-shadow: 0 4px 14px rgba(26,115,232,0.15); }
   .serp-row-a   { animation: moveA var(--anim); }
   .serp-row-b   { animation: moveB var(--anim); }
 
-  @keyframes climbYou { 0%, 32% { transform: translateY(260px); } 50%, 100% { transform: translateY(0); } }
-  @keyframes moveA    { 0%, 32% { transform: translateY(0); }     50%, 100% { transform: translateY(130px); } }
-  @keyframes moveB    { 0%, 32% { transform: translateY(130px); } 50%, 100% { transform: translateY(260px); } }
+  @keyframes climbYou { 0%, 32% { transform: translateY(200px); } 50%, 100% { transform: translateY(0); } }
+  @keyframes moveA    { 0%, 32% { transform: translateY(0); }     50%, 100% { transform: translateY(100px); } }
+  @keyframes moveB    { 0%, 32% { transform: translateY(100px); } 50%, 100% { transform: translateY(200px); } }
 
-  .serp-rank { position: relative; width: 26px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+  .serp-rank { position: relative; width: 22px; height: 20px; flex-shrink: 0; margin-top: 2px; }
   .rank-num {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display); font-weight: 800; font-size: 15px;
+    font-weight: 700; font-size: 13px;
   }
-  .rank-num-from { color: rgba(240,240,240,0.35); animation: fadeOut 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
-  .rank-num-to   { color: #93c5fd; opacity: 0; animation: fadeIn 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
+  .rank-num-from { color: #9aa0a6; animation: fadeOut 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
+  .rank-num-to   { color: #1a73e8; opacity: 0; animation: fadeIn 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
   @keyframes fadeOut { 0%,32% { opacity: 1; } 50%,100% { opacity: 0; } }
   @keyframes fadeIn  { 0%,50% { opacity: 0; } 68%,100% { opacity: 1; } }
 
-  .serp-rank-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; color: rgba(240,240,240,0.25); }
+  .serp-rank-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; color: #dadce0; }
 
-  .serp-body { display: flex; flex-direction: column; min-width: 0; }
-  .serp-url { font-size: 11.5px; color: #93c5fd; }
-  .serp-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text); }
-  .serp-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
-  .serp-url.muted   { color: rgba(240,240,240,0.3); }
-  .serp-title.muted { color: rgba(240,240,240,0.45); font-weight: 600; }
-  .serp-desc.muted  { color: rgba(240,240,240,0.28); }
+  .serp-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .serp-url { font-size: 11.5px; color: #202124; }
+  .serp-title { font-size: 15px; color: #1a0dab; line-height: 1.3; }
+  .serp-desc { font-size: 12px; color: #4d5156; line-height: 1.4; }
+  .serp-url.muted   { color: #9aa0a6; }
+  .serp-title.muted { color: #8a94c9; }
+  .serp-desc.muted  { color: #b0b3b8; }
 
   .serp-up-chip {
     position: absolute;
     top: 10px; right: 10px;
     font-size: 10.5px; font-weight: 700;
-    color: #93c5fd;
-    background: rgba(59,130,246,0.15);
-    border: 1px solid rgba(59,130,246,0.3);
+    color: #1a73e8;
+    background: #e8f0fe;
     border-radius: 100px;
     padding: 2px 8px;
     opacity: 0;
@@ -395,16 +434,15 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
 
   .float-chip {
     position: absolute;
-    top: -18px; left: -18px;
+    top: 40px; left: -24px;
     font-family: var(--font-display);
     font-size: 12px;
     font-weight: 700;
     color: var(--text);
-    background: rgba(20,20,22,0.85);
+    background: #142032;
     border: 1px solid var(--border);
     border-radius: 100px;
     padding: 8px 14px;
-    backdrop-filter: blur(6px);
     box-shadow: 0 10px 24px -8px rgba(0,0,0,0.5);
     white-space: nowrap;
     animation: floatChip 5s ease-in-out infinite;
@@ -420,8 +458,8 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
 
   @media (max-width: 680px) {
     .rank-stats { display: none; }
-    .serp-searchbar { padding: 8px 10px; gap: 6px; font-size: 11px; }
-    .serp-searchbar svg { flex-shrink: 0; }
+    .serp-searchbar { padding: 8px 10px; gap: 6px; font-size: 12px; }
+    .float-chip { left: -8px; }
   }
 
 
@@ -653,19 +691,6 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
 
         setTimeout(tick, delay);
       })();
-    }
-
-    // Tilt 3D al passaggio del mouse
-    const tilt = document.getElementById('serpTilt');
-    const card = tilt && tilt.querySelector('.serp-card');
-    if (card) {
-      tilt.addEventListener('mousemove', (e) => {
-        const r = tilt.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-      });
-      tilt.addEventListener('mouseleave', () => { card.style.transform = ''; });
     }
   })();
 </script>

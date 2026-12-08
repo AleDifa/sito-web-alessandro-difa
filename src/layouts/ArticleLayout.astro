@@ -1,20 +1,28 @@
 ---
 /* =====================================================================
-   LAYOUT ARTICOLO DEL BLOG
+   LAYOUT ARTICOLO DEL BLOG (uguale per tutti gli articoli)
    ---------------------------------------------------------------------
-   Ogni articolo passa i suoi dati (titolo, FAQ, termini, fonti, servizio
-   collegato) e scrive solo il contenuto nello <slot />.
+   Struttura, dall'alto:
+     1. titolo + descrizione  |  immagine 1
+     2. indice (creato in automatico dagli <h2> del testo)
+     3. testo (prima metà)
+     4. immagine 2
+     5. testo (seconda metà)
+     6. link al servizio
+     7. immagine 3
+     8. FAQ
 
-   MARKUP SEMANTICO (HTML): <article> l'articolo · <nav> breadcrumb e
-   indice · <header> con <h1> unico, autore e <time> · <section> + <h2>
-   per ogni domanda · <details> per le FAQ · <aside> per il servizio
-   collegato. Nel contenuto: <dfn> per i termini definiti, <ol>/<ul>
-   per gli elenchi, <table> per i confronti.
+   L'articolo scrive solo il testo nello <slot />: il layout lo divide
+   a metà (tra due <h2>) e mette in mezzo l'immagine 2.
 
-   SCHEMA / JSON-LD: BlogPosting (about → servizio collegato e termini
-   definiti) + DefinedTerm + FAQPage + BreadcrumbList. Ogni nodo
-   descrive contenuti visibili nella pagina.
+   IMMAGINI: se l'articolo non passa `images`, il layout cerca
+     public/img/articoli/<nome-pagina>-1.webp   (in alto)
+     public/img/articoli/<nome-pagina>-2.webp   (in mezzo al testo)
+     public/img/articoli/<nome-pagina>-3.webp   (prima delle FAQ)
+   Finché il file non c'è, al suo posto resta un riquadro grigio.
    ===================================================================== */
+import fs from 'node:fs';
+import nodePath from 'node:path';
 import Layout from './Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -24,41 +32,75 @@ import {
   type Faq, type Term,
 } from '../lib/schema';
 
+type Img = { src: string; alt: string };
+
 interface Props {
   /** Title SEO (~55-60 caratteri) */
   title: string;
-  /** Meta description (~150-160 caratteri) */
+  /** Meta description (~150 caratteri) */
   description: string;
   h1: string;
   datePublished: string;
   dateModified?: string;
   tag: string;
   readTime: string;
-  /** Risposta breve in cima ("In breve") */
+  /** Descrizione sotto il titolo: la risposta breve */
   summary: string;
-  /** Immagine principale (facoltativa), mostrata sotto il titolo */
-  image?: { src: string; alt: string };
-  /** Indice: id degli <h2> del contenuto */
-  toc?: { id: string; label: string }[];
+  /** Immagini [in alto, in mezzo, prima delle FAQ]; se mancano, vedi sopra */
+  images?: Partial<Img>[];
   faq?: Faq[];
   /** Termini definiti nel testo con <dfn id="..."> */
   terms?: Term[];
   sources?: { label: string; href: string }[];
-  /** Pagina servizio collegata (cluster servizio ↔ articolo) */
+  /** Pagina servizio collegata */
   service: { href: string; name: string; cta: string };
 }
 
 const {
   title, description, h1, datePublished, dateModified = datePublished,
-  tag, readTime, summary, image, toc = [], faq = [], terms = [], sources = [], service,
+  tag, readTime, summary, images = [], faq = [], terms = [], sources = [], service,
 } = Astro.props;
 
 const path = Astro.url.pathname;
 const url = pageUrl(path);
+const slug = path.replace(/^\/|\/$|\.html$/g, '') || 'home';
 
 const fmt = new Intl.DateTimeFormat('it-IT', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome',
 });
+
+// --- Immagini: quelle passate dall'articolo o quelle per nome file ---
+const imgs = [1, 2, 3].map((n, i) => {
+  const src = images[i]?.src ?? `/img/articoli/${slug}-${n}.webp`;
+  const alt = images[i]?.alt ?? h1;
+  const exists = fs.existsSync(nodePath.join(process.cwd(), 'public', src));
+  return { src, alt, exists };
+});
+
+// --- Testo: id agli h2, indice e divisione a metà ---
+const toId = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+let html = await Astro.slots.render('default');
+const toc: { id: string; label: string }[] = [];
+
+html = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_m, attrs: string, inner: string) => {
+  const label = inner.replace(/<[^>]+>/g, '').trim();
+  let id = attrs.match(/id="([^"]+)"/)?.[1];
+  if (!id) {
+    id = toId(label);
+    attrs += ` id="${id}"`;
+  }
+  toc.push({ id, label });
+  return `<h2${attrs}>${inner}</h2>`;
+});
+
+// Taglio prima dell'h2 a metà (o della <section> che lo contiene)
+const starts = [...html.matchAll(/(<section\b[^>]*>\s*)?<h2/g)].map((m) => m.index ?? 0);
+const cut = starts.length > 1 ? starts[Math.ceil(starts.length / 2)] ?? html.length : html.length;
+const parte1 = html.slice(0, cut);
+const parte2 = html.slice(cut);
 
 const schema: Record<string, unknown>[] = [
   {
@@ -70,7 +112,7 @@ const schema: Record<string, unknown>[] = [
     dateModified,
     inLanguage: 'it-IT',
     mainEntityOfPage: url,
-    image: `${SITE}${image?.src ?? '/img/foto-profilo-alessandro-difa.webp'}`,
+    image: `${SITE}${imgs[0].exists ? imgs[0].src : '/img/foto-profilo-alessandro-difa.webp'}`,
     author: { '@id': IDS.person },
     publisher: { '@id': IDS.business },
     isPartOf: { '@id': `${SITE}/blog#blog` },
@@ -90,75 +132,58 @@ const schema: Record<string, unknown>[] = [
 ---
 
 <Layout title={title} description={description} schema={schema} ogType="article"
-  image={image ? `${SITE}${image.src}` : undefined}>
+  image={imgs[0].exists ? `${SITE}${imgs[0].src}` : undefined}>
   <Navbar />
 
   <main>
+    <div class="post-page">
     <article class="post">
       <nav class="crumbs" aria-label="Percorso">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="/blog">Blog</a>
+        <a href="/">Home</a> / <a href="/blog">Blog</a>
       </nav>
 
+      <!-- 1. Titolo e descrizione | immagine -->
       <header class="post-head">
-        <span class="post-tag">{tag}</span>
-        <h1 class="post-title">{h1}</h1>
-        <p class="post-meta">
-          Di <a href="/chi-sono" rel="author">Alessandro DiFa</a>
-          <span aria-hidden="true">·</span>
-          Pubblicato il <time datetime={datePublished}>{fmt.format(new Date(datePublished))}</time>
-          {dateModified !== datePublished && (
-            <>
-              <span aria-hidden="true">·</span>
-              Aggiornato il <time datetime={dateModified}>{fmt.format(new Date(dateModified))}</time>
-            </>
-          )}
-          <span aria-hidden="true">·</span>
-          Lettura: {readTime}
-        </p>
+        <div>
+          <h1>{h1}</h1>
+          <p class="summary">{summary}</p>
+          <p class="meta">
+            Di <a href="/chi-sono" rel="author">Alessandro DiFa</a> ·
+            <time datetime={dateModified}>{fmt.format(new Date(dateModified))}</time> ·
+            Lettura: {readTime}
+          </p>
+        </div>
+        {imgs[0].exists
+          ? <img class="img" src={imgs[0].src} alt={imgs[0].alt} loading="eager" fetchpriority="high" />
+          : <div class="img img-empty" data-file={imgs[0].src}></div>}
       </header>
 
-      {image && (
-        <figure class="post-image">
-          <img src={image.src} alt={image.alt} loading="eager" fetchpriority="high" decoding="async" />
-        </figure>
-      )}
-
-      <div class="summary">
-        <p class="summary-label">In breve</p>
-        <p>{summary}</p>
-      </div>
-
+      <!-- 2. Indice -->
       {toc.length > 0 && (
         <nav class="toc" aria-labelledby="toc-title">
-          <p class="toc-title" id="toc-title">In questa guida</p>
+          <p class="label" id="toc-title">Indice</p>
           <ol>
             {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+            {faq.length > 0 && <li><a href="#faq-title">Domande frequenti</a></li>}
           </ol>
         </nav>
       )}
 
-      <div class="content">
-        <slot />
-      </div>
+      <!-- 3. Testo -->
+      <div class="content" set:html={parte1} />
 
-      {faq.length > 0 && (
-        <section class="faq" aria-labelledby="faq-title">
-          <h2 id="faq-title">Domande frequenti</h2>
-          {faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p set:html={f.a} />
-            </details>
-          ))}
-        </section>
-      )}
+      <!-- 4. Immagine -->
+      {imgs[1].exists
+        ? <img class="img" src={imgs[1].src} alt={imgs[1].alt} loading="lazy" />
+        : <div class="img img-empty" data-file={imgs[1].src}></div>}
+
+      <!-- 5. Testo -->
+      {parte2 && <div class="content" set:html={parte2} />}
 
       {sources.length > 0 && (
-        <section class="sources" aria-labelledby="fonti-title">
+        <section class="content" aria-labelledby="fonti-title">
           <h2 id="fonti-title">Fonti</h2>
-          <ol>
+          <ol class="sources">
             {sources.map((s) => (
               <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
             ))}
@@ -166,15 +191,37 @@ const schema: Record<string, unknown>[] = [
         </section>
       )}
 
-      <!-- Collegamento articolo → pagina servizio (Schema: BlogPosting.about) -->
-      <aside class="cta" aria-label="Servizio collegato">
-        <p class="cta-kicker">Il servizio</p>
-        <p class="cta-text">{service.name}</p>
-        <a class="cta-btn" href={service.href}>{service.cta}</a>
+      <!-- 6. Link al servizio -->
+      <aside class="service" aria-label="Servizio collegato">
+        <p class="label">Il servizio</p>
+        <p class="service-name">{service.name}</p>
+        <a class="btn" href={service.href}>{service.cta} →</a>
       </aside>
 
-      <p class="back"><a href="/blog">← Tutti gli articoli del blog</a></p>
+      <!-- 7. Immagine -->
+      {imgs[2].exists
+        ? <img class="img" src={imgs[2].src} alt={imgs[2].alt} loading="lazy" />
+        : <div class="img img-empty" data-file={imgs[2].src}></div>}
+
+      <!-- 8. FAQ -->
+      {faq.length > 0 && (
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Domande frequenti</h2>
+          {faq.map((f) => (
+            <details>
+              <summary>
+                <h3>{f.q}</h3>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
+        </section>
+      )}
+
+      <p class="back"><a href="/blog">← Tutti gli articoli</a></p>
     </article>
+    </div>
 
     <Contact />
   </main>
@@ -182,273 +229,204 @@ const schema: Record<string, unknown>[] = [
   <Footer />
 </Layout>
 
-<!-- Stili globali ma tutti sotto .post: valgono anche per il contenuto dello <slot /> -->
+<!-- Globale ma tutto sotto .post: vale anche per il testo degli articoli -->
 <style is:global>
+  /* Colori: tutti dal :root di global.css (nessun colore scritto a mano) */
+  .post-page { background: var(--bg); }
+
   .post {
-    max-width: 760px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: clamp(110px, 14vh, 150px) 20px 80px;
-    color: var(--text, #f5f3ee);
+    padding: 120px 20px 64px;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.75;
   }
-
-  /* Breadcrumb */
-  .post .crumbs {
-    display: flex;
-    gap: 8px;
+  .post h1, .post h2, .post h3, .post strong, .post dfn { color: var(--text); }
+  .post a { color: var(--accent); }
+  .post .label {
+    margin: 0 0 8px;
     font-size: 13px;
-    color: var(--text-muted, rgba(245, 243, 238, 0.6));
-    margin-bottom: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
   }
-  .post .crumbs a { color: inherit; text-decoration: none; }
-  .post .crumbs a:hover { color: #60a5fa; }
 
-  /* Intestazione */
-  .post .post-tag {
-    display: inline-block;
-    font-size: 13px;
-    color: #60a5fa;
-    background: rgba(59, 130, 246, 0.12);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-  .post .post-title {
-    font-family: var(--font-display, sans-serif);
-    font-size: clamp(30px, 5vw, 46px);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin: 0 0 16px;
-  }
-  .post .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--text-muted, rgba(245, 243, 238, 0.6));
-    margin: 0 0 36px;
-  }
-  .post .post-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .post .crumbs { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+  .post .crumbs a { color: inherit; }
 
-  .post .post-image {
-    margin: 0 0 36px;
-    border-radius: var(--radius, 14px);
-    overflow: hidden;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  /* 1. Titolo | immagine */
+  .post .post-head {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 40px;
   }
-  .post .post-image img {
+  .post h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; }
+  .post .summary { font-size: 18px; margin: 0 0 16px; }
+  .post .meta { font-size: 14px; color: var(--text-muted); margin: 0; }
+  .post .meta a { color: inherit; }
+
+  /* Immagini e riquadro vuoto (finché non carichi il file) */
+  .post .img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-  }
-
-  /* In breve */
-  .post .summary {
-    padding: 22px 24px;
-    border-left: 3px solid #3b82f6;
-    border-radius: 0 var(--radius, 14px) var(--radius, 14px) 0;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(167, 139, 250, 0.08));
-    margin-bottom: 28px;
-  }
-  .post .summary-label,
-  .post .toc-title,
-  .post .cta-kicker {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #60a5fa;
-    margin: 0 0 8px;
-  }
-  .post .summary p:last-child { margin: 0; font-size: 17px; line-height: 1.7; }
-
-  /* Indice */
-  .post .toc {
-    padding: 20px 24px;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    border-radius: var(--radius, 14px);
-    background: var(--bg-card, #131315);
-    margin-bottom: 8px;
-  }
-  .post .toc ol { margin: 0; padding-left: 20px; columns: 2 260px; column-gap: 32px; }
-  .post .toc li { font-size: 15px; line-height: 1.5; margin-bottom: 6px; break-inside: avoid; }
-  .post .toc a { color: var(--text, #f5f3ee); opacity: 0.85; text-decoration: none; }
-  .post .toc a:hover { color: #60a5fa; opacity: 1; }
-
-  /* Contenuto */
-  .post .content [id],
-  .post .faq [id] { scroll-margin-top: 100px; }
-  .post .content h2 {
-    font-family: var(--font-display, sans-serif);
-    font-size: clamp(22px, 3vw, 28px);
-    line-height: 1.25;
-    margin: 48px 0 14px;
-  }
-  .post .content h3 {
-    font-family: var(--font-display, sans-serif);
-    font-size: 19px;
-    margin: 28px 0 10px;
-  }
-  .post .content p,
-  .post .content li {
-    font-size: 16.5px;
-    line-height: 1.8;
-    color: var(--text, #f5f3ee);
-    opacity: 0.88;
-  }
-  .post .content p { margin: 0 0 18px; }
-  .post .content .answer { font-size: 18px; opacity: 1; }
-  .post .content ul,
-  .post .content ol { padding-left: 22px; margin: 0 0 22px; }
-  .post .content li { margin-bottom: 8px; }
-  .post .content li::marker { color: #60a5fa; }
-  .post .content strong { color: #fff; }
-  .post .content a { color: #60a5fa; text-underline-offset: 3px; }
-  .post dfn { font-style: normal; font-weight: 700; color: #fff; }
-  .post abbr { text-decoration: none; }
-
-  .post .content pre {
-    background: var(--bg-card, #131315);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
     border-radius: 10px;
-    padding: 16px 18px;
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.6;
+    margin: 40px 0;
+  }
+  .post .post-head .img { margin: 0; aspect-ratio: 4 / 3; }
+  .post .img-empty { background: var(--bg-card-hover); }
+
+  /* 2. Indice */
+  .post .toc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .post .toc .label { color: #0a66c2; }
+  .post .toc ol { margin: 0; padding-left: 20px; }
+  .post .toc li { margin-bottom: 4px; }
+
+  /* 3-5. Testo */
+  .post .content h2 { font-size: 28px; line-height: 1.25; margin: 48px 0 12px; }
+  .post .content h3 { font-size: 20px; margin: 28px 0 8px; }
+  .post .content p, .post .content ul, .post .content ol { margin: 0 0 18px; }
+  .post .content li { margin-bottom: 6px; }
+  .post .content .answer { font-size: 18px; }
+  .post [id] { scroll-margin-top: 100px; }
+  .post dfn { font-style: normal; font-weight: 700; }
+  .post abbr { text-decoration: none; }
+  .post code { font-size: 15px; background: var(--bg-card-hover); padding: 1px 5px; border-radius: 4px; }
+  .post pre { background: var(--bg-card-hover); padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  .post pre code { padding: 0; }
+
+  .post .box, .post .tip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 22px;
     margin: 0 0 22px;
   }
-  .post .content code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .post .box ul, .post .tip p:last-child { margin: 0; }
 
-  /* Tabelle */
-  .post .table-wrap {
-    overflow-x: auto;
-    margin: 0 0 26px;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    border-radius: var(--radius, 14px);
+  .post .table-wrap { overflow-x: auto; margin: 0 0 22px; }
+  .post table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    font-size: 16px;
+    margin: 0 0 22px;
   }
-  .post table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .post th,
-  .post td {
+  .post .table-wrap table { margin: 0; }
+  .post th, .post td {
     text-align: left;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
     vertical-align: top;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
   }
-  .post thead th { background: rgba(59, 130, 246, 0.12); font-weight: 700; }
-  .post tbody th { font-weight: 700; color: #60a5fa; }
-  .post tr:last-child td,
-  .post tr:last-child th { border-bottom: none; }
+  .post thead th { background: var(--bg-card-hover); }
 
-  /* Box consiglio */
-  .post .tip {
-    padding: 16px 20px;
-    border: 1px solid rgba(96, 165, 250, 0.3);
-    border-radius: var(--radius, 14px);
-    background: rgba(96, 165, 250, 0.06);
-    margin: 0 0 22px;
-  }
-  .post .tip p:last-child { margin: 0; }
-
-  /* Confronto prima / dopo */
   .post .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 22px; }
-  .post .compare-col {
-    padding: 16px 18px;
-    border-radius: var(--radius, 14px);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    background: var(--bg-card, #131315);
-  }
-  .post .compare-col--good { border-color: rgba(96, 165, 250, 0.4); }
-  .post .compare-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin: 0 0 6px;
-    opacity: 0.6;
-  }
-  .post .compare-col--good .compare-label { color: #60a5fa; opacity: 1; }
+  .post .compare-col { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; }
+  .post .compare-col--good { border-color: var(--accent); }
+  .post .compare-label { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px; }
   .post .compare-col p:last-child { margin: 0; }
 
-  /* FAQ */
-  .post .faq { margin-top: 56px; }
-  .post .faq h2,
-  .post .sources h2 {
-    font-family: var(--font-display, sans-serif);
-    font-size: clamp(22px, 3vw, 28px);
-    margin: 0 0 18px;
-  }
-  .post .faq details {
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    border-radius: var(--radius, 14px);
-    background: var(--bg-card, #131315);
-    margin-bottom: 10px;
-    transition: border-color 0.2s ease;
-  }
-  .post .faq details[open] { border-color: rgba(96, 165, 250, 0.4); }
-  .post .faq summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 16px 20px;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .post .faq summary::-webkit-details-marker { display: none; }
-  .post .faq summary::after { content: "+"; color: #60a5fa; font-size: 20px; line-height: 1; }
-  .post .faq details[open] summary::after { content: "−"; }
-  .post .faq details p { margin: 0; padding: 0 20px 18px; line-height: 1.7; opacity: 0.85; }
-  .post .faq a { color: #60a5fa; }
+  .post .sources, .post .small { font-size: 15px; }
 
-  /* Fonti */
-  .post .sources { margin-top: 48px; }
-  .post .sources h2 { font-size: clamp(20px, 2.6vw, 24px); margin-bottom: 12px; }
-  .post .sources ol { padding-left: 22px; margin: 0; }
-  .post .sources li {
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin-bottom: 6px;
-    color: var(--text-muted, rgba(245, 243, 238, 0.6));
-  }
-  .post .sources a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
-  .post .sources a:hover { color: #60a5fa; }
-
-  /* Servizio collegato */
-  .post .cta {
-    margin-top: 56px;
-    padding: 34px 24px;
+  /* 6. Link al servizio */
+  .post .service {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    margin-top: 48px;
     text-align: center;
-    border-radius: 22px;
-    background: linear-gradient(135deg, rgba(0, 102, 232, 0.25), rgba(167, 139, 250, 0.15));
-    border: 1px solid rgba(96, 165, 250, 0.3);
   }
-  .post .cta-text {
-    font-family: var(--font-display, sans-serif);
-    font-size: 22px;
-    font-weight: 700;
-    margin: 0 0 18px;
-  }
-  .post .cta-btn {
+  .post .service-name { font-size: 22px; font-weight: 700; color: var(--text); margin: 0 0 16px; }
+  .post .btn {
     display: inline-block;
-    padding: 14px 30px;
+    padding: 12px 26px;
     border-radius: 999px;
-    background: #0066e8;
+    background: #0a66c2; /* blu LinkedIn */
     color: #fff;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.2s ease;
   }
-  .post .cta-btn:hover { background: #0052ba; transform: translateY(-1px); }
+  .post .btn:hover { background: #004182; }
 
-  .post .back { margin-top: 36px; font-size: 15px; }
-  .post .back a { color: var(--text-muted, rgba(245, 243, 238, 0.6)); text-decoration: none; }
-  .post .back a:hover { color: #60a5fa; }
+  /* 8. FAQ a fisarmonica */
+  .post .faq h2 { font-size: 28px; margin: 0 0 12px; }
+  /* Sfondo sfumato, come .faq-item dei pacchetti */
+  .post .faq details {
+    background: rgba(19, 19, 21, 0.7);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 16px;
+    margin-bottom: 10px;
+  }
+  .post .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .post .faq summary::-webkit-details-marker { display: none; }
+  .post .faq h3 { font-size: 18px; margin: 0; }
+  .post .faq summary:hover h3,
+  .post .faq details[open] h3 { color: #0a66c2; }
+  .post .faq details p { margin: 0; padding: 0 4px 18px; }
 
-  @media (max-width: 600px) {
+  /* Icona + che diventa − */
+  .post .faq-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue-glow);
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .post .faq-icon::before,
+  .post .faq-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+  }
+  .post .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .post .faq details[open] .faq-icon { transform: rotate(180deg); background: var(--accent); }
+  .post .faq details[open] .faq-icon::before,
+  .post .faq details[open] .faq-icon::after { background: var(--bg); }
+  .post .faq details[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+  .post .back { margin-top: 32px; font-size: 15px; }
+
+  @media (max-width: 700px) {
+    .post { padding-top: 100px; }
+    .post .post-head { grid-template-columns: 1fr; }
+    .post h1 { font-size: 30px; }
+    .post .content h2, .post .faq h2 { font-size: 24px; }
     .post .compare { grid-template-columns: 1fr; }
+    .post table { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .post .cta-btn, .post .faq details { transition: none; }
+    .post .faq-icon, .post .faq-icon::before, .post .faq-icon::after { transition: none; }
   }
 </style>

@@ -1,18 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
 
 :root {
-  --bg: #080000;
-  --bg-card: #111111;
-  --bg-card-hover: #161616;
-  --border: rgba(255,255,255,0.08);
-  --border-hover: rgba(255,255,255,0.15);
-  --text: #f0f0f0;
-  --text-muted: rgba(240,240,240,0.5);
-  --text-subtle: rgba(240,240,240,0.35);
+  /* Palette "Denim Grafite": #0C0D10 #1A2433 #2F4A6B #7AA0C7 #E8EEF6 */
+  --bg: #0C0D10;            /* sfondo */
+  --bg-card: #121924;       /* card */
+  --bg-card-hover: #223047; /* rilievo (tra card e denim) */
+  --border: #2F4A6B;        /* bordo / denim */
+  --border-hover: #3E5E85;
+  --text: #E8EEF6;          /* testo */
+  --text-muted: rgba(232,238,246,0.65);  /* testo secondario */
+  --text-subtle: rgba(232,238,246,0.45);
   --blue: #3b82f6;
-  --blue-light: #60a5fa;
-  --blue-glow: rgba(59,130,246,0.15);
-  --accent: #60a5fa;
+  --blue-light: #7AA0C7;
+  --blue-glow: rgba(122,160,199,0.15);
+  --accent: #7AA0C7;        /* accento */
   --green: #22c55e;
   --yellow: #eab308;
   --red: #ef4444;
