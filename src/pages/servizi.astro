@@ -2,10 +2,9 @@
 import FluidBackground from '../components/FluidBackground.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import ServiceFaq from '../components/ServiceFaq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-import { IDS, pageUrl, toPlainText, breadcrumbSchema, faqSchema, termsSchema } from '../lib/schema';
+import { IDS, pageUrl, toPlainText, breadcrumbSchema, termsSchema } from '../lib/schema';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Servizi di web design e marketing ad Ancona | Alessandro DiFa";
@@ -83,21 +82,7 @@ const services = [
     ideal: 'negozi, ristoranti, studi e attività con clienti della zona.',
     price: 'inserimento da 50€.',
   },
-  /* NASCOSTO per ora (pagina: src/pages/_analisi-di-mercato-e-strategia-360.astro)
-  {
-    id: 'analisi-mercato',
-    title: 'Analisi di mercato: concorrenti, prezzi e come farti scegliere',
-    link: '/analisi-di-mercato-e-strategia-360',
-    desc: 'Studio il tuo settore e i tuoi concorrenti: cosa vendono, a che prezzi, dove sono forti o deboli. Poi costruiamo un piano per distinguerti. Disponibile anche come lezioni di marketing 1:1.',
-    includes: [
-      'Analisi del settore e dei concorrenti',
-      'Definizione del cliente ideale (target)',
-      'Posizionamento e strategia di prezzo',
-      'Piano d’azione con obiettivi e KPI',
-    ],
-    ideal: 'aziende e professionisti che vogliono distinguersi e crescere con una direzione precisa.',
-  },
-  */
+
   {
     id: 'power-bi',
     title: 'Analisi dati con Power BI',
@@ -125,35 +110,12 @@ const terms = [
   { id: 'business-intelligence', name: 'Business intelligence', description: 'L’uso dei dati aziendali, raccolti e mostrati in report e dashboard, per prendere decisioni migliori.' },
 ];
 
-const faqs = [
-  {
-    q: 'Quanto costano i tuoi servizi?',
-    a: 'Dipende dal servizio. Un sito leggero parte da 400€, un sito professionale da 1.300€ e l’inserimento della scheda Google Business da 50€. Per e-commerce, foto e video, social e Power BI preparo un preventivo su misura dopo la consulenza gratuita. Per i siti, i dettagli sono in <a href="/quanto-costa-un-sito-web">quanto costa un sito web</a>.',
-  },
-  {
-    q: 'Da quale servizio conviene partire?',
-    a: 'Per la maggior parte delle attività locali conviene partire dalla scheda Google Business e dal sito web, perché sono i primi posti dove i clienti ti cercano. Social, foto e analisi si aggiungono dopo, in base ai tuoi obiettivi.',
-  },
-  {
-    q: 'Posso combinare più servizi?',
-    a: 'Sì, i servizi sono pensati per lavorare insieme: le foto servono al sito e ai social, e la scheda Google Maps funziona meglio se ha gli stessi dati del sito.',
-  },
-  {
-    q: 'In quale zona lavori?',
-    a: 'Lavoro con attività di Ancona e delle Marche, tra cui Macerata, Pesaro e Ascoli. Le lezioni di marketing si svolgono anche online; per foto e video serve essere in zona.',
-  },
-  {
-    q: 'La prima consulenza è gratuita?',
-    a: 'Sì. Nella prima chiamata capiamo insieme obiettivi e budget, e ti dico quali servizi ti servono davvero.',
-  },
-];
 
 /* =====================================================================
    SCHEMA / JSON-LD (dati invisibili per Google e le IA)
    - CollectionPage + OfferCatalog: la pagina e il catalogo dei servizi,
      con gli stessi titoli e descrizioni delle schede visibili.
    - Ogni voce punta con @id al nodo Service della pagina di dettaglio.
-   - FAQPage e DefinedTerm: le FAQ e il glossario visibili in pagina.
    ===================================================================== */
 const catalogId = `${pageUrl(path)}#catalogo`;
 
@@ -189,7 +151,6 @@ const schema = [
     })),
   },
   { "@id": IDS.business, hasOfferCatalog: { "@id": catalogId } },
-  faqSchema(faqs, path),
   ...termsSchema(terms, path, 'Glossario: servizi di web design e marketing'),
   breadcrumbSchema([{ name: "Servizi", path }]),
 ];
@@ -287,13 +248,29 @@ const schema = [
       </div>
     </section>
 
-    <ServiceFaq faq={faqs} />
-
     <Contact />
   </main>
 
   <Footer />
 </Layout>
+
+<script>
+  // Glossario: le definizioni compaiono mentre scorri (come la risposta sulla GEO in home)
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.glossary dd').forEach((dd) => {
+      gsap.fromTo(dd,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1, y: 0, ease: 'power1.out',
+          scrollTrigger: { trigger: dd, start: 'top 90%', end: 'top 65%', scrub: 1 },
+        });
+    });
+  }
+</script>
 
 <style>
   /* ===== Intestazione con sfondo animato ===== */
@@ -334,6 +311,12 @@ const schema = [
     max-width: 760px;
     margin: 0 auto 56px;
     text-align: center;
+  }
+
+  /* Testo bianco: sta sopra lo sfondo animato scuro */
+  .page-intro .section-title,
+  .page-intro .section-subtitle {
+    color: #fff;
   }
 
   .page-intro .section-subtitle {

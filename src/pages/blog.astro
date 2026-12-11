@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -12,6 +14,8 @@ const seoDescription = "Guide pratiche su siti web, SEO, Google Maps e ChatGPT p
 // Gli articoli con href vuoto non vengono mostrati: quando pubblichi la pagina, inserisci il link.
 // primoPiano: true → notizia di apertura (in alto, grande); senza flag apre il più recente.
 // evidenza: true → l'articolo va nella colonna destra fissa ("In evidenza").
+// ordine: 1, 2, 3… → fissa la posizione dopo l'apertura (1-2 affiancati, 3 sotto con immagine);
+//   gli articoli senza ordine seguono, dal più recente.
 // image: facoltativa; senza immagine la card mostra il tag come grafica.
 const articles = [
   {
@@ -26,6 +30,7 @@ const articles = [
     desc: "Come fare un'analisi SWOT passo passo, un esempio pratico e come trasformarla in un piano d'azione.",
     date: "2026-11-24",
     href: "/analisi-swot-cos-e-come-farla",
+    ordine: 3,
     tag: "Strategia",
   },
   {
@@ -57,6 +62,7 @@ const articles = [
     desc: "Come comparire nei primi risultati quando i clienti cercano un'attività come la tua in zona.",
     date: "2026-09-29",
     href: "/come-farsi-trovare-su-google-maps", 
+    ordine: 1,
     tag: "SEO locale",
   },
   {
@@ -71,6 +77,7 @@ const articles = [
     desc: "Parole chiave, struttura delle pagine e ottimizzazione SEO per farti trovare da chi cerca i tuoi servizi.",
     date: "2026-09-01",
     href: "/posizionamento-sito-google", 
+    ordine: 2,
     tag: "SEO",
   },
   {
@@ -83,9 +90,15 @@ const articles = [
   },
 ];
 
+// Foto della card = prima immagine dell'articolo (public/img/articoli/<pagina>-1.webp);
+// se l'articolo non ce l'ha ancora, resta `image` (o il tag come grafica).
 const sorted = articles
   .filter((a) => a.href)
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .map((a) => {
+    const first = `/img/articoli/${a.href.replace(/^\//, '')}-1.webp`;
+    return fs.existsSync(path.join(process.cwd(), 'public', first)) ? { ...a, image: first } : a;
+  })
+  .sort((a, b) => (a.ordine ?? Infinity) - (b.ordine ?? Infinity) || b.date.localeCompare(a.date));
 
 // Impaginazione da giornale: gli articoli (dal più recente) riempiono le zone in ordine.
 //   apertura → 1 grande · coppia → 2 affiancati · spalla → testo + immagine a destra

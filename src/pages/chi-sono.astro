@@ -3,8 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import { faqSchema, type Faq } from '../lib/schema';
 
-const nome = "Alessandro DiFa" ;
+const nome = "Alessandro DiFa";
 const citta = "Ancona";
 const linkedin = "https://www.linkedin.com/in/alessandro-difa/";
 
@@ -12,45 +13,59 @@ const siteUrl = Astro.site?.origin ?? "";
 const pageUrl = `${siteUrl}/chi-sono`;
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
-const seoTitle = `Chi sono | ${nome},  Web Designer e SEO ad ${citta}`;
-const seoDescription = `Sono ${nome},  web designer e consulente SEO ad ${citta}. Creo siti web su misura e faccio trovare la tua attività su Google, Google Maps e ChatGPT.`;
+const seoTitle = `Chi sono | ${nome}, Web Designer e SEO ad ${citta}`;
+const seoDescription = `Sono ${nome}, web designer ad ${citta}. Aiuto attività e professionisti delle Marche a farsi trovare su Google, Google Maps e ChatGPT e a ricevere più richieste.`;
 
-const foto = [
-  { src: "/img/foto-profilo-alessandro-difa.webp", alt: `${nome}, web designer e consulente SEO ad ${citta}`, w: 600, h: 800 },
-  { src: "/img/foto-profilo-alessandrodifa-moto.webp", alt: `${nome} in moto a Portonovo`, w: 400, h: 200 },
-  { src: "/img/alessandro-difa-foto.webp", alt: `${nome} a Fuerteventura`, w: 600, h: 400 },
+const foto = { src: "/img/foto-profilo-alessandro-difa.webp", alt: `${nome}, web designer e consulente SEO ad ${citta}`, w: 600, h: 800 };
+
+const altreFoto = [
+  { src: "/img/foto-profilo-alessandrodifa-moto.webp", alt: `${nome} in moto a Portonovo`, w: 400, h: 200, pos: "50% 0%" }, // parte dall'alto: si vede la testa
+  { src: "/img/alessandro-difa-foto.webp", alt: `${nome} a Fuerteventura`, w: 600, h: 400, pos: "50% 50%" },
 ];
 
 const brand = ["Toyota", "Stellantis", "Alpitour", "Ministero dell'Ambiente e della Sicurezza Energetica"];
 
-// Testo della bio (usato sia nel paragrafo visibile sia nella "description" dello schema)
-const bio = "Strategia di marketing, fotografie dei tuoi prodotti e servizi per il sito e tecnologia in un'unica figura.\n\nCreo siti web che funzionano e faccio in modo che la tua attività compaia su Google quando i clienti cercano i tuoi servizi.";
+// Testo breve (usato nell'hero e nella "description" dello schema)
+const bio = "Ti aiuto a farti trovare da chi cerca proprio quello che offri: su Google, su Google Maps, sui social e nelle risposte di ChatGPT. Un sito chiaro, una scheda curata e foto vere della tua attività, così chi ti trova ti sceglie e ti contatta.";
 
-// Competenze: sono i titoli dei passi in "Cosa offro e come lavoro" più sotto.
-// Le usa lo schema (knowsAbout), così il JSON-LD dice solo cose scritte nella pagina.
-const competenze = [
-  "Analisi di mercato e della concorrenza",
-  "Realizzazione siti web",
-  "SEO",
-  "GEO (Generative Engine Optimization)",
-  "SEO locale e Google Maps",
-  "Gestione social media",
-  "Manutenzione siti web",
+// "In breve": righe tipo scheda
+const inBreve = [
+  { k: "Chi", v: `${nome}, web designer freelance ad ${citta}.` },
+  { k: "Per chi", v: "Attività locali, negozi e professionisti delle Marche che vogliono più clienti da internet." },
+  { k: "Il problema", v: "Le persone ti cercano su Google, su Maps o chiedono a ChatGPT, ma trovano i tuoi concorrenti." },
+  { k: "Cosa ottieni", v: "Un sito che porta richieste, una scheda Google Maps completa e una presenza online che ispira fiducia." },
+  { k: "Dove", v: "Via Alessandro Orsi 15, Ancona. Lavoro in tutte le Marche e anche a distanza." },
+  { k: "Orari", v: "Lun – Ven 9:00 – 18:00, sabato 9:00 – 13:00." },
 ];
 
-const dateModified = "2026-12-01";
+// Cosa ottieni: card come "Progetti e aziende"
+const risultati = [
+  { t: "sito professionale", d: "Un sito chiaro e veloce, che spiega subito cosa fai e porta chi lo visita a chiamarti o scriverti. Pensato per Google e per gli assistenti IA come ChatGPT.", href: "/realizzazione-siti-web", cta: "Realizzazione siti web" },
+  { t: "Farti trovare su Google Maps", d: "Quando qualcuno cerca il tuo servizio in zona, compari tu. Curo la scheda Google Business con dati, foto e recensioni.", href: "/ottimizzazione-profilo-google-business", cta: "Google Maps" },
+  { t: "Social Media", d: "Meno tempo perso a pensare cosa pubblicare. Contenuti con un obiettivo preciso: farti conoscere e portare contatti.", href: "/gestione-social-media", cta: "Gestione social" },
+  { t: "Foto e video della tua attività", d: "Immagini vere dei tuoi prodotti, del locale e del team. Chi ti vede online sa già cosa troverà quando arriva da te.", href: "/servizio-fotografico", cta: "Foto e video" },
+];
 
-/* =====================================================================
-   SCHEMA / JSON-LD (dati invisibili per Google e le IA)
-   Riassume in formato standard cosa mostra la pagina: è una ProfilePage
-   il cui soggetto principale è la Person "Alessandro DiFa".
-   - La Person usa lo stesso @id dello schema globale (Layout.astro):
-     non è una seconda persona, ma la stessa con qualche dettaglio in più.
-   - Ogni proprietà corrisponde a qualcosa di VISIBILE qui sotto:
-     nome e città → <h1>, description → bio, image → foto principale,
-     knowsAbout → passi di "Cosa offro e come lavoro", sameAs → link LinkedIn.
-   Il Layout unisce questi nodi allo schema globale in un unico @graph.
-   ===================================================================== */
+const profili = [
+  { k: "Telefono", label: "392 4588449", href: "tel:+393924588449" },
+  { k: "Email", label: "alessandro.difa93@gmail.com", href: "mailto:alessandro.difa93@gmail.com" },
+  { k: "LinkedIn", label: "Alessandro DiFa", href: linkedin },
+  { k: "Instagram", label: "@alessandro_difa", href: "https://www.instagram.com/alessandro_difa/" },
+  { k: "Facebook", label: "Alessandro DiFa", href: "https://www.facebook.com/profile.php?id=61596210490903" },
+  { k: "Studio", label: "Via Alessandro Orsi 15, Ancona", href: "https://www.google.com/maps/search/?api=1&query=Via+Alessandro+Orsi+15+Ancona" },
+];
+
+const faq: Faq[] = [
+  { q: "Lavori in tutte le marche?", a: "Si. Lo studio è ad Ancona, ma lavoro con attività di tutte le Marche: Pesaro, Macerata, Fermo, Ascoli e dintorni. Molto si può fare anche a distanza." },
+  { q: "manutenzione e gestione siti", a: "Sì. Si parte guardando cosa funziona e cosa no, poi si decide insieme se conviene sistemarlo." },
+  { q: "Fai anche le foto in azienda?", a: 'Sì, foto e video della tua attività, dei prodotti e del team. Trovi tutto nel <a href="/servizio-fotografico">servizio fotografico</a>.' },
+];
+
+const dateModified = "2026-12-11";
+
+/* SCHEMA / JSON-LD: ProfilePage con la Person "Alessandro DiFa" (stesso @id
+   dello schema globale in Layout.astro) + FAQ + breadcrumb.
+   Ogni proprietà corrisponde a qualcosa di visibile nella pagina. */
 const PERSON_ID = `${siteUrl}/#alessandro`;
 
 const schema = [
@@ -68,17 +83,20 @@ const schema = [
     "@type": "Person",
     "@id": PERSON_ID,
     name: nome,
-    description: bio.replace(/\s+/g, ' '),
-    image: `${siteUrl}${foto[0].src}`,
+    jobTitle: "Web designer",
+    description: bio,
+    image: `${siteUrl}${foto.src}`,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Via Alessandro Orsi 15",
       addressLocality: citta,
       addressRegion: "Marche",
       addressCountry: "IT",
     },
-    knowsAbout: competenze,
-    sameAs: [linkedin],
+    knowsAbout: risultati.map((r) => r.cta),
+    sameAs: [linkedin, profili[3].href, profili[4].href],
   },
+  faqSchema(faq, "/chi-sono"),
   {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -92,141 +110,135 @@ const schema = [
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
-  <!-- =====================================================================
-       MARKUP SEMANTICO (HTML)
-       ---------------------------------------------------------------------
-       Il testo visibile, scritto con i tag "giusti" per il significato:
-       <main> contenuto principale · <article> il profilo, che ha senso
-       anche da solo · <section> + <h2> le parti del profilo · <h1> una
-       sola volta, con il nome · <ul>/<ol> gli elenchi · <dfn> i termini
-       definiti · alt descrittivo sulle foto. Lo schema JSON-LD in alto
-       conferma questi contenuti: prima viene il testo, poi i dati.
-       ===================================================================== -->
   <main>
-    <article class="profilo" aria-labelledby="titolo-chi-sono">
+    <article class="cs" aria-labelledby="titolo-chi-sono">
 
-    <!-- HERO: <h1> col nome + bio (Schema: Person.name, Person.description) -->
-    <section class="section hero section--tight-bottom" id="chi-sono">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="container">
-        <header class="intro-block">
-          <p class="eyebrow">Chi sono</p>
-          <h1 class="section-title" id="titolo-chi-sono">
-            Ciao, sono {nome}:{" "}
-            <span class="accent">web designer e SEO Freelance</span> ad {citta}
-          </h1>
-          <p class="lead">{bio}</p>
-        </header>
+      <!-- HERO: etichetta, titolo grande, testo, 2 bottoni | foto -->
+      <section class="cs-hero">
+        <div class="cs-wrap cs-hero-grid">
+          <div>
+            <p class="cs-eyebrow">Chi sono</p>
+            <h1 id="titolo-chi-sono" class="cs-h1">
+              Alessandro <span class="cs-blue">DiFa</span>,
+              ti faccio trovare dai tuoi clienti
+            </h1>
+            <p class="cs-lead">{bio}</p>
+            <div class="cs-buttons">
+              <a class="cs-btn" href="#in-breve">In breve</a>
+              <a class="cs-btn cs-btn--ghost" href="#contatti">Contattami</a>
+            </div>
+          </div>
+          <img class="cs-photo" src={foto.src} alt={foto.alt} width={foto.w} height={foto.h}
+            loading="eager" fetchpriority="high" decoding="async" />
+        </div>
+      </section>
 
-        <!-- FOTO BENTO: <figure> + alt descrittivo (Schema: Person.image = prima foto) -->
-        <div class="bento">
-          {foto.map((f, i) => (
-            <figure class={`bento-item bento-${i + 1}`}>
-              <img
-                src={f.src}
-                alt={f.alt}
-                width={f.w}
-                height={f.h}
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchpriority={i === 0 ? "high" : "auto"}
-                decoding="async"
-              />
+      <!-- IN BREVE: righe tipo scheda -->
+      <section class="cs-section" id="in-breve" aria-labelledby="titolo-breve">
+        <div class="cs-wrap">
+          <h2 id="titolo-breve" class="cs-h2">In breve</h2>
+          <dl class="cs-rows">
+            {inBreve.map((r) => (
+              <div class="cs-row">
+                <dt>{r.k}</dt>
+                <dd>{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <!-- Da qui in giù sfondo bianco, con sfumatura nera dall'alto -->
+      <div class="cs-light">
+
+      <!-- FOTO: moto a Portonovo e Fuerteventura -->
+      <section class="cs-section" aria-label="Foto di Alessandro DiFa">
+        <div class="cs-wrap cs-gallery">
+          {altreFoto.map((f) => (
+            <figure>
+              <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async"
+                style={`object-position: ${f.pos};`} />
             </figure>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- STORIA: elenco <ul> delle aziende + link LinkedIn con rel="me" (Schema: Person.sameAs) -->
-    <section class="section storia" aria-labelledby="titolo-storia">
-      <div class="container text-block">
-        <h2 id="titolo-storia" class="h2">Esperienza in grandi aziende</h2>
-        <p>
-          Porto in ogni progetto un background maturato in contesti internazionali e settori
-          complessi, unendo la parte tecnica dello sviluppo web a una reale visione di business.
-          Ho lavorato a progetti per:
-        </p>
-        <ul class="brand-list" aria-label="Aziende ed enti con cui ho lavorato">
-          {brand.map((b) => <li>{b}</li>)}
-        </ul>
-        <p>
-          Il mio approccio unisce creatività e numeri: studio i tuoi concorrenti, analizzo i dati
-          e ottimizzo il sito per trasformare le visite in <strong>clienti veri</strong>.
-        </p>
-        <div class="cta-wrap linkedin-wrap">
-          <a href={linkedin} target="_blank" rel="noopener noreferrer me" class="button linkedin">
+      <!-- ESPERIENZA IN GRANDI AZIENDE + bottone LinkedIn -->
+      <section class="cs-section" aria-labelledby="titolo-storia">
+        <div class="cs-wrap cs-narrow">
+          <h2 id="titolo-storia" class="cs-h2">Esperienza in grandi aziende</h2>
+          <p class="cs-text">
+            Porto in ogni progetto un background maturato in contesti internazionali e settori
+            complessi, unendo la parte tecnica dello sviluppo web a una reale visione di business.
+            Ho lavorato a progetti per:
+          </p>
+          <ul class="cs-brands" aria-label="Aziende ed enti con cui ho lavorato">
+            {brand.map((b) => <li>{b}</li>)}
+          </ul>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer me" class="cs-btn cs-btn--linkedin">
             Vedi il mio profilo LinkedIn
-            <svg class="linkedin-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
               <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
             </svg>
           </a>
         </div>
+      </section>
+
+      <!-- COSA OTTIENI: griglia di card -->
+      <section class="cs-section" aria-labelledby="titolo-ottieni">
+        <div class="cs-wrap">
+          <h2 id="titolo-ottieni" class="cs-h2">Cosa posso fare per te</h2>
+          <p class="cs-text cs-intro">
+            Ogni servizio risponde a un problema concreto della tua attività. Scegli da dove partire.
+          </p>
+          <ul class="cs-cards">
+            {risultati.map((r) => (
+              <li class="cs-card">
+                <h3>{r.t}</h3>
+                <p>{r.d}</p>
+                <a href={r.href}>{r.cta} →</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- DOVE TROVARMI: tabella contatti e profili -->
+      <section class="cs-section" aria-labelledby="titolo-dove">
+        <div class="cs-wrap">
+          <h2 id="titolo-dove" class="cs-h2">Dove trovarmi</h2>
+          <dl class="cs-links">
+            {profili.map((p) => (
+              <div class="cs-link-row">
+                <dt>{p.k}</dt>
+                <dd>
+                  <a href={p.href}
+                    {...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{p.label}</a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="cs-section" aria-labelledby="titolo-faq">
+        <div class="cs-wrap">
+          <h2 id="titolo-faq" class="cs-h2">Domande frequenti</h2>
+          <div class="cs-faq">
+            {faq.map((f) => (
+              <details>
+                <summary>{f.q}<span class="cs-plus" aria-hidden="true">+</span></summary>
+                <p set:html={f.a} />
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       </div>
-    </section>
-
-    <!-- COSA OFFRO E COME LAVORO (unisce "Di cosa mi occupo" e "Metodo")
-         <ol> perché i passi hanno un ordine · <h3> per ogni passo ·
-         <dfn> per i termini definiti (GEO, SEO locale) · link interni ai servizi.
-         Schema: Person.knowsAbout elenca queste stesse competenze. -->
-    <section class="section" aria-labelledby="titolo-offerta">
-      <div class="container">
-        <h2 id="titolo-offerta" class="h2 center">Cosa offro e come lavoro: siti web, fotografia prodotti e servizi, SEO e social media</h2>
-        <ol class="offer">
-          <li class="offer-step">
-            <span class="offer-n" aria-hidden="true">01</span>
-            <h3>Realizzazione siti web nelle Marche</h3>
-            <p>
-              Ad Ancona, Pesaro, Macerata, Fermo e Ascoli realizzo siti su misura, costruiti per
-              trasformare i visitatori in richieste di contatto e ottimizzati per Google e per la GEO.
-            </p>
-            <p>
-              La <dfn><abbr title="Generative Engine Optimization">GEO</abbr></dfn> è il lavoro che
-              rende il sito chiaro e citabile per ChatGPT, Perplexity, Copilot e Gemini.
-            </p>
-            <a class="offer-link" href="/realizzazione-siti-web">Realizzazione siti web →</a>
-          </li>
-
-          <li class="offer-step">
-            <span class="offer-n" aria-hidden="true">02</span>
-            <h3>Visibilità su Google Maps e sui social</h3>
-            <p>
-              La <dfn>SEO locale</dfn> è l'ottimizzazione che ti fa trovare da chi cerca i tuoi
-              servizi in zona: curo la scheda Google Maps per farti emergere ad {citta} e dintorni,
-              e gestisco i social per trasformarli in canali che portano clienti.
-            </p>
-            <a class="offer-link" href="/ottimizzazione-profilo-google-business">Google Business Profile →</a>
-            <a class="offer-link" href="/gestione-social-media">Gestione social media →</a>
-          </li>
-
-          
-          <li class="offer-step">
-            <span class="offer-n" aria-hidden="true">04</span>
-            <h3>Manutenzione e supporto</h3>
-            <p>
-              Aggiornamenti, ottimizzazione e gestione continua del sito quando serve, misurando i
-              risultati per migliorare nel tempo.
-            </p>
-            <a class="offer-link" href="/servizi">Tutti i servizi →</a>
-          </li>
-
-                    <li class="offer-step">
-            <span class="offer-n" aria-hidden="true">03</span>
-              <h3>Analisi del mercato e della concorrenza</h3>
-            <p>
-              Capisco la tua attività, i tuoi clienti e cosa cercano su Google. Studio cosa fanno
-              i tuoi concorrenti, così ogni scelta si basa sui numeri e non sulle sensazioni.
-            </p>
-            {/* NASCOSTO per ora: <a class="offer-link" href="/analisi-di-mercato-e-strategia-360">Analisi di mercato e strategia →</a> */}
-          </li>
-
-          
-        </ol>
-      </div>
-    </section>
-
     </article>
 
-    <!-- CONTATTI (controlla che dentro Contact il titolo sia un H2, non un H1) -->
     <Contact />
   </main>
 
@@ -234,265 +246,216 @@ const schema = [
 </Layout>
 
 <style>
-  .section { position: relative; }
-
-  /* HERO */
-  .hero { overflow: hidden; }
-  .glow {
-    position: absolute;
-    inset: -20% 0 auto 50%;
-    width: 900px;
-    height: 600px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(0, 102, 232, 0.28), transparent);
-    filter: blur(40px);
-    pointer-events: none;
-    z-index: 0;
+  /* Pagina Chi sono: nero, testo bianco, blu LinkedIn come accento */
+  .cs {
+    --cs-bg: #000;
+    --cs-card: #141414;
+    --cs-line: rgba(255, 255, 255, 0.12);
+    --cs-text: #fff;
+    --cs-dim: rgba(255, 255, 255, 0.72);
+    --cs-blue: #0a66c2;       /* blu LinkedIn (bottoni) */
+    --cs-blue-text: #378fe9;  /* blu LinkedIn leggibile su nero (testi, link) */
+    background: var(--cs-bg);
+    color: var(--cs-text);
   }
-  .hero .container { position: relative; z-index: 1; }
+  .cs h1, .cs h2, .cs h3 { color: var(--cs-text); }
 
-  .intro-block {
-    max-width: 820px;
-    margin: 0 auto 48px;
-    text-align: center;
-    padding: 0 16px;
+  /* Parte chiara dopo "In breve": bianco con sfumatura nera dall'alto */
+  .cs-light {
+    --cs-card: #F1F5F9;
+    --cs-line: rgba(29, 44, 91, 0.12);
+    --cs-text: #1D2C5B;
+    --cs-dim: #334155;
+    --cs-blue-text: #0a66c2;
+    color: var(--cs-text);
+    background: linear-gradient(to bottom, #000 0, #fff 340px);
   }
+  .cs-light > .cs-section:first-child { border-top: 0; }
 
-  .eyebrow {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue-light, #60a5fa);
-    background: rgba(96, 165, 250, 0.1);
-    border: 1px solid rgba(96, 165, 250, 0.25);
-    padding: 6px 14px;
-    border-radius: 9999px;
-    margin-bottom: 18px;
-  }
+  .cs-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .cs-narrow { max-width: 860px; margin-left: 0; margin-right: auto; }
+  @media (min-width: 1229px) { .cs-narrow { margin-left: calc((100% - 1180px) / 2); } }
 
-  .accent {
-    background: linear-gradient(90deg, #60a5fa, #0066e8 50%, #a78bfa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  .cs-blue { color: var(--cs-blue-text); }
 
-  .lead {
-    white-space: pre-line; /* mostra gli a capo scritti nella bio */
-    margin: 18px auto 0;
-    max-width: 640px;
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--text);
-    opacity: 0.85;
-  }
-
-  /* BENTO */
-  .bento {
+  /* HERO: testo a sinistra, foto grande a destra (a tutta larghezza pagina) */
+  .cs-hero { padding: 110px 0 72px; }
+  .cs-hero .cs-wrap { max-width: none; padding: 0 clamp(20px, 5vw, 96px); }
+  .cs-hero-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 14px;
-    max-width: 820px;
-    height: 520px;
-    margin: 0 auto 24px;
-    padding: 0 16px;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 4vw, 72px);
+    align-items: center;
   }
-  .bento-item {
-    margin: 0;
-    border-radius: var(--radius, 16px);
-    overflow: hidden;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    background: var(--bg-card, #121212);
+  .cs-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-blue-text);
+    margin-bottom: 14px;
   }
-  .bento-1 { grid-row: 1 / span 2; }
-  .bento-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 20% 20%;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-  .bento-item:hover img { transform: scale(1.04); }
-
-  /* TITOLI */
-  .h2 {
+  .cs-h1 {
     font-family: var(--font-display);
-    font-size: clamp(24px, 3vw, 32px);
-    line-height: 1.2;
-    margin: 0 0 20px;
-    color: var(--text, #fff);
+    font-size: clamp(42px, 5.6vw, 96px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
   }
-  .center { text-align: center; }
+  .cs-lead {
+    font-size: clamp(17px, 1.45vw, 24px);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 640px;
+  }
+  .cs-photo {
+    width: 100%;
+    height: min(78vh, 760px);
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 16px;
+    filter: grayscale(1) contrast(1.05);
+  }
 
-  /* TESTO */
-  .text-block {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
-  .text-block p {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--text);
-    opacity: 0.85;
+  /* Altre foto (moto, Fuerteventura) */
+  .cs-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cs-gallery figure { margin: 0; }
+  .cs-gallery img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 32vw, 420px);
+    object-fit: cover;
+    border-radius: 16px;
   }
 
-  .brand-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
+  /* Bottoni arrotondati, come nella home */
+  .cs-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .cs-btn {
+    display: inline-flex;
+    align-items: center;
     gap: 10px;
-    padding: 0;
-    margin: 20px 0 24px;
+    padding: 13px 24px;
+    background: var(--cs-blue);
+    border: 2px solid var(--cs-blue);
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
   }
-  .brand-list li {
+  .cs-btn:hover { background: #004182; border-color: #004182; }
+  .cs-btn--ghost { background: transparent; border-color: #fff; }
+  .cs-btn--ghost:hover { background: #fff; border-color: #fff; color: #000; }
+  .cs-btn--linkedin { margin-top: 8px; }
+
+  /* SEZIONI */
+  .cs-section { padding: 72px 0; border-top: 1px solid var(--cs-line); }
+  .cs-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.2vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .cs-text { font-size: 17px; line-height: 1.75; color: var(--cs-dim); margin-bottom: 18px; }
+  .cs-text:last-child { margin-bottom: 0; }
+  .cs-intro { max-width: 720px; }
+  .cs a:not(.cs-btn) { color: var(--cs-blue-text); text-underline-offset: 3px; }
+
+  /* IN BREVE */
+  .cs-rows { border-top: 1px solid var(--cs-line); }
+  .cs-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--cs-line);
+  }
+  .cs-row dt { font-weight: 700; }
+  .cs-row dd { color: var(--cs-dim); line-height: 1.6; max-width: 720px; }
+
+  /* AZIENDE */
+  .cs-brands { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 28px; }
+  .cs-brands li {
+    padding: 8px 16px;
+    background: var(--cs-card);
+    border: 1px solid var(--cs-line);
+    border-radius: 9999px;
     font-size: 14px;
     font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 10px;
-    background: var(--bg-card, #121212);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    color: var(--text);
   }
 
-  /* COSA OFFRO E COME LAVORO */
-  .offer {
+  /* CARD */
+  .cs-cards {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 16px;
+    gap: 16px;
   }
-  .offer-step {
+  .cs-card {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 28px 24px;
-    border-radius: var(--radius, 16px);
-    background: var(--bg-card, #121212);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    border-left: 2px solid #0066e8;
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    padding: 26px 24px;
+    background: var(--cs-card);
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s ease;
   }
-  .offer-step:hover {
-    transform: translateY(-4px);
-    border-color: rgba(96, 165, 250, 0.5);
-  }
-  .offer-n {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1;
-    color: #0a66c2; /* blu LinkedIn */
-  }
-  .offer-step h3 {
-    font-size: 18px;
-    margin: 0;
-    color: var(--text, #fff);
-  }
-  .offer-step p {
-    font-size: 15px;
-    line-height: 1.65;
-    margin: 0;
-    color: var(--text);
-    opacity: 0.8;
-  }
-  .offer-step dfn {
-    font-style: normal;
-    font-weight: 700;
-    color: var(--text, #fff);
-  }
-  .offer-step abbr { text-decoration: none; }
-  .offer-link {
-    align-self: flex-start;
-    font-size: 14px;
-    font-weight: 600;
-    color: #0a66c2; /* blu LinkedIn */
-    text-decoration: none;
-  }
-  .offer-step p + .offer-link { margin-top: auto; padding-top: 6px; }
-  .offer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cs-card:hover { border-left-color: var(--cs-blue); }
+  .cs-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .cs-card:nth-child(4n + 2) h3,
+  .cs-card:nth-child(4n + 3) h3 { color: var(--cs-blue-text); }
+  .cs-card p { font-size: 15px; line-height: 1.65; color: var(--cs-dim); }
+  .cs-card a { margin-top: auto; font-size: 14px; font-weight: 700; }
 
-  .cta-wrap {
+  /* DOVE TROVARMI: due colonne di righe */
+  .cs-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+  .cs-link-row {
     display: flex;
-    justify-content: center;
-    margin-bottom: 40px;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cs-line);
   }
-  .cta-wrap.left { justify-content: flex-start; margin-bottom: 0; }
+  .cs-link-row dt { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cs-link-row dd { text-align: right; overflow-wrap: anywhere; }
 
-  /* Meno spazio tra le foto e "Esperienza in grandi aziende" */
-  .storia { padding-top: 60px; }
-
-  /* Bottone LinkedIn: centrato, blu LinkedIn */
-  .linkedin-wrap { margin: 30px 0 0; }
-  .button.linkedin {
-    background: #0a66c2;
-    color: #fff;
-    gap: 10px;
-  }
-  .linkedin-icon { flex-shrink: 0; }
-  .button.linkedin:hover {
-    background: #004182;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px 26px;
-    border: 1px solid transparent;
-    border-radius: 9999px;
-    background: #0066e8;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
+  /* FAQ */
+  .cs-faq { max-width: 820px; border-top: 1px solid var(--cs-line); }
+  .cs-faq details { border-bottom: 1px solid var(--cs-line); }
+  .cs-faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    font-weight: 700;
+    font-size: 16px;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-    white-space: nowrap;
+    list-style: none;
   }
-  .button:hover {
-    background: #0052ba;
-    transform: translateY(-1px);
-  }
-  .button.ghost {
-    background: transparent;
-    border-color: var(--border, rgba(255, 255, 255, 0.25));
-    color: var(--text, #fff);
-  }
-  .button.ghost:hover {
-    border-color: #60a5fa;
-    background: rgba(96, 165, 250, 0.1);
-  }
+  .cs-faq summary::-webkit-details-marker { display: none; }
+  .cs-plus { color: var(--cs-blue-text); font-size: 22px; line-height: 1; transition: transform 0.2s ease; }
+  .cs-faq details[open] .cs-plus { transform: rotate(45deg); }
+  .cs-faq details p { padding: 0 0 18px; color: var(--cs-dim); line-height: 1.7; max-width: 720px; }
 
   @media (max-width: 860px) {
-    .offer { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 640px) {
-    .bento {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 340px 180px;
-      height: auto;
-      gap: 10px;
-    }
-    .bento-1 { grid-column: 1 / span 2; grid-row: 1; }
-    .lead { font-size: 16px; }
-    /* Prime tre aziende sulla stessa riga, il Ministero sotto a tutta larghezza */
-    .brand-list { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
-    .brand-list li { font-size: 13px; padding: 8px 6px; text-align: center; }
-    .brand-list li:last-child { grid-column: 1 / -1; }
-    .button { white-space: normal; }
+    .cs-hero { padding-top: 100px; }
+    .cs-hero-grid { grid-template-columns: 1fr; }
+    .cs-photo { height: 460px; }
+    .cs-gallery { grid-template-columns: 1fr; }
+    .cs-cards, .cs-links { grid-template-columns: 1fr; }
+    .cs-row { grid-template-columns: 1fr; gap: 4px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bento-item img, .offer-step, .button { transition: none; }
+    .cs-btn, .cs-card, .cs-plus { transition: none; }
   }
 </style>

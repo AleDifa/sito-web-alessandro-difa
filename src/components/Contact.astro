@@ -10,7 +10,15 @@
         <p class="col-label">Contatti</p>
         <a href="mailto:alessandro.difa93@gmail.com" class="contact-line">alessandro.difa93@gmail.com</a>
         <a href="tel:+393924588449" class="contact-line">392 4588449</a>
-        <p class="contact-line contact-line--muted">Ancona, Marche</p>
+        <p class="contact-line contact-line--muted">Via Alessandro Orsi 15, Ancona</p>
+      </div>
+
+      <!-- Colonna Orari -->
+      <div class="contact-col">
+        <p class="col-label">Orari</p>
+        <p class="contact-hours">Lun – Ven: 9:00 – 18:00</p>
+        <p class="contact-hours">Sabato: 9:00 – 13:00</p>
+        <p class="contact-hours contact-line--muted">Domenica: chiuso</p>
       </div>
 
       <!-- Colonna Link -->
@@ -35,6 +43,11 @@
 </section>
 
 <style>
+  /* Riga fine sopra la sezione, uguale a quella del footer */
+  #contatti {
+    border-top: 1px solid var(--border);
+  }
+
   .contact-grid {
     display: flex;
     flex-wrap: wrap;
@@ -68,6 +81,12 @@
     text-decoration: none;
     line-height: 1.4;
     transition: opacity 0.2s;
+  }
+
+  .contact-hours {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.4;
   }
 
   .contact-line--muted {

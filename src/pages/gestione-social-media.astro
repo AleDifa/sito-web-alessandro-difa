@@ -2,10 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
-import ServiceFaq from '../components/ServiceFaq.astro';
-import RelatedArticle from '../components/RelatedArticle.astro';
-import PianoPacchetti, { type Package } from '../components/PianoPacchetti.astro';
+import PacchettiServizio, { type Package } from '../components/PacchettiServizio.astro';
 import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq } from '../lib/schema';
 
 const citta = "Ancona";
@@ -25,16 +22,7 @@ const article = {
   desc: "Quali canali scegliere, come fare un piano editoriale, cosa pubblicare e come misurare i risultati.",
 };
 
-// Servizi della sezione: elenco semplice, ogni voce è un <h3>
-const services = [
-  "Studio del calendario editoriale",
-  "Pubblicazione dei contenuti",
-  "Creazione di contenuti foto e video",
-  "Monitoraggio e analisi dell'andamento delle campagne",
-];
-
 /* ================= PACCHETTI =================
-   Stesso riquadro dei siti web: il selettore cambia il pacchetto mostrato.
    Senza "price" il riquadro mostra "Preventivo su misura". */
 const packages: Package[] = [
   {
@@ -71,7 +59,17 @@ const packages: Package[] = [
   },
 ];
 
-// FAQ: mostrate in pagina (ServiceFaq) e nello schema (FAQPage). Possono contenere <dfn> e link.
+/* ================= COSA RICEVERAI ================= */
+const included = [
+  { title: 'Calendario editoriale', text: 'cosa pubblicare, dove e quando, preparato ogni mese e approvato da te' },
+  { title: 'Contenuti foto e video', text: 'creati da me per la tua attività' },
+  { title: 'Testi pronti', text: 'per ogni post, storia e reel' },
+  { title: 'Pubblicazione', text: 'su Instagram, Facebook e LinkedIn' },
+  { title: 'Monitoraggio e analisi', text: "l'andamento delle campagne e dei risultati, per migliorare nel tempo" },
+  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+];
+
+// FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
 const faq: Faq[] = [
   {
     q: "Quali social gestisci?",
@@ -93,10 +91,21 @@ const faq: Faq[] = [
     q: `Lavori solo ad ${citta}?`,
     a: `Ho base ad ${citta} e lavoro in tutte le Marche; seguo clienti anche da remoto.`,
   },
+    {
+    q: "Cos'è il piano editoriale?",
+    a: "Il <dfn id=\"piano-editoriale\">piano editoriale</dfn> è il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo. Lo preparo ogni mese e te lo faccio approvare prima della pubblicazione.",
+  },
+  {
+    q: "Quante volte a settimana pubblichi?",
+    a: "Dipende dall'attività e dai canali: conta la costanza più della quantità. Ne parlo in <a href=\"/come-gestire-i-social-aziendali\">come gestire i social di un'azienda</a>.",
+  },
+  {
+    q: `Lavori solo ad ${citta}?`,
+    a: `Ho base ad ${citta} e lavoro in tutte le Marche; seguo clienti anche da remoto.`,
+  },
 ];
 
-/* SCHEMA / JSON-LD: Service (subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
-   Il Layout lo unisce allo schema globale: provider = la stessa attività (#business) del resto del sito. */
+/* SCHEMA / JSON-LD: Service (subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb. */
 const schema = [
   serviceSchema({
     path,
@@ -116,179 +125,17 @@ const schema = [
 ];
 ---
 
-<Layout title={seoTitle} description={seoDescription} schema={schema}>
-  <Navbar />
-
-  <main>
-
-    <!-- ============ HERO: h1 + descrizione ============ -->
-    <section class="hero" aria-labelledby="titolo-pagina">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob blob--a"></span>
-        <span class="blob blob--b"></span>
-      </div>
-
-      <div class="container">
-        <h1 class="hero-title" id="titolo-pagina">Gestione social media</h1>
-        <p class="hero-desc">Mi occupo di gestire e creare contenuti per te su Facebook, Instagram e LinkedIn.</p>
-      </div>
-    </section>
-
-    <!-- ============ SERVIZI: h2 + h3 ============ -->
-    <section class="section" aria-labelledby="titolo-servizi">
-      <div class="container">
-        <h2 class="section-title" id="titolo-servizi">Strategia social che porti risultati concreti ad Ancona e nelle Marche</h2>
-
-        <ul class="services">
-          {services.map((s) => (
-            <li class="service"><h3 class="service-title">{s}</h3></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ PACCHETTI (come per i siti web) ============ -->
-    <section class="section packages-section" aria-labelledby="titolo-pacchetti">
-      <div class="container">
-        <h2 class="section-title section-title--center" id="titolo-pacchetti">Pacchetti gestione e creazione contenuti social</h2>
-        <PianoPacchetti packages={packages} defaultPkg="social-mensile" label="Scegli la formula" group="pacchetto-social" />
-      </div>
-    </section>
-
-    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
-    <ServiceFaq faq={faq} />
-    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
-
-  </main>
-
-  <Contact />
-  <Footer />
+<Layout title={seoTitle} description={seoDescription} schema={schema} theme="dark">
+<Navbar />
+<PacchettiServizio
+  title={["Gestione", "social media"]}
+  heading="Strategia social che porti risultati concreti ad Ancona e nelle Marche"
+  sub={`Mi occupo di gestire e creare contenuti per te su Facebook, Instagram e LinkedIn. <a href="${article.href}">Leggi come gestire i social di un'azienda →</a>`}
+  packages={packages}
+  defaultPkg="social-mensile"
+  included={included}
+  faqs={faq}
+  faqBg="/img/sfondo-sodalite.webp"
+/>
+<Footer />
 </Layout>
-
-
-<style>
-  /* ================= TOKEN ================= */
-  main {
-    --bg: #0b0b0c;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --accent: #3b82f6;
-    background: var(--bg);
-  }
-
-  .container {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .section { padding: 96px 0; }
-
-  /* ================= HERO (stesso sfondo di ottimizzazione-profilo-google-business) ================= */
-  .hero {
-    position: relative;
-    padding: 160px 0 72px;
-    overflow-x: clip;
-  }
-
-  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.35;
-  }
-  .blob--a {
-    width: 420px;
-    height: 420px;
-    top: -120px;
-    left: -80px;
-    background: radial-gradient(circle at 30% 30%, #2dd4bf, transparent 70%);
-  }
-  .blob--b {
-    width: 380px;
-    height: 380px;
-    top: 10%;
-    right: -100px;
-    background: radial-gradient(circle at 60% 40%, #a855f7, transparent 70%);
-  }
-
-  .hero-title {
-    max-width: 820px;
-    margin: 0 0 20px;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(32px, 5.5vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .hero-desc {
-    max-width: 620px;
-    margin: 0;
-    font-family: var(--font-display, serif);
-    font-style: italic;
-    font-size: clamp(19px, 2.4vw, 26px);
-    line-height: 1.4;
-    color: var(--ink-dim);
-  }
-
-  /* ================= SERVIZI ================= */
-  .section-title {
-    max-width: 680px;
-    margin: 0 0 32px;
-    font-family: var(--font-display, serif);
-    font-weight: 700;
-    font-size: clamp(24px, 3.2vw, 36px);
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .section-title--center { margin-left: auto; margin-right: auto; text-align: center; }
-
-  /* Elenco semplice con un segno di spunta davanti a ogni voce */
-  .services {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 14px;
-    max-width: 760px;
-  }
-
-  .service {
-    position: relative;
-    padding-left: 34px;
-  }
-  .service::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .service-title {
-    margin: 0;
-    font-family: var(--font-body, sans-serif);
-    font-weight: 500;
-    font-size: clamp(16px, 1.9vw, 19px);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-
-  /* ================= PACCHETTI ================= */
-  .packages-section { padding-top: 0; }
-
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 720px) {
-    .hero { padding: 120px 0 48px; }
-    .section { padding: 64px 0; }
-    .packages-section { padding-top: 0; }
-  }
-</style>

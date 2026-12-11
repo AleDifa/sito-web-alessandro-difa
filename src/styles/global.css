@@ -1,19 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
 
 :root {
-  /* Palette "Denim Grafite": #0C0D10 #1A2433 #2F4A6B #7AA0C7 #E8EEF6 */
-  --bg: #0C0D10;            /* sfondo */
-  --bg-card: #121924;       /* card */
-  --bg-card-hover: #223047; /* rilievo (tra card e denim) */
-  --border: #2F4A6B;        /* bordo / denim */
-  --border-hover: #3E5E85;
-  --text: #E8EEF6;          /* testo */
-  --text-muted: rgba(232,238,246,0.65);  /* testo secondario */
-  --text-subtle: rgba(232,238,246,0.45);
-  --blue: #3b82f6;
-  --blue-light: #7AA0C7;
-  --blue-glow: rgba(122,160,199,0.15);
-  --accent: #7AA0C7;        /* accento */
+  /* Palette chiara (TEST): Deep Navy #1D2C5B · Royal Slate #334A8F · Warm Amber #F59E0B
+     Alabaster #F8FAFC · White #FFFFFF · Charcoal Slate #334155 · Cool Mist #E2E8F0
+     (vecchia palette scura "Denim Grafite": #0C0D10 #121924 #223047 #2F4A6B #7AA0C7 #E8EEF6) */
+  --navy: #1D2C5B;          /* titoli, footer, logo */
+  --slate: #334A8F;         /* hover, icone, sottotitoli, link */
+  --amber: #F59E0B;         /* bottoni CTA, badge */
+  --amber-hover: #D97706;
+  --bg: #F8FAFC;            /* sfondo pagina */
+  --bg-card: #FFFFFF;       /* card, navbar */
+  --bg-card-hover: #F1F5F9; /* rilievo leggero */
+  --border: #E2E8F0;        /* bordi / divisori */
+  --border-hover: #CBD5E1;
+  --heading: #1D2C5B;       /* titoli */
+  --text: #334155;          /* testo */
+  --text-muted: #64748B;    /* testo secondario */
+  --text-subtle: #94A3B8;
+  --blue: #334A8F;
+  --blue-light: #334A8F;
+  --blue-glow: rgba(51,74,143,0.10);
+  --accent: #334A8F;        /* accento (link, etichette) */
   --green: #22c55e;
   --yellow: #eab308;
   --red: #ef4444;
@@ -24,22 +31,42 @@
   --font-body: 'DM Sans', sans-serif;
 }
 
+/* Pagine dei singoli servizi (01, 02, 03…): sfondo nero, non nero pieno.
+   Si attiva con <Layout theme="dark">. */
+.theme-dark {
+  --bg: #121212;
+  --bg-card: #1b1b1d;
+  --bg-card-hover: #26262a;
+  --border: #2f2f34;
+  --border-hover: #45454c;
+  --heading: #F5F3EE;
+  --text: #E8EEF6;
+  --text-muted: rgba(232,238,246,0.68);
+  --text-subtle: rgba(232,238,246,0.45);
+  --blue: #378fe9;
+  --blue-light: #378fe9;
+  --blue-glow: rgba(55,143,233,0.15);
+  --accent: #378fe9;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* overflow-x: clip (non hidden): taglia ai lati senza trasformare html/body in un
+   contenitore di scorrimento, altrimenti position: sticky (es. indice degli articoli) non funziona */
 html, body {
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* iOS e browser in-app (Instagram) non ingrandiscono il testo */
   text-size-adjust: 100%;
-  overflow-x: hidden;  
 }
 
 body {
@@ -48,16 +75,17 @@ body {
   font-family: var(--font-body);
   font-size: 14.5px;
   line-height: 1.6;
-  overflow-x: hidden;
   /* ── AGGIUNTO: impedisce al body di allargarsi oltre il viewport ── */
   width: 100%;
   min-width: 0;
 }
 
+h1, h2, h3, h4, h5, h6 { color: var(--heading); }
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.4); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(51,74,143,0.4); border-radius: 2px; }
 
 
 /* spazio ai lati dello schermo, regola sia mobile che non con clamp. 24px mobile, 6% desktop, schermi giganti 96 */
@@ -76,9 +104,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(59,130,246,0.12);
-  border: 1px solid rgba(59,130,246,0.3);
-  color: var(--blue-light);
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.4);
+  color: var(--navy);
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 500;
@@ -93,7 +121,7 @@ body {
   content: '';
   width: 6px;
   height: 6px;
-  background: var(--blue);
+  background: var(--amber);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -138,9 +166,9 @@ body {
 
 
 .btn-primary:hover {
-  background: #2563eb;
+  background: var(--amber-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(59,130,246,0.35);
+  box-shadow: 0 8px 24px rgba(245,158,11,0.35);
 }
 
 .btn-secondary {
@@ -163,7 +191,7 @@ body {
 
 .btn-secondary:hover {
   border-color: var(--border-hover);
-  background: rgba(255,255,255,0.04);
+  background: var(--bg-card);
 }
 
 /* Animations */
@@ -199,8 +227,8 @@ body {
   font-size: 11px;
   font-weight: 500;
   color: var(--text-subtle);
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   padding: 4px 10px;
   border-radius: 100px;
   letter-spacing: 0.03em;

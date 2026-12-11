@@ -10,6 +10,10 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** "website" (default) oppure "article" per gli articoli del blog */
   ogType?: 'website' | 'article';
+  /** "dark" = sfondo nero (pagine dei singoli servizi), vedi .theme-dark in global.css */
+  theme?: 'light' | 'dark';
+  /** true = pagina da non indicizzare per ora (robots "noindex, follow") */
+  noindex?: boolean;
 }
 
 const {
@@ -22,6 +26,8 @@ const {
   image = "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
   schema: pageSchema = [],
   ogType = 'website',
+  theme = 'light',
+  noindex = false,
 } = Astro.props;
 
 const SITE = 'https://alessandrodifa.com';
@@ -57,6 +63,7 @@ const globalSchema = [
     "email": "alessandro.difa93@gmail.com",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Via Alessandro Orsi 15",
       "addressLocality": "Ancona",
       "addressRegion": "Marche",
       "addressCountry": "IT",
@@ -85,6 +92,20 @@ const globalSchema = [
       "GEO (Generative Engine Optimization)",
       "Google Business Profile",
       "Gestione della reputazione online locale",
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "13:00",
+      },
     ],
     "priceRange": "€€",
     "vatID": "IT03054620426", // P.IVA (dal footer): conferma l'identità dell'attività
@@ -130,7 +151,7 @@ const schema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -158,7 +179,7 @@ const schema = {
       gtag('config', 'G-BB91F3XBC6');
     </script>
   </head>
-  <body>
+  <body class={theme === 'dark' ? 'theme-dark' : undefined}>
     <slot />
   </body>
 </html>

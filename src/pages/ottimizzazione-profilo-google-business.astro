@@ -2,11 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
-import GoogleBusiness from '../components/GoogleBusiness.astro';
-
-import '../styles/global.css';
-import ServiceFaq from '../components/ServiceFaq.astro';
+import PacchettiServizio, { type Package } from '../components/PacchettiServizio.astro';
 import RelatedArticle from '../components/RelatedArticle.astro';
 import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
 
@@ -15,6 +11,9 @@ const seoTitle = "Aggiungere la tua attività su Google Maps";
 const seoDescription = "Aggiungo la tua attività su Google Maps e curo la scheda Google Business Profile: area servita, foto, coerenza con il sito e post. Inserimento da 50€.";
 const path = '/ottimizzazione-profilo-google-business';
 
+// Apre la chat WhatsApp con il messaggio già scritto
+const whatsapp = (msg: string) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
+
 // Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
 const article = {
   href: "/come-farsi-trovare-su-google-maps",
@@ -22,8 +21,38 @@ const article = {
   desc: "Come comparire nei primi risultati quando i clienti cercano un'attività come la tua in zona.",
 };
 
-// FAQ sulla tematica del servizio: mostrate in pagina (ServiceFaq) e nello schema (FAQPage).
-// Le risposte possono contenere <dfn> e link: nello schema finisce solo il testo.
+/* ================= PACCHETTO ================= */
+const packages: Package[] = [
+  {
+    id: 'google-maps',
+    tab: 'Google Maps',
+    kicker: 'Fatti trovare in zona',
+    title: 'La tua attività su Google Maps',
+    subtitle: 'Se non sei su Google Maps, per molti clienti non esisti',
+    price: '50',
+    features: [
+      "Foto professionali dell'attività",
+      'Video a 360° che mostra il percorso dentro la struttura, come richiesto da Google',
+      'Sincronizzazione tra Google Maps, Google My Business e sito web',
+      'Recensioni dei clienti sulla tua attività',
+    ],
+    ideal: 'negozi, locali, studi e attività che vogliono farsi trovare da chi cerca in zona.',
+    cta: 'Chiedi info su Google Maps',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni per aggiungere la mia attività su Google Maps'),
+  },
+];
+
+/* ================= COSA RICEVERAI ================= */
+const included = [
+  { title: 'Scheda completa e verificata', text: 'indirizzo, orari, servizi e area servita, tutto al suo posto' },
+  { title: 'Foto e video', text: "foto professionali dell'attività e il video a 360° del percorso dentro la struttura" },
+  { title: 'Dati coerenti ovunque', text: 'Google Maps, Google My Business e sito web dicono le stesse cose' },
+  { title: 'Recensioni', text: 'come chiederle ai clienti soddisfatti e come rispondere, anche a quelle negative' },
+  { title: 'Scheda tua', text: 'il profilo resta intestato a te e lo gestisci quando vuoi' },
+  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+];
+
+// FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
 const faq: Faq[] = [
   {
     q: "Cos'è Google Business Profile?",
@@ -47,22 +76,13 @@ const faq: Faq[] = [
   },
 ];
 
-// Servizi della sezione: elenco semplice, ogni voce è un <h3>
-const services = [
-  "Foto professionali dell'attività",
-  "Video a 360° che mostra il percorso dentro la struttura, come richiesto da Google",
-  "Sincronizzazione tra Google Maps, Google My Business e sito web",
-  "Recensioni dei clienti sulla tua attività",
-];
-
 // Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
 const terms: Term[] = [
   { id: "google-business-profile", name: "Google Business Profile", description: "Scheda gratuita di Google che mostra un'attività su Google Maps e nei risultati di ricerca locali, con indirizzo, orari, foto e recensioni." },
   { id: "seo-locale", name: "SEO locale", description: "Ottimizzazione che fa comparire un'attività nelle ricerche legate a una zona, come \"vicino a me\" o \"ad Ancona\"." }
 ];
 
-/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb.
-   Descrive solo ciò che è visibile: titolo, descrizione, FAQ, termini definiti. */
+/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb. */
 const schema = [
   serviceSchema({
     path,
@@ -72,7 +92,7 @@ const schema = [
     article: article.href,
   }),
   faqSchema(faq, path),
-  ...(terms.length ? termsSchema(terms, path, "Glossario: Ottimizzazione Google Business Profile") : []),
+  ...termsSchema(terms, path, "Glossario: Ottimizzazione Google Business Profile"),
   breadcrumbSchema([
     { name: 'Servizi', path: '/servizi' },
     { name: "Ottimizzazione Google Business Profile", path },
@@ -80,204 +100,21 @@ const schema = [
 ];
 ---
 
-<Layout title={seoTitle} description={seoDescription} schema={schema}>
-  <Navbar />
-
-  <main>
-
-    <!-- ============ HERO: h1 + descrizione ============ -->
-    <section class="hero" aria-labelledby="titolo-pagina">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob blob--a"></span>
-        <span class="blob blob--b"></span>
-      </div>
-
-      <div class="container">
-        <h1 class="hero-title" id="titolo-pagina">Aggiungere attività su Google Maps</h1>
-        <p class="hero-desc">e come sfruttarlo per promuoverti</p>
-      </div>
-    </section>
-
-    <!-- ============ SERVIZI: h2 + h3 ============ -->
-    <section class="section services-section" aria-labelledby="titolo-servizi">
-      <div class="container">
-        <h2 class="section-title" id="titolo-servizi">Ottimizzazione scheda Google My Business ad Ancona</h2>
-
-        <ul class="services">
-          {services.map((s) => (
-            <li class="service"><h3 class="service-title">{s}</h3></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ GOOGLE MAPS (stessa sezione della home) ============ -->
-    <GoogleBusiness onlyMaps mapsTitle="Attività su Google Maps" />
-
-    <!-- ============ PREZZO ============ -->
-    <section class="section price-section" aria-labelledby="titolo-prezzo">
-      <div class="container">
-        <div class="price-card">
-          <h2 class="price-amount" id="titolo-prezzo">Inserimento a partire da 50€</h2>
-          <p class="price-text">
-            Se non sei su Google Maps, per molti clienti non esisti. Un profilo curato ti fa comparire
-            nella mappa e nei risultati locali.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
-    <ServiceFaq faq={faq} />
-    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
-
-  </main>
-
-  <Contact />
-  <Footer />
+<Layout title={seoTitle} description={seoDescription} schema={schema} theme="dark">
+<Navbar />
+<PacchettiServizio
+  title={["Aggiungere attività", "su Google Maps"]}
+  titleColor="#0a66c2"
+  heading="Ottimizzazione scheda Google My Business ad Ancona"
+  sub="e come sfruttarlo per promuoverti"
+  packages={packages}
+  included={included}
+  faqs={faq}
+  faqBg="/img/sfondo-ametista.webp"
+/>
+<!-- Sfondo nero pieno, come la sezione FAQ sopra -->
+<div style="background: #000;">
+  <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
+</div>
+<Footer />
 </Layout>
-
-
-<style>
-  /* ================= TOKEN ================= */
-  main {
-    --bg: #0b0b0c;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --line: rgba(245, 243, 238, 0.12);
-    --accent: #3b82f6;
-    background: var(--bg);
-  }
-
-  .container {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .section { padding: 96px 0; }
-
-  /* ================= HERO (sfondo con sfumature) ================= */
-  .hero {
-    position: relative;
-    padding: 160px 0 72px;
-    overflow-x: clip;
-  }
-
-  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.35;
-  }
-  .blob--a {
-    width: 420px;
-    height: 420px;
-    top: -120px;
-    left: -80px;
-    background: radial-gradient(circle at 30% 30%, #2dd4bf, transparent 70%);
-  }
-  .blob--b {
-    width: 380px;
-    height: 380px;
-    top: 10%;
-    right: -100px;
-    background: radial-gradient(circle at 60% 40%, #a855f7, transparent 70%);
-  }
-
-  .hero-title {
-    max-width: 820px;
-    margin: 0 0 20px;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(32px, 5.5vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .hero-desc {
-    margin: 0;
-    font-family: var(--font-display, serif);
-    font-style: italic;
-    font-size: clamp(19px, 2.4vw, 26px);
-    color: var(--ink-dim);
-  }
-
-  /* ================= SERVIZI ================= */
-  .section-title {
-    max-width: 680px;
-    margin: 0 0 32px;
-    font-family: var(--font-display, serif);
-    font-weight: 700;
-    font-size: clamp(24px, 3.2vw, 36px);
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  /* Elenco semplice con un segno di spunta davanti a ogni voce */
-  .services {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 14px;
-    max-width: 760px;
-  }
-
-  .service {
-    position: relative;
-    padding-left: 34px;
-  }
-  .service::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .service-title {
-    margin: 0;
-    font-family: var(--font-body, sans-serif);
-    font-weight: 500;
-    font-size: clamp(16px, 1.9vw, 19px);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-
-  /* ================= PREZZO ================= */
-  .price-card {
-    border: 1px solid var(--line);
-    padding: 48px;
-  }
-
-  .price-amount {
-    margin: 0 0 12px;
-    font-family: var(--font-display, sans-serif);
-    font-weight: 800;
-    font-size: clamp(28px, 4vw, 40px);
-    color: var(--ink);
-  }
-
-  .price-text {
-    max-width: 620px;
-    margin: 0;
-    color: var(--ink-dim);
-    font-size: clamp(15px, 1.7vw, 17px);
-    line-height: 1.6;
-  }
-
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 720px) {
-    .hero { padding: 120px 0 48px; }
-    .section { padding: 64px 0; }
-    .price-card { padding: 32px 24px; }
-  }
-</style>

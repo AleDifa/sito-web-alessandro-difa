@@ -1,57 +1,59 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 
-// Parola chiave principale: "quanto costa un sito web"
-// Massimo 4 domande, solo quelle davvero utili
 const faq = [
   {
     q: "Quanto costa un sito web?",
-    a: "Un sito leggero parte da 400€, un sito completo da 1.300€ e un e-commerce da 1.500€. Sono prezzi di partenza: la cifra finale dipende da numero di pagine, funzioni richieste e materiali disponibili. Trovi i dettagli di ogni pacchetto nella pagina <a href=\"/realizzazione-siti-web\">realizzazione siti web</a>.",
+    a: "I miei prezzi sono per un sito leggero parte da 400€, un sito completo professionale da 1.300€ e un e-commerce da 1.500€. La cifra totale dipende dalle funzioni richieste e materiali disponibili. Trovi i dettagli di ogni pacchetto nella pagina <a href=\"/realizzazione-siti-web\">realizzazione siti web</a>.",
   },
   {
     q: "Quanto costa mantenere un sito web all'anno?",
-    a: "Le voci ricorrenti sono dominio e hosting, in genere da poche decine a qualche centinaio di euro l'anno, più l'eventuale manutenzione, che parte da 50€. Nel preventivo trovi sempre tutte le voci annuali indicate in modo chiaro.",
-  },
-  {
-    q: "Conviene fare il sito da soli con l'intelligenza artificiale?",
-    a: "Per un hobby o per provare un'idea può andare bene. Per un'attività che vuole clienti da Google, di solito no: il sito resta generico, il canone mensile si paga per sempre e la parte tecnica e SEO resta a carico tuo.",
+    a: "Le voci ricorrenti sono dominio e hosting, in genere da poche decine a qualche centinaio di euro l'anno, più l'eventuale manutenzione, che parte da 30€ al mese. Nel preventivo trovi sempre tutte le voci annuali indicate in modo chiaro.",
   },
   {
     q: "Quanto tempo serve per realizzare un sito web?",
-    a: "Da una o due settimane per i progetti semplici a oltre un mese per un e-commerce. Il fattore che incide di più è la disponibilità di testi e foto.",
+    a: "Da una o due settimane per i progetti semplici a oltre un mese per un e-commerce fatto bene. Il fattore che incide di più è la quantità di prodotti, testi e foto.",
   },
 ];
 ---
 
 <ArticleLayout
-  title="Quanto costa un sito web nel 2026: IA, WordPress o codice"
-  description="Quanto costa un sito web: prezzi da 400€, costi all'anno e confronto tra sito fatto con l'IA, con WordPress o a codice. Guida per scegliere."
-  h1="Quanto costa un sito web: IA, WordPress o codice a confronto"
+  title="Quanto costa un sito web ?"
+  summary="partiamo con il dato principale DA ME un sito web parte da 400€ a oltre 2.500€. Ma è la domanda ad essere posta male e trarre in inganno, è come chiedere quanto costa una casa?, ora con l'esempio della casa capiamo che la domanda è generica e puo costare come un monolocale o come una villa con giardino in centro città"
+  description="Quanto costa un sito web: da 400€ per realizzarlo, poi hosting, dominio, manutenzione e gestione anno per anno. Differenze tra sito con IA, WordPress o a codice."
+  h1="Quanto costa un sito web?"
   datePublished="2026-09-29"
-  dateModified="2026-12-08"
+  dateModified="2026-12-09"
   tag="Siti web"
   readTime="7 min"
-  summary="Un sito web professionale costa da 400€ a oltre 2.500€. Oggi puoi crearlo con l'intelligenza artificiale in un pomeriggio, farlo fare con WordPress o farlo sviluppare a codice: sono tre prodotti diversi, con prezzi diversi."
   faq={faq}
+  images={[
+    { alt: "Risultati di Google su smartphone con il tuo sito al primo posto davanti ai concorrenti" },
+    { alt: "Un sito nasce con uno scopo principale: farti trovare da chi non ti conosce" },
+  ]}
   service={{ href: "/realizzazione-siti-web", name: "Realizzazione siti web: pacchetti e prezzi", cta: "Scopri il servizio" }}
 >
-  <p>
+  <p style="margin-top: 25px;">
     La domanda vera è un'altra: quale ti serve davvero? Spendere troppo per un sito
-    sovradimensionato è uno spreco, spendere troppo poco per uno che nessuno trova lo è ancora di più.
+    è uno spreco, ma spendere troppo poco per uno che nessuno trova lo è ancora di più.
+    Tornando alla metafora della casa: ti serve un appartamento in condominio o una villa in centro città?
+  </p>
+  <p>
+    Nel resto dell'articolo userò il paragone tra un sito e una casa, per mostrare le somiglianze
+    e spiegare i siti web in modo semplice (o almeno ci provo).
   </p>
 
-  <div class="box">
-    <p class="label">La risposta in breve</p>
-    <ul>
-      <li><strong>Prezzo di realizzazione:</strong> da 400€ a 2.500€ e oltre, in base al tipo di sito.</li>
-      <li><strong>Costi all'anno:</strong> dominio e hosting, in genere da poche decine a qualche centinaio di euro; manutenzione facoltativa.</li>
-      <li><strong>Sito fatto con l'IA:</strong> costa poco all'inizio, ma è generico e si paga un canone per sempre.</li>
-      <li><strong>WordPress o codice:</strong> costano di più all'inizio, ma il sito è tuo, su misura e pensato per Google.</li>
-      <li><strong>Il consiglio:</strong> per la maggior parte delle attività locali il punto di equilibrio è il sito completo, una pagina per ogni servizio.</li>
-    </ul>
-  </div>
 
-  <h2>Quanto costa un sito web: i prezzi a colpo d'occhio</h2>
+  <h2>Quanto costa realizzare un sito web ?</h2>
+
+  <h3>Il costo di realizzazione: si paga una volta sola</h3>
+  <p>
+    La creazione del sito web è un costo che <strong>si paga una volta sola</strong>: progetto, grafica,
+    testi, pagine e messa online. Come per la casa, si paga la costruzione e poi è tua.
+    Il prezzo cambia in base a quello che ti serve: un sito leggero di una o due pagine, un sito
+    completo pensato per farsi trovare su Google o un e-commerce per vendere online.
+  </p>
+
   <table>
     <thead>
       <tr><th>Tipo di sito</th><th>Prezzo</th><th>Ideale per</th></tr>
@@ -60,74 +62,136 @@ const faq = [
       <tr>
         <td>Sito leggero</td>
         <td>da 400€</td>
-        <td>consulenti indipendenti, freelance e piccole realtà locali</td>
+        <td>a chi serve un sito semplice di una o due pagine <strong>solo per avere credibilità</strong>, adatto a un mercato con pochi concorrenti.</td>
       </tr>
       <tr>
         <td>Sito completo</td>
         <td>da 1.300€</td>
-        <td>chi desidera essere trovato online, consigliato nelle ricerche dall'IA e da Google e guadagnare la fiducia dei clienti</td>
+        <td>a chi ha un'attività, un'azienda o una piccola e media impresa e vuole <strong>essere trovato online</strong>: i clienti arrivano perché <u>TROVANO i tuoi prodotti su Google e Google ti consiglia nelle ricerche e nelle risposte dell'IA</u>.</td>
       </tr>
       <tr>
-        <td>E-commerce</td>
+        <td>Ecommerce</td>
         <td>da 1.500€</td>
-        <td>botteghe, marchi artigianali e attività che vogliono vendere online</td>
-      </tr>
-      <tr>
-        <td>Assistenza e manutenzione</td>
-        <td>da 50€</td>
-        <td>chi ha già un sito e deve aggiornarlo, metterlo in sicurezza o risolvere un problema</td>
+        <td>attività che vogliono vendere prodotti o servizi online in automatico.</td>
       </tr>
     </tbody>
   </table>
-  <p class="small">Tutti i prezzi sono di partenza. La cifra finale dipende da numero di pagine, funzioni richieste e materiali disponibili.</p>
 
-  <h2>Sito fatto con l'IA, con WordPress o a codice: le differenze</h2>
+  <h3>Costi di manutenzione di un sito</h3>
   <p>
-    Quando cerchi «quanto costa un sito web» stai in realtà confrontando tre strade diverse.
-    Ecco cosa ottieni con ciascuna.
+    Il mantenimento del sito varia: dipende se è un e-commerce o un sito vetrina e da quali obiettivi
+    ti dai fin dall'inizio. In generale le voci fisse sono due: l'<strong>hosting</strong>, cioè lo spazio
+    che il sito occupa sul web (più pesa, per esempio con tante foto, più spazio serve), e il
+    <strong>dominio</strong>, cioè il nome del sito. Sono costi che si pagano ogni mese o ogni anno e
+    vanno da poche decine a qualche centinaio di euro.
   </p>
+  <p>
+    Torniamo alla casa: una villa con giardino e piscina avrà costi di gestione (giardiniere,
+    manutenzione della piscina, elettricità) molto più alti di un appartamento. Con i siti funziona allo stesso modo.
+  </p>
+  <p>
+    La regola generale è che <strong>hosting e dominio il primo anno costano meno</strong>: se apri la tua
+    attività, i costi iniziali sono contenuti grazie alle offerte di benvenuto. Dal secondo anno in poi
+    restano solo le spese di mantenimento, leggermente più alte rispetto al primo anno.
+  </p>
+
+  <h3>Tabella dei costi per la manutenzione di un sito</h3>
+  <table>
+    <thead>
+      <tr><th></th><th>Al mese</th><th>Primo anno</th><th>Dal secondo anno</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dominio</td>
+        <td>~ 1 €</td>
+        <td>0–15 € (spesso incluso)</td>
+        <td>10–20 €</td>
+      </tr>
+      <tr>
+        <td>Hosting</td>
+        <td>5–15 €</td>
+        <td>30–100 €</td>
+        <td>60–180 €</td>
+      </tr>
+      <tr>
+        <td>Manutenzione e aggiornamenti (facoltativo)</td>
+        <td>30–100 €</td>
+        <td>360–1.200 €</td>
+        <td>360–1.200 €</td>
+      </tr>
+      <tr>
+        <td>Gestione (facoltativo)</td>
+        <td>50–300 €</td>
+        <td>600–3.600 €</td>
+        <td>600–3.600 €</td>
+      </tr>
+      <tr>
+        <td>Contenuti e SEO continuativa (facoltativo)</td>
+        <td>200–1.000 €+</td>
+        <td>2.400–12.000 €+</td>
+        <td>2.400–12.000 €+</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Nel preventivo ti indico sempre cosa è incluso e cosa no, così sai in anticipo quanto spenderai davvero, oggi e negli anni successivi.</p>
+
+
+  <h2>La cosa più importante per un sito web è che ti faccia trovare da chi non ti conosce</h2>
+
+  <h3>Farsi trovare: su Google e nelle risposte dell'IA</h3>
+  <p>
+    Un sito serve a farti trovare dai clienti che ancora non ti conoscono. Per questo esistono la
+    <strong>SEO</strong>, le tecniche per comparire nei risultati di Google, e la <strong>GEO</strong>,
+    le tecniche per essere citati nelle risposte dell'intelligenza artificiale.
+    Oggi le persone cercano ancora su Google, ma sempre più spesso è l'IA a rispondere:
+    se il tuo sito non è costruito per essere letto e capito da entrambi, per quei clienti non esisti.
+  </p>
+
+  <h3>Il lavoro che non si vede</h3>
+  <p>
+    C'è poi una seconda differenza, meno visibile: <strong>quanto lavoro c'è dietro ciò che vedi</strong>.
+    Due siti possono sembrare simili a colpo d'occhio, ma uno è stato studiato pagina per pagina per
+    comparire su Google e trasformare le visite in contatti, l'altro è solo stato messo online.
+    Il primo lavora per te, il secondo esiste e basta ma nessuno lo trova. Il prezzo riflette soprattutto questa differenza.
+  </p>
+
+    <h2>Sito web fatto con l'IA, con WordPress o codice: le differenze</h2>
 
   <h3>Sito creato con l'intelligenza artificiale</h3>
   <p>
-    Piattaforme come Wix, Squarespace o i nuovi generatori basati sull'IA creano un sito partendo
-    da poche domande. È veloce ed economico all'inizio: paghi un abbonamento, da pochi euro a qualche
-    decina di euro al mese. Il risultato però è un modello standard, simile a quello di tante altre
-    attività, e il sito resta legato alla piattaforma: se smetti di pagare, sparisce.
-    Testi, struttura e SEO restano a carico tuo.
+    I siti fatti con Wix, Squarespace o simili nascono partendo da poche domande. È veloce ed
+    economico all'inizio: paghi un abbonamento, da pochi euro a qualche decina di euro al mese.
+    Il risultato però è un modello standard, simile a quello di tante altre attività, e soprattutto
+    non è pensato per comparire su Google, che è lo scopo di chi fa un sito: farsi trovare.
   </p>
 
   <h3>Sito realizzato con WordPress</h3>
   <p>
     WordPress è il sistema più diffuso al mondo. Il vantaggio principale è che puoi modificare testi,
-    foto e articoli da solo, da un pannello semplice. Ha bisogno di aggiornamenti regolari di plugin e
-    sicurezza, per questo la manutenzione è una voce da mettere in conto.
-    È la scelta giusta se vuoi gestire i contenuti in autonomia o se ti serve un
-    <a href="/woocommerce-o-shopify">e-commerce con WooCommerce</a>.
+    foto e articoli da solo, con il drag and drop: intendiamoci, serve un po' di pratica, ma nulla di impossibile.
+    Il contro è che ha bisogno di aggiornamenti regolari di plugin e sicurezza, per questo la manutenzione
+    affidata a qualcuno è una voce da mettere in conto: si parla di poche decine di euro al mese,
+    di solito il prezzo standard è 30 euro al mese.
   </p>
+  <ul>
+    <li>È la scelta giusta se vuoi gestire i contenuti in autonomia.</li>
+    <li>Qui parlo della differenza fra due e-commerce: <a href="/woocommerce-o-shopify">Shopify o WordPress (WooCommerce)</a>.</li>
+  </ul>
 
-  <h3>Sito sviluppato a codice</h3>
+  <h3>Sito creato con codice (come il sito che stai leggendo)</h3>
   <p>
-    Un sito scritto a codice è costruito da zero sulle tue esigenze. È il più veloce e il più
-    sicuro, perché non ha plugin da aggiornare, e i costi di hosting e manutenzione restano bassi.
-    Per modifiche importanti serve uno sviluppatore, ma per un sito vetrina che cambia poco
-    è spesso la soluzione più solida nel tempo.
+    Un sito serve a portarti clienti, non solo a esistere. Qui il sito viene creato con tecnologie di
+    ultima generazione e ha il grande vantaggio di essere ottimizzato alla perfezione per sfruttare
+    al meglio le tecniche SEO e GEO, quelle che ti permettono di apparire su Google e nelle risposte dell'IA.
+    È il più veloce e il più sicuro, perché non ha plugin da aggiornare, e i costi di hosting e
+    manutenzione restano bassi. Per modificarlo serve uno sviluppatore. È ideale per un sito vetrina:
+    la soluzione più duratura e performante.
+  </p>
+  <p>
+    Se vuoi approfondire, leggi <a href="/posizionamento-sito-google">come posizionare un sito su Google</a>.
   </p>
 
-  <table>
-    <thead>
-      <tr><th></th><th>Con l'IA</th><th>WordPress</th><th>A codice</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Costo iniziale</td><td>basso</td><td>medio</td><td>medio</td></tr>
-      <tr><td>Costi all'anno</td><td>canone fisso</td><td>hosting e aggiornamenti</td><td>bassi</td></tr>
-      <tr><td>Personalizzazione</td><td>limitata</td><td>alta</td><td>totale</td></tr>
-      <tr><td>Velocità e SEO</td><td>da curare a mano</td><td>buone, se ben fatto</td><td>ottime</td></tr>
-      <tr><td>Modifiche in autonomia</td><td>sì</td><td>sì</td><td>poche</td></tr>
-      <tr><td>Il sito è tuo</td><td>no</td><td>sì</td><td>sì</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Quale scegliere</h3>
+  <h3>Quale scegliere?</h3>
   <ul>
     <li><strong>Con l'IA</strong> se è un hobby o vuoi provare un'idea spendendo poco.</li>
     <li><strong>WordPress</strong> se vuoi aggiornare spesso il sito da solo o vendere online.</li>
@@ -138,72 +202,56 @@ const faq = [
     userai il sito, non il contrario.
   </p>
 
-  <h2>Quanto costa un sito vetrina o un sito web semplice</h2>
+
+  <h2>Costi fissi di un sito Hosting, dominio e manutenzione: cosa paghi e perché</h2>
+
+  <h3>Hosting e dominio</h3>
   <p>
-    Un sito vetrina presenta la tua attività, i servizi e i contatti. Nella versione leggera, con una
-    o due pagine, parte da 400€: è il sito web semplice adatto a chi vuole esserci online in modo
-    curato. Nella versione completa, con una pagina dedicata a ogni servizio, parte da 1.300€:
-    è il sito web professionale pensato per farsi trovare su Google e trasformare le visite in contatti.
+    Il <strong>dominio</strong> è l'indirizzo del sito, come nomeazienda.it: è l'equivalente dell'indirizzo
+    di casa. Non lo compri per sempre, lo "affitti" e lo rinnovi ogni anno presso un registrar,
+    cioè un'azienda autorizzata a registrare i nomi, come Aruba, Register.it o Namecheap.
+    Se non lo rinnovi, il nome torna libero e chiunque può prenderlo.
+  </p>
+  <p>
+    L'<strong>hosting</strong> è il terreno su cui sorge la casa: il server dove sono salvati i file del sito
+    e che lo tiene raggiungibile 24 ore su 24. L'hosting è il costo ricorrente di qualsiasi sito,
+    non importa se fatto con un CMS, con un builder o da un'agenzia. Si paga a mese o ad anno
+    perché è un servizio continuo: corrente, sicurezza, backup e banda per i visitatori.
+    I fornitori più diffusi in Italia sono Aruba, SiteGround, Netsons e Hostinger; i siti a codice
+    possono stare anche su piattaforme come Netlify o Cloudflare, spesso a costi molto bassi.
+    Un hosting veloce e affidabile incide direttamente su velocità e posizionamento.
   </p>
 
-  <h2>Quanto costa un sito e-commerce</h2>
+  <h3>Manutenzione e aggiornamenti</h3>
   <p>
-    Un negozio online parte da 1.500€. Il prezzo cresce con il numero di prodotti, le varianti e le
-    integrazioni richieste. A questo si aggiungono i costi di gestione, come commissioni sui pagamenti
-    e spedizioni. Trovi i dettagli nella pagina <a href="/realizzazione-ecommerce">realizzazione e-commerce</a>.
+    La manutenzione serve a mantenere il sito veloce, sicuro e funzionante nel tempo: aggiornamenti
+    di plugin e sistema, backup, controllo che moduli e pagine funzionino, correzione dei problemi.
+    È quasi indispensabile per WordPress ed e-commerce, che hanno molte parti da aggiornare;
+    per un sito a codice è molto più leggera. Parte da 30 € al mese.
+  </p>
+  <p>
+    Un sito non si gestisce da solo: prodotti da caricare, foto da sostituire, prezzi e testi da
+    aggiornare, promozioni da pubblicare. Se non hai tempo o voglia di farlo, posso occuparmene io:
+    gestisco i siti dei miei clienti, carico prodotti e foto, aggiorno pagine e plugin e controllo
+    che tutto funzioni. La gestione parte da 50 € al mese e il costo dipende da quanto spesso il sito
+    va aggiornato: un e-commerce con molti prodotti richiede più lavoro di un sito vetrina.
+  </p>
+  <p>
+    Oltre alla gestione ordinaria posso seguire la parte che fa crescere il sito: campagne di
+    email marketing per riportare i clienti sul sito, nuovi contenuti e ottimizzazione SEO mese
+    dopo mese per salire su Google. Sono servizi facoltativi, da 200 € al mese, da valutare
+    in base agli obiettivi: li inserisco nel preventivo solo se ti servono davvero.
   </p>
 
-  <h2>Quanto costa un sito web all'anno</h2>
-  <p>
-    Il prezzo di creazione non è l'unica voce da mettere in conto. Un sito online ha alcuni costi
-    ricorrenti, contenuti ma da conoscere in anticipo per evitare sorprese:
-  </p>
-  <ul>
-    <li><strong>Dominio:</strong> il nome del tuo sito (per esempio nomeazienda.it), da rinnovare ogni anno. Costa in genere poche decine di euro.</li>
-    <li><strong>Hosting:</strong> lo spazio su cui il sito è ospitato e sempre raggiungibile. Un hosting veloce e affidabile incide direttamente su velocità e posizionamento.</li>
-    <li><strong>Manutenzione e aggiornamenti:</strong> per mantenere il sito veloce, sicuro e funzionante nel tempo.</li>
-    <li><strong>Contenuti e SEO continuativa:</strong> facoltativi, ma sono ciò che permette di continuare a crescere su Google mese dopo mese.</li>
-  </ul>
-  <p>Nel preventivo ti indico sempre cosa è incluso e cosa no, così sai in anticipo quanto spenderai davvero, oggi e negli anni successivi.</p>
 
-  <h2>Perché il prezzo di un sito varia così tanto</h2>
-  <p>
-    Chiedere «quanto costa un sito web» è un po' come chiedere quanto costa ristrutturare casa.
-    Ridipingere una stanza e rifare un intero appartamento sono entrambi «lavori in casa»,
-    ma nessuno si aspetta lo stesso preventivo. Con i siti funziona allo stesso modo: sotto la
-    stessa parola ci stanno una pagina di presentazione e un negozio online con centinaia di prodotti.
-  </p>
-  <p>
-    C'è poi una seconda differenza, meno visibile: <strong>quanto lavoro c'è dietro ciò che vedi</strong>.
-    Due siti possono sembrare simili a colpo d'occhio, ma uno è stato studiato pagina per pagina per
-    comparire su Google e trasformare le visite in contatti, l'altro è solo stato messo online.
-    Il primo lavora per te, il secondo esiste e basta. Il prezzo riflette soprattutto questa differenza.
-  </p>
-
-  <h2>Quanto ha senso investire: ragiona sul ritorno, non solo sul prezzo</h2>
-  <p>Prima di fissare un budget, prova a farti una domanda: <em>quanto vale per me un nuovo cliente?</em></p>
-  <p>
-    Se sei un fisioterapista e un nuovo paziente vale in media qualche centinaio di euro nel corso
-    delle sedute, bastano pochi contatti in più all'anno per ripagare un sito completo. Se invece
-    vendi prodotti a basso prezzo, ti serviranno molti più ordini, e conviene puntare su un
-    e-commerce ben fatto e sulla promozione.
-  </p>
-  <p>
-    Il budget giusto non è quello più basso né quello più alto, ma quello proporzionato a ciò che
-    il sito può riportarti. È uno dei primi ragionamenti che facciamo insieme, prima ancora di parlare di grafica.
-  </p>
-
-  <h2>Siti a pochi euro e fai-da-te: perché spesso costano di più</h2>
-  <p>
-    I siti a pochi euro sono quasi sempre modelli standard, identici a quelli di decine di altre
-    attività: lenti, difficili da personalizzare e non pensati per comparire su Google.
-    Il fai-da-te, anche con l'IA, sposta il costo sul tuo tempo e su un canone mensile che paghi per sempre,
-    lasciando a te la parte tecnica e SEO che fa davvero la differenza nelle ricerche.
-  </p>
-  <p>
-    Un sito serve a portarti clienti, non solo a esistere. Per questo preferisco progettare un sito
-    adatto alle esigenze reali della tua attività, ottimizzato per convertire i visitatori in clienti
-    e pronto anche per le nuove ricerche fatte con ChatGPT, Gemini e gli assistenti vocali.
-    Se vuoi approfondire, leggi <a href="/posizionamento-sito-google">come posizionare un sito su Google</a>.
-  </p>
+  <div class="box">
+    <p class="label">Il riassunto in breve</p>
+    <ul>
+      <li><strong>Prezzo di realizzazione:</strong> da 400€ a 2.500€ e oltre, in base al tipo di sito.</li>
+      <li><strong>Costi all'anno:</strong> dominio e hosting, in genere da poche decine a qualche centinaio di euro, più economici il primo anno; manutenzione e gestione facoltative.</li>
+      <li><strong>Sito fatto con l'IA:</strong> costa poco all'inizio, ma è generico e si paga un canone per sempre.</li>
+      <li><strong>WordPress o codice:</strong> costano di più all'inizio, ma il sito è tuo, su misura e pensato per Google.</li>
+      <li><strong>Il consiglio:</strong> per la maggior parte delle attività locali il punto di equilibrio è il sito completo, una pagina per ogni servizio.</li>
+    </ul>
+  </div>
 </ArticleLayout>

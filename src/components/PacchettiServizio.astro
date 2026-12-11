@@ -1,7 +1,8 @@
 ---
 /* Pagina servizio con pacchetti: banda giornale + riquadro pacchetti (con selettore
    a pillole se i pacchetti sono più di uno) + "Cosa riceverai" + FAQ con sfondo quarzi.
-   Usato da realizzazione-siti-web e realizzazione-ecommerce. */
+   Usato da realizzazione-siti-web, realizzazione-ecommerce, gestione-social-media
+   e ottimizzazione-profilo-google-business. */
 
 import PianoPacchetti, { type Package } from './PianoPacchetti.astro';
 export type { Package };
@@ -11,17 +12,19 @@ export interface FaqItem { q: string; a: string }
 interface Props {
   title: string | string[]; // H1 (con un array ogni parte va su una riga)
   heading: string;   // H2 sopra il riquadro
-  sub?: string;
+  sub?: string;      // può contenere un link (<a>)
   packages: Package[];
   defaultPkg?: string;
   included: Item[];
   faqs: FaqItem[];
   faqBg?: string;    // foto di sfondo delle FAQ
+  titleColor?: string; // colore dell'H1 (default rosso #842020)
 }
 
 const {
   title, heading, sub, packages, defaultPkg, included, faqs,
   faqBg = '/img/sfondo-cristalli-quarzo.webp',
+  titleColor,
 } = Astro.props;
 const titleLines = Array.isArray(title) ? title : [title];
 ---
@@ -32,7 +35,7 @@ const titleLines = Array.isArray(title) ? title : [title];
 <section class="pricing section" aria-labelledby="pacchetti-title">
   <div class="container">
     <header class="page-head">
-      <h1 class="hero-title">
+      <h1 class="hero-title" style={titleColor ? `color: ${titleColor}` : undefined}>
         {titleLines.map((t) => (
           <span class="title-line">
             {t.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="title-word">{w}</span></>)}
@@ -40,7 +43,7 @@ const titleLines = Array.isArray(title) ? title : [title];
         ))}
       </h1>
       <h2 id="pacchetti-title" class="page-title">{heading}</h2>
-      {sub && <p class="page-sub">{sub}</p>}
+      {sub && <p class="page-sub" set:html={sub} />}
     </header>
 
     <PianoPacchetti packages={packages} defaultPkg={defaultPkg} />
@@ -188,6 +191,12 @@ const titleLines = Array.isArray(title) ? title : [title];
     line-height: 1.6;
     color: rgba(26, 20, 20, 0.75);
   }
+  .page-sub :global(a) {
+    color: #842020;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
   .check {
     flex: none;
@@ -210,6 +219,10 @@ const titleLines = Array.isArray(title) ? title : [title];
   }
 
   /* ================= COSA RICEVERAI ================= */
+  /* Passaggio morbido: in alto il #121212 della sezione sopra, poi nero pieno */
+  .included {
+    background: linear-gradient(to bottom, #121212 0, #000 260px);
+  }
   .inc-list {
     display: flex;
     flex-direction: column;
@@ -230,17 +243,20 @@ const titleLines = Array.isArray(title) ? title : [title];
   .inc-list strong { color: var(--ink); font-weight: 600; }
 
   /* ================= FAQ ================= */
-  /* Foto come sfondo della sezione (come il deserto della home), senza deformarla:
-     larga quanto la sezione, ma almeno 150vh. Così su mobile è alta circa quanto lo
-     schermo e mostra il centro della foto; la grandezza non dipende dall'altezza della
-     sezione, quindi aprendo una FAQ non si ingrandisce. Le foto hanno il fondo nero,
-     quindi i bordi si fondono con lo sfondo della pagina. */
+  /* Foto come sfondo della sezione, intera e senza deformarla (vedi "contain" sotto).
+     Le foto hanno il fondo nero, quindi i bordi si fondono con lo sfondo nero. */
   .faq {
     position: relative;
     overflow: hidden;
     display: flex;
     align-items: center;
-    background: var(--faq-bg) center bottom / max(100%, 150vh) auto no-repeat; /* parte dal fondo della sezione */
+    /* contain: la foto si vede sempre tutta, mai tagliata; gli spazi vuoti
+       (ai lati o sotto) restano neri e si fondono con il fondo nero delle foto */
+    background: var(--faq-bg) center / contain no-repeat;
+    background-color: #000;
+    /* Altezza minima fissa: la foto ha sempre la stessa grandezza,
+       che le domande siano poche o tante (74vw = proporzioni 1200x890) */
+    min-height: min(74vw, 100vh);
   }
   .faq > .container { width: 100%; }
 
@@ -266,18 +282,20 @@ const titleLines = Array.isArray(title) ? title : [title];
     font-family: var(--font-display, sans-serif);
     font-weight: 700;
     font-size: 17px;
-    color: var(--ink);
+    color: #fff;
   }
 
   .faq-item p {
     margin: 12px 0 0;
     font-size: 14.5px;
     line-height: 1.6;
-    color: var(--ink-dim);
+    color: rgba(255, 255, 255, 0.85);
   }
-  .faq-item p :global(a) { color: var(--brand); }
+  /* FAQ sempre in bianco */
+  .faq .block-title { color: #fff; }
+  .faq-item p :global(a) { color: #fff; text-decoration: underline; }
   .faq-item p :global(strong),
-  .faq-item p :global(dfn) { font-style: normal; font-weight: 600; color: var(--ink); }
+  .faq-item p :global(dfn) { font-style: normal; font-weight: 600; color: #fff; }
 
   /* ================= RESPONSIVE ================= */
   @media (max-width: 900px) {

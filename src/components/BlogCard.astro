@@ -87,11 +87,12 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
     border-radius: 6px;
   }
 
-  /* ===== Immagine ===== */
+  /* ===== Immagine =====
+     Sempre 16:9, come le immagini degli articoli (1600x900): la foto si vede intera, senza tagli. */
   .news-media {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border-radius: 10px;
     background:
       radial-gradient(circle at 100% 0%, rgba(122, 160, 199, 0.35), transparent 60%),
@@ -155,8 +156,8 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
 
   /* ===== Varianti ===== */
 
-  /* Apertura: grande, a tutta larghezza (immagine bassa per non dominare lo schermo) */
-  .news--hero .news-media { aspect-ratio: 21 / 9; }
+  /* Apertura: grande, a tutta larghezza */
+  .news--hero .news-media { aspect-ratio: 16 / 9; }
   .news--hero .news-title { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; }
   .news--hero .news-desc { font-size: 17px; max-width: 62ch; }
 
@@ -173,12 +174,12 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
 
   /* Piccole */
   .news--small { gap: 10px; }
-  .news--small .news-media { aspect-ratio: 4 / 3; border-radius: 8px; }
+  .news--small .news-media { aspect-ratio: 16 / 9; border-radius: 8px; }
   .news--small .news-title { font-size: 16px; line-height: 1.3; }
   .news--small .news-media-fallback { font-size: 20px; }
 
   /* Colonna destra */
-  .news--side .news-media { aspect-ratio: 4 / 3; }
+  .news--side .news-media { aspect-ratio: 16 / 9; }
   .news--side .news-title { font-size: 24px; }
 
   /* ===== Mobile: impaginazione da quotidiano =====
@@ -202,7 +203,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
     .news--split .news-media,
     .news--side .news-media {
       order: 2;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       border-radius: 4px;
     }
     .news--hero .news-title,
@@ -225,7 +226,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
     .news--pair .news-media,
     .news--small .news-media {
       order: 2;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       border-radius: 4px;
     }
     .news--pair .news-title,

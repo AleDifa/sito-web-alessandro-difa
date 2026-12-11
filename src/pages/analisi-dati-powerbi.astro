@@ -2,16 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
-
-import '../styles/global.css';
+import PacchettiServizio, { type Package } from '../components/PacchettiServizio.astro';
 import RelatedArticle from '../components/RelatedArticle.astro';
-import { serviceSchema, breadcrumbSchema } from '../lib/schema';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Analisi dati e dashboard Power BI | Data analyst freelance";
 const seoDescription = "Analisi dati e business intelligence: modellazione dati, query SQL e MongoDB e dashboard Power BI per trasformare i dati della tua azienda in decisioni.";
 const path = '/analisi-dati-powerbi';
+
+// Apre la chat WhatsApp con il messaggio già scritto
+const whatsapp = (msg: string) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
 // Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
 const article = {
@@ -20,16 +21,63 @@ const article = {
   desc: "Cos'è Power BI, da quali dati parte e come una dashboard aiuta a decidere con i numeri.",
 };
 
-// Servizi della sezione: elenco semplice, ogni voce è un <h3>
-const services = [
-  "Integrazione dei dati da database SQL e MongoDB",
-  "Query SQL e pipeline MongoDB per pulire ed estrarre i dati",
-  "Dashboard Power BI chiare e interattive per il tuo team",
-  "Definizione e monitoraggio dei KPI di crescita",
+/* ================= PACCHETTO =================
+   Senza "price" il riquadro mostra "Preventivo su misura". */
+const packages: Package[] = [
+  {
+    id: 'analisi-dati',
+    tab: 'Power BI',
+    kicker: 'Decidi con i numeri',
+    title: 'Analisi dati e dashboard Power BI',
+    subtitle: 'I dati della tua azienda in una schermata chiara',
+    features: [
+      'Integrazione dei dati da database SQL e MongoDB',
+      'Query SQL e pipeline MongoDB per pulire ed estrarre i dati',
+      'Dashboard Power BI chiare e interattive per il tuo team',
+      'Definizione e monitoraggio dei KPI di crescita',
+    ],
+    ideal: 'aziende che oggi guardano vendite, preventivi o magazzino a mano, su fogli diversi.',
+    cta: 'Chiedi info sull’analisi dati',
+    href: whatsapp('Ciao Alessandro, vorrei informazioni sull’analisi dati e le dashboard Power BI'),
+  },
 ];
 
-/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + Breadcrumb.
-   Descrive solo ciò che è visibile. */
+/* ================= COSA RICEVERAI ================= */
+const included = [
+  { title: 'Dati collegati', text: 'Excel, CSV, database SQL e MongoDB riuniti in un unico posto' },
+  { title: 'Dati puliti', text: 'query e pipeline che sistemano e preparano i dati, senza conti a mano' },
+  { title: 'Dashboard Power BI', text: 'grafici chiari e interattivi, pronti da condividere con il tuo team' },
+  { title: 'KPI su misura', text: 'scegliamo insieme i numeri che contano per i tuoi obiettivi' },
+  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+];
+
+// FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
+const faq: Faq[] = [
+  {
+    q: "Cos'è Power BI?",
+    a: "<dfn id=\"power-bi\">Power BI</dfn> è la piattaforma di Microsoft per collegare dati da fonti diverse, analizzarli e mostrarli in report e dashboard interattive. Lo spiego meglio in <a href=\"/cos-e-power-bi\">cos'è Power BI e a cosa serve</a>.",
+  },
+  {
+    q: "Da quali dati si parte?",
+    a: "Da quelli che hai già: fogli Excel, file CSV esportati dal gestionale, database SQL e MongoDB e molti servizi online.",
+  },
+  {
+    q: "Cos'è un KPI?",
+    a: "Un <dfn id=\"kpi\">KPI</dfn> (Key Performance Indicator) è un numero scelto per misurare se un obiettivo viene raggiunto, per esempio il fatturato del mese o il numero di preventivi accettati.",
+  },
+  {
+    q: "Serve anche a una piccola impresa?",
+    a: "Sì, se hai dati che oggi guardi a mano ogni mese (vendite, preventivi, magazzino): una dashboard te li mostra aggiornati in un'unica schermata.",
+  },
+];
+
+// Termini definiti con <dfn> nelle FAQ (schema DefinedTerm)
+const terms: Term[] = [
+  { id: "power-bi", name: "Power BI", description: "Piattaforma di Microsoft per collegare dati da fonti diverse, analizzarli e mostrarli in report e dashboard interattive." },
+  { id: "kpi", name: "KPI (Key Performance Indicator)", description: "Numero scelto per misurare se un obiettivo viene raggiunto." },
+];
+
+/* SCHEMA / JSON-LD: Service (con subjectOf → articolo) + FAQPage + DefinedTerm + Breadcrumb. */
 const schema = [
   serviceSchema({
     path,
@@ -38,6 +86,8 @@ const schema = [
     serviceType: "Analisi dati e business intelligence",
     article: article.href,
   }),
+  faqSchema(faq, path),
+  ...termsSchema(terms, path, "Glossario: Analisi dati e Power BI"),
   breadcrumbSchema([
     { name: 'Servizi', path: '/servizi' },
     { name: "Analisi dati e dashboard Power BI", path },
@@ -45,94 +95,20 @@ const schema = [
 ];
 ---
 
-<Layout title={seoTitle} description={seoDescription} schema={schema}>
-  <Navbar />
-
-  <main>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero section section--tight-bottom">
-
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob blob--a"></span>
-        <span class="blob blob--b"></span>
-        <span class="hero-grain"></span>
-      </div>
-
-      <span class="hero-badge">©2026</span>
-
-      <div class="container">
-        <div class="hero-inner">
-
-          <h1 class="hero-title">
-            <span class="title-line">Analisi Dati & Business Intelligence</span>
-          </h1>
-
-          <p class="hero-tagline">
-            Freelance Data Analyst & Power BI Specialist
-          </p>
-
-          <p class="hero-desc">
-            <span class="hero-slash" aria-hidden="true">↳</span> Modellazione dati, query SQL, MongoDB e dashboard Power BI per trasformare i dati grezzi in decisioni strategiche.
-          </p>
-
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ============ SERVIZI: h2 + h3 ============ -->
-    <section class="section" aria-labelledby="titolo-servizi">
-      <div class="container">
-        <h2 class="section-title" id="titolo-servizi">Analisi dati e dashboard Power BI per aziende ad Ancona</h2>
-
-        <ul class="services">
-          {services.map((s) => (
-            <li class="service"><h3 class="service-title">{s}</h3></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- MARKUP SEMANTICO: articolo collegato in <aside> -->
-    <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
-
-  </main>
-
-  <Contact />
-  <Footer />
+<Layout title={seoTitle} description={seoDescription} schema={schema} theme="dark">
+<Navbar />
+<PacchettiServizio
+  title={["Analisi dati &", "Business Intelligence"]}
+  heading="Analisi dati e dashboard Power BI per aziende ad Ancona"
+  sub="Modellazione dati, query SQL, MongoDB e dashboard Power BI per trasformare i dati grezzi in decisioni strategiche."
+  packages={packages}
+  included={included}
+  faqs={faq}
+  faqBg="/img/sfondo-pirite.webp"
+/>
+<!-- Sfondo nero pieno, come la sezione FAQ sopra -->
+<div style="background: #000;">
+  <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
+</div>
+<Footer />
 </Layout>
-
-<style>
-  main {
-    --bg: #0b0b0c;
-    --ink: #f5f3ee;
-    --ink-dim: rgba(245, 243, 238, 0.62);
-    --accent: var(--accent, #3b82f6);
-    --line: rgba(245, 243, 238, 0.12);
-    background: var(--bg);
-  }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-  .section { padding: 96px 0; }
-  .section--tight-bottom { padding-bottom: 56px; }
-  .hero { position: relative; min-height: 78vh; display: flex; align-items: center; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; }
-  .blob--a { width: 420px; height: 420px; top: -120px; left: -80px; background: radial-gradient(circle at 30% 30%, #2dd4bf, transparent 70%); }
-  .blob--b { width: 380px; height: 380px; top: 10%; right: -100px; background: radial-gradient(circle at 60% 40%, #a855f7, transparent 70%); }
-  .hero-grain { position: absolute; inset: 0; opacity: 0.04; }
-  .hero-badge { position: absolute; top: 32px; right: 32px; z-index: 3; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; color: var(--accent); }
-  .hero-inner { max-width: 720px; }
-  .hero-title { font-family: var(--font-display, sans-serif); font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 5.5vw, 72px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 24px; }
-  .title-line { display: block; }
-  .hero-tagline { font-family: var(--font-serif, Georgia, serif); font-style: italic; font-weight: 400; font-size: clamp(19px, 2.4vw, 26px); color: var(--accent); margin: 0 0 16px; }
-  .hero-desc { font-family: var(--font-body, inherit); font-weight: 400; color: var(--ink-dim); font-size: clamp(15px, 1.7vw, 17px); line-height: 1.6; max-width: 480px; margin: 0; }
-  .hero-slash { font-style: normal; color: var(--accent); margin-right: 6px; }
-  /* Servizi: h2 + elenco semplice con spunta (come ottimizzazione-profilo-google-business) */
-  .section-title { max-width: 680px; margin: 0 0 32px; font-family: var(--font-display, serif); font-weight: 700; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.2; color: var(--ink); }
-  .services { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 760px; }
-  .service { position: relative; padding-left: 34px; }
-  .service::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: #3b82f6; }
-  .service-title { margin: 0; font-family: var(--font-body, sans-serif); font-weight: 500; font-size: clamp(16px, 1.9vw, 19px); line-height: 1.5; color: var(--ink); }
-  @media (max-width: 720px) { .hero { min-height: 70vh; } }
-</style>
