@@ -9,12 +9,9 @@ const introLines = [
   { text: "gestione social per aziende", tag: "h2", bold: true, nowrap: true },
 
   // leafStart: true -> da qui la scritta si gira e mostra il picchio
-  { text: "Quando una persona chiede consiglio a Google e all'intelligenza artificiale (ChatGpt, Perplexity, Gemini) trova te o i tuoi competitor ?", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
-    icons: {
-      ChatGpt: "/img/icons/chatgpt.svg",
-      Perplexity: "/img/icons/perplexity.svg",
-      Gemini: "/img/icons/gemini.svg",
-    } },
+  { text: "Niente \"consegna del sito e sparisco\": curo manutenzione, offerte e prodotti, e ti affianco nel marketing con lezioni 1:1 per sfruttarlo ogni giorno incluso nel prezzo.", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
+    // "lezioni 1:1" in bianco, "1:1" anche più grande
+    wordStyles: { lezioni: "white", "1:1": "white big" } },
   
 ];
 ---
@@ -23,12 +20,7 @@ const introLines = [
   <div class="intro-content">
     <ScrollReveal client:load lines={introLines} leafSrc="/img/regione-marche.svg" leafAlt="Regione Marche"
       leafBackSrc="/img/picchio-marche.svg"
-      leafBackAlt="">
-    <p class="intro-geo">
-      Si chiama <strong>GEO</strong>: rendere i contenuti del tuo sito citabili per l'intelligenza
-      artificiale. <a href="/come-apparire-su-chatgpt#cos-e-la-geo">Scopri cos'è la GEO →</a>
-    </p>
-    </ScrollReveal>
+      leafBackAlt="" />
   </div>
 </section>
 

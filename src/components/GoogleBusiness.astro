@@ -9,9 +9,6 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
 <!-- ========== GOOGLE SEARCH ========== -->
 {!onlyMaps && (
 <section class="rank-hero" id="google-search">
-  <div class="rank-glow rank-glow-1"></div>
-  <div class="rank-glow rank-glow-2"></div>
-
   <div class="container">
     <div class="rank-layout">
 
@@ -270,10 +267,6 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
     padding: clamp(60px, 10vw, 120px) 20px;
   }
 
-  .rank-glow { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
-  .rank-glow-1 { width: 520px; height: 520px; top: -160px; right: -120px; background: radial-gradient(circle, rgba(59,130,246,0.14) 0%, transparent 70%); }
-  .rank-glow-2 { width: 420px; height: 420px; bottom: -120px; left: -100px; background: radial-gradient(circle, rgba(29,78,216,0.09) 0%, transparent 70%); }
-
   .rank-layout {
     max-width: 891px;
     margin: 0 auto;
@@ -436,7 +429,7 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
     font-size: 12px;
     font-weight: 700;
     color: var(--text);
-    background: #142032;
+    background: #ffffff;
     border: 1px solid var(--border);
     border-radius: 100px;
     padding: 8px 14px;

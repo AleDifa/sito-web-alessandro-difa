@@ -40,6 +40,10 @@ h1.line, h2.line, h3.line {
   color: var(--char-color, #F5F3EE);  /* una riga può avere il suo colore (opzione color) */
 }
 
+/* Stili per singola parola (opzione wordStyles della riga) */
+.word--white { --char-color: #fff; }
+.word--big { font-size: 1.4em; line-height: 1; }
+
 /* Icona dopo una parola (es. ChatGPT): prende il colore della riga
    e si accende con lo scroll come le lettere */
 .char-icon {

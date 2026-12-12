@@ -102,12 +102,12 @@ const services = [
 
 /* Glossario: ogni termine è definito con <dfn> e descritto nello schema (DefinedTerm). */
 const terms = [
-  { id: 'seo', name: 'SEO', description: 'Search Engine Optimization: l’insieme delle tecniche che aiutano un sito a comparire tra i primi risultati di Google.' },
-  { id: 'geo', name: 'GEO', description: 'Generative Engine Optimization: l’ottimizzazione di testi e codice perché un sito venga compreso e citato dagli assistenti IA come ChatGPT e Gemini.' },
-  { id: 'google-business-profile', name: 'Google Business Profile', description: 'La scheda gratuita di Google che mostra la tua attività su Google Maps e nella ricerca, con indirizzo, orari, foto e recensioni.' },
-  { id: 'piano-editoriale', name: 'Piano editoriale', description: 'Il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo.' },
-  { id: 'kpi', name: 'KPI', description: 'Key Performance Indicator: un numero scelto per misurare se un obiettivo viene raggiunto, come le richieste di preventivo al mese.' },
-  { id: 'business-intelligence', name: 'Business intelligence', description: 'L’uso dei dati aziendali, raccolti e mostrati in report e dashboard, per prendere decisioni migliori.' },
+  { id: 'seo', name: 'SEO', description: 'Il lavoro che fa comparire il tuo sito tra i primi risultati quando qualcuno cerca su Google. È come spostare il negozio dal vicolo alla via principale.' },
+  { id: 'geo', name: 'GEO', description: 'Come la SEO, ma per ChatGPT, Gemini e gli altri assistenti IA: fa in modo che, quando qualcuno chiede un consiglio, l’IA nomini proprio te.' },
+  { id: 'google-business-profile', name: 'Google Business Profile', description: 'La scheda gratuita della tua attività su Google Maps: indirizzo, orari, foto e recensioni. È il cartello che le persone vedono prima ancora di entrare.' },
+  { id: 'piano-editoriale', name: 'Piano editoriale', description: 'Il calendario dei social: cosa pubblicare, dove e in che giorno. Come la lista della spesa, così non ti chiedi ogni volta “e oggi cosa posto?”.' },
+  { id: 'kpi', name: 'KPI', description: 'Il numero che ti dice se le cose vanno bene, come il contachilometri in macchina. Per esempio: quante persone ti chiedono un preventivo ogni mese.' },
+  { id: 'business-intelligence', name: 'Business intelligence', description: 'Mettere in ordine i numeri della tua azienda e trasformarli in grafici facili da leggere, così decidi guardando i fatti e non andando a sensazione.' },
 ];
 
 
@@ -160,7 +160,7 @@ const schema = [
   <Navbar />
 
   <main>
-    <section class="section" style="padding: 1px">
+    <section class="section" style="padding: 1px; background: #000">
       <div class="container hero-container">
 
         <div class="shared-liquid-bg">
@@ -233,18 +233,27 @@ const schema = [
 
   
 
-    <section class="section">
-      <div class="container narrow">
-        <h2 class="block-title">Glossario</h2>
-        <p class="glossary-intro">I termini che trovi più spesso in questa pagina, spiegati in breve.</p>
-        <dl class="glossary">
-          {terms.map((t) => (
-            <div>
-              <dt><dfn id={t.id}>{t.name}</dfn></dt>
-              <dd>{t.description}</dd>
-            </div>
-          ))}
-        </dl>
+    <section class="section glossary-section" aria-labelledby="titolo-glossario">
+      <div class="container">
+        <table class="glossary">
+          <thead>
+            <tr>
+              <th colspan="2" class="glossary-title"><h2 id="titolo-glossario">Glossario</h2></th>
+            </tr>
+            <tr>
+              <th scope="col">Termine</th>
+              <th scope="col">Significato</th>
+            </tr>
+          </thead>
+          <tbody>
+            {terms.map((t) => (
+              <tr>
+                <th scope="row"><dfn id={t.id}>{t.name}</dfn></th>
+                <td>{t.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -261,7 +270,7 @@ const schema = [
   gsap.registerPlugin(ScrollTrigger);
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('.glossary dd').forEach((dd) => {
+    document.querySelectorAll<HTMLElement>('.glossary td').forEach((dd) => {
       gsap.fromTo(dd,
         { opacity: 0, y: 12 },
         {
@@ -519,27 +528,62 @@ const schema = [
     opacity: 0.8;
   }
 
-  /* ===== Glossario ===== */
-  .glossary-intro {
-    text-align: center;
-    color: var(--text);
-    opacity: 0.8;
-    margin: 0 0 24px;
+  /* ===== Glossario: tabella bianca su sfondo nero ===== */
+  .glossary-section {
+    background: #000;
+    color: #fff;
   }
 
   .glossary {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* Riga "Glossario" su tutta la larghezza */
+  .glossary .glossary-title {
+    padding: 20px 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .glossary .glossary-title h2 {
     margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    color: #fff;
   }
 
-  .glossary div {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .glossary dt {
+  /* Riga "Termine | Significato" */
+  .glossary thead tr + tr th {
+    padding: 14px 24px;
+    font-size: 12px;
     font-weight: 700;
-    color: var(--text);
-    margin-bottom: 4px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    color: #378fe9; /* blu LinkedIn leggibile su nero */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* Righe dei termini: linee bianche tra le colonne */
+  .glossary tbody th,
+  .glossary td {
+    padding: 20px 24px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .glossary tbody th {
+    width: 30%;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
   }
 
   .glossary dfn {
@@ -547,12 +591,20 @@ const schema = [
     scroll-margin-top: 90px;
   }
 
-  .glossary dd {
-    margin: 0;
+  .glossary td {
     font-size: 15px;
-    line-height: 1.6;
-    color: var(--text);
-    opacity: 0.8;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Su mobile: termine sopra, significato sotto */
+  @media (max-width: 640px) {
+    .glossary tbody th { width: 35%; }
+    .glossary tbody th,
+    .glossary td,
+    .glossary thead tr + tr th { padding: 14px 12px; }
+    .glossary tbody th { font-size: 15px; }
+    .glossary td { font-size: 14px; }
   }
 
   /* ===== Mobile ===== */

@@ -1,0 +1,83 @@
+---
+/* Sezione semplice: la domanda "ti trovano su Google e sulle IA?" + spiegazione GEO */
+---
+
+<section class="ai-question" aria-labelledby="ai-question-title">
+  <!-- Due macchie di luce blu sfocate, solo decorative -->
+
+
+  <div class="ai-question__inner">
+    <h2 id="ai-question-title" class="ai-question__title">
+      Quando una persona chiede consiglio a Google e all'intelligenza artificiale
+      (ChatGpt<img src="/img/icons/chatgpt.svg" alt="" aria-hidden="true" width="24" height="24" />,
+      Perplexity<img src="/img/icons/perplexity.svg" alt="" aria-hidden="true" width="24" height="24" />,
+      Gemini<img src="/img/icons/gemini.svg" alt="" aria-hidden="true" width="24" height="24" />)
+      trova te o i tuoi competitor?
+    </h2>
+
+    <p class="ai-question__text">
+      Si chiama <strong>GEO</strong>: rendere i contenuti del tuo sito citabili per l'intelligenza
+      artificiale. <a href="/come-apparire-su-chatgpt#cos-e-la-geo">Scopri cos'è la GEO →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .ai-question {
+    padding: 96px 0;
+    background: #ffffff;
+    color: #000000;
+    position: relative;
+    overflow: hidden; /* le glow non escono dalla sezione */
+  }
+
+
+  .ai-question__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .ai-question__title {
+    margin: 0 0 24px;
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(24px, 3.4vw, 40px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #60a5fa;
+  }
+
+  .ai-question__title img {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.2em;
+    vertical-align: -0.05em;
+  }
+
+  .ai-question__text {
+    max-width: 46ch;
+    margin: 0 auto;
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.88);
+  }
+
+  .ai-question__text a {
+    color: #000000;
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .ai-question__text a:hover,
+  .ai-question__text a:focus-visible {
+    color: #000000;
+  }
+
+  @media (max-width: 600px) {
+    .ai-question { padding: 64px 0; }
+  }
+</style>

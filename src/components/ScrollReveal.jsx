@@ -5,7 +5,7 @@ import './ScrollReveal.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, children }) => {
+const ScrollReveal = ({ lines, leafSrc = '', leafAlt = '', leafBackSrc = '', leafBackAlt = '', children = null }) => {
   const wrapperRef = useRef(null);
 
   const defaultLines = [
@@ -144,9 +144,16 @@ const ScrollReveal = ({ lines, leafSrc, leafAlt, leafBackSrc, leafBackAlt, child
                     </span>
                   ));
 
+                // stili per parola: { "1:1": "white big" } -> classi word--white word--big
+                const wordStyle =
+                  typeof line === 'object' && line.wordStyles && line.wordStyles[core];
+                const wordClass = wordStyle
+                  ? ' ' + wordStyle.split(' ').map((s) => `word--${s}`).join(' ')
+                  : '';
+
                 return (
                   <React.Fragment key={wordKey}>
-                    <span className="word">
+                    <span className={`word${wordClass}`}>
                       {iconSrc ? (
                         <>
                           {renderChars(core, 'c')}
