@@ -1,0 +1,122 @@
+---
+/* =====================================================================
+   BANNER COOKIE (GDPR + Linee guida cookie del Garante, 2021)
+   - Google Analytics si carica SOLO dopo "Accetta" (prima: zero richieste a Google).
+   - "Rifiuta" ha la stessa evidenza di "Accetta".
+   - La scelta resta salvata; si cambia dal link "Preferenze cookie" nel footer.
+   ===================================================================== */
+const GA_ID = 'G-BB91F3XBC6';
+---
+
+<div id="cookie-banner" class="cookie-banner" role="dialog"
+  aria-labelledby="cookie-title" aria-describedby="cookie-text" data-ga={GA_ID} hidden>
+  <p id="cookie-title" class="cookie-title">Cookie</p>
+  <p id="cookie-text">
+    Uso solo cookie tecnici e, se accetti, Google Analytics per contare le visite in forma aggregata.{' '}
+    <a href="/cookie-policy">Cookie policy</a> · <a href="/privacy-policy">Privacy policy</a>
+  </p>
+  <div class="cookie-actions">
+    <button type="button" data-consent="denied">Rifiuta</button>
+    <button type="button" data-consent="granted">Accetta</button>
+  </div>
+</div>
+
+<script>
+  type Choice = 'granted' | 'denied';
+  const KEY = 'cookie-consent-v1';
+  const banner = document.getElementById('cookie-banner');
+  const GA_ID = banner?.dataset.ga ?? '';
+
+  function loadAnalytics() {
+    if (!GA_ID || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    // gtag vuole l'oggetto "arguments", non un array
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(s);
+  }
+
+  // Alla revoca cancella i cookie _ga, _ga_XXXX già scritti
+  function clearAnalyticsCookies() {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';')
+      .map((c) => c.split('=')[0].trim())
+      .filter((name) => name.startsWith('_ga'))
+      .forEach((name) => {
+        document.cookie = `${name}=; Max-Age=0; path=/`;
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.${host}`;
+      });
+  }
+
+  function save(choice: Choice) {
+    localStorage.setItem(KEY, choice);
+    banner?.setAttribute('hidden', '');
+    if (choice === 'granted') return loadAnalytics();
+    clearAnalyticsCookies();
+    if (window.gtag) location.reload(); // GA era già attivo: ricarico la pagina per fermarlo
+  }
+
+  const saved = localStorage.getItem(KEY);
+  if (saved === 'granted') loadAnalytics();
+  else if (saved !== 'denied') banner?.removeAttribute('hidden');
+
+  banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) => {
+    btn.addEventListener('click', () => save(btn.dataset.consent as Choice));
+  });
+
+  // "Preferenze cookie" nel footer: riapre il banner
+  document.querySelectorAll('[data-cookie-settings]').forEach((el) => {
+    el.addEventListener('click', () => {
+      banner?.removeAttribute('hidden');
+      banner?.querySelector('button')?.focus();
+    });
+  });
+
+  // Eventi GA senza onclick inline: <a data-ga-event="nome_evento">
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element | null)?.closest<HTMLElement>('[data-ga-event]');
+    if (el?.dataset.gaEvent && window.gtag) window.gtag('event', el.dataset.gaEvent);
+  });
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 14px;
+    background: #111;
+    color: #f5f3ee;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-title { margin-bottom: 6px; font-weight: 700; }
+  .cookie-banner a { color: #fff; text-decoration: underline; }
+  .cookie-actions { display: flex; gap: 12px; margin-top: 16px; }
+  /* Stesso stile per i due pulsanti: il rifiuto non deve essere "nascosto" */
+  .cookie-actions button {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cookie-actions button:focus-visible { outline: 3px solid #6b8cff; outline-offset: 2px; }
+</style>

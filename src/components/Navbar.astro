@@ -1,18 +1,17 @@
 <header class="nav-wrapper">
-  <nav class="nav container">
+  <nav class="nav container" aria-label="Principale">
 
     <a href="/" class="nav-logo">
-      <span class="nav-logo-icon"></span>
       <span class="nav-logo-text">Alessandro DiFa</span>
     </a>
 
     <ul class="nav-links">
-      <li><a href="/#Hero">Home</a></li>
+      <li><a href="/">Home</a></li>
       <li><a href="/chi-sono">Chi Sono</a></li>
 
       <li class="dropdown">
         <a href="/servizi" class="dropbtn">
-          Servizi <span class="arrow" style="color:rgb(139, 7, 117);">&#9660;</span>
+          Servizi <span class="arrow" aria-hidden="true">&#9660;</span>
         </a>
         <ul class="dropdown-content">
           <li><a href="/realizzazione-siti-web">01 Realizzazione Siti Web</a></li>
@@ -31,21 +30,22 @@
       <li><a href="/#contatti" class="nav-contact">Contatti</a></li>
     </ul>
 
-    <button class="nav-hamburger" aria-label="Menu" id="hamburger">
+    <button class="nav-hamburger" id="hamburger" type="button"
+      aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
   <ul>
-    <li><a href="/#Hero" class="mobile-link">Home</a></li>
+    <li><a href="/" class="mobile-link">Home</a></li>
     <li><a href="/chi-sono" class="mobile-link">Chi Sono</a></li>
 
     <li class="mobile-dropdown" id="mobileDropdown">
       <button class="mobile-dropdown-toggle" id="mobileServicesBtn" aria-expanded="false" aria-controls="mobileSubmenu">
         Servizi
-        <span class="arrow" style="color:rgb(139, 7, 117);">&#9660;</span>
+        <span class="arrow" aria-hidden="true">&#9660;</span>
       </button>
       <ul class="mobile-submenu" id="mobileSubmenu">
         <li><a href="/servizi" class="mobile-sublink mobile-sublink-all">Tutti i servizi &rarr;</a></li>
@@ -64,7 +64,7 @@
     <li><a href="/blog" class="mobile-link">Blog</a></li>
     <li><a href="/#contatti" class="mobile-link nav-contact">Contatti</a></li>
   </ul>
-</div>
+</nav>
 
 <style>
 .nav-wrapper {
@@ -77,6 +77,7 @@
   border-bottom: 1px solid var(--border, #333);
   transition: background 0.3s;
 }
+.nav-wrapper.is-scrolled { background: rgba(10, 10, 10, 0.95); }
 
 .nav {
   display: flex;
@@ -94,18 +95,6 @@
   font-family: var(--font-display, sans-serif);
   font-weight: 700;
   font-size: 16px;
-}
-
-.nav-logo-icon {
-  height: 52px;
-  display: flex;
-  align-items: center;
-}
-
-.nav-logo-img {
-  height: 100%;
-  width: auto;
-  object-fit: contain;
 }
 
 .nav-links {
@@ -145,11 +134,13 @@
 
 .arrow {
   font-size: 16px;
+  color: rgb(139, 7, 117);
   transition: transform 0.2s ease;
 }
 
-/* Rotazione della freccia al passaggio del mouse */
-.dropdown:hover .arrow {
+/* Rotazione della freccia: mouse e tastiera */
+.dropdown:hover .arrow,
+.dropdown:focus-within .arrow {
   transform: rotate(180deg);
 }
 
@@ -169,6 +160,17 @@
   margin-top: 4px; /* Un piccolo distacco visivo dal menu principale */
 }
 
+/* "Ponte" invisibile sopra il menu: copre i 4px di distacco,
+   così il mouse non "perde" l'hover scendendo dal link al menu */
+.dropdown-content::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 8px;
+}
+
 .dropdown-content li {
   width: 100%;
 }
@@ -184,8 +186,9 @@
   background: rgba(255,255,255,0.08);
 }
 
-/* Mostra menu al passaggio sopra il contenitore li.dropdown */
-.dropdown:hover .dropdown-content {
+/* Mostra il menu con il mouse e anche con Tab (tastiera) */
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
   display: block;
 }
 
@@ -219,17 +222,21 @@
   z-index: 99;
   transform: translateY(-100%);
   opacity: 0;
-  transition: all 0.3s ease;
-  pointer-events: none;
+  /* visibility: hidden toglie i link dal Tab quando il menu è chiuso;
+     cambia dopo 0.3s, così la chiusura resta animata */
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
   /* Se i servizi aperti superano lo schermo, il menu scorre */
   max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
   overflow-y: auto;
 }
 
 .mobile-menu.open {
   transform: translateY(0);
   opacity: 1;
-  pointer-events: all;
+  visibility: visible;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
 }
 
 .mobile-menu ul {
@@ -250,8 +257,6 @@
   border-bottom: 1px solid #333;
   transition: color 0.2s;
 }
-
-.mobile-link:hover { color: #fff; }
 
 /* MOBILE DROPDOWN SERVIZI */
 /* Su touch non esiste l'hover: tutta la riga "Servizi" apre/chiude l'elenco */
@@ -277,7 +282,6 @@
   transition: transform 0.2s ease;
 }
 
-.mobile-dropdown.open .mobile-dropdown-toggle { color: #fff; }
 .mobile-dropdown.open .arrow { transform: rotate(180deg); }
 
 /* Pannello come il dropdown desktop */
@@ -290,7 +294,8 @@
   background-color: #1a1a1a;
   border: 1px solid transparent;
   border-radius: var(--radius-xs, 6px);
-  transition: max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+  visibility: hidden; /* link nascosti fuori dal Tab finché l'elenco è chiuso */
+  transition: max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease, visibility 0s linear 0.3s;
 }
 
 .mobile-dropdown.open .mobile-submenu {
@@ -298,6 +303,8 @@
   margin: 8px 0;
   padding: 6px 0;
   border-color: var(--border, #333);
+  visibility: visible;
+  transition: max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease, visibility 0s;
 }
 
 .mobile-sublink {
@@ -322,8 +329,12 @@
 }
 
 @media (max-width: 900px) {
-  .nav-links, .nav-cta { display: none; }
+  .nav-links { display: none; }
   .nav-hamburger { display: flex; }
+}
+/* Su desktop il menu mobile non serve: fuori anche dagli screen reader */
+@media (min-width: 901px) {
+  .mobile-menu { display: none; }
 }
 </style>
 
@@ -341,16 +352,20 @@
     });
   }
 
-  // Chiude il menu e richiude anche l'elenco dei servizi
-  function closeMenu() {
-    menu?.classList.remove('open');
-    mobileDropdown?.classList.remove('open');
-    servicesBtn?.setAttribute('aria-expanded', 'false');
+  // Apre/chiude il menu e tiene aggiornato aria-expanded (letto dagli screen reader)
+  function setMenu(open: boolean) {
+    menu?.classList.toggle('open', open);
+    btn?.setAttribute('aria-expanded', String(open));
+    if (!open) {
+      mobileDropdown?.classList.remove('open');
+      servicesBtn?.setAttribute('aria-expanded', 'false');
+    }
   }
+  const closeMenu = () => setMenu(false);
 
   // Apri/chiudi con il pulsante hamburger
   btn?.addEventListener('click', () => {
-    menu?.classList.toggle('open');
+    setMenu(!menu?.classList.contains('open'));
   });
 
   // Chiudi quando si tocca un link del menu
@@ -372,8 +387,16 @@
     closeMenu();
   });
 
-  // Chiudi con il tasto Esc
+  // Chiudi con il tasto Esc e riporta il focus sul pulsante
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
+    if (e.key !== 'Escape' || !menu?.classList.contains('open')) return;
+    closeMenu();
+    btn?.focus();
   });
+
+  // Navbar più scura dopo 40px di scroll (prima: stile inline da index.astro)
+  const wrapper = document.querySelector('.nav-wrapper');
+  const onScroll = () => wrapper?.classList.toggle('is-scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 </script>

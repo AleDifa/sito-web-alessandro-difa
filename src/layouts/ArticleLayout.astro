@@ -5,7 +5,7 @@
    Struttura, dall'alto:
      Percorso: Home / Blog / nome articolo
      Colonna sinistra (fissa su desktop, sopra il testo su mobile):
-       a. riquadro autore (Alessandro DiFa, Copywriter)
+       a. riquadro autore (Alessandro DiFa, Web designer e marketing specialist)
        b. indice (creato in automatico da <h2> e <h3>), apribile/chiudibile.
           STRUTTURA DEL TESTO: ogni <h2> (sezione) può avere uno o più <h3> (sotto-argomenti), tutti nell'indice.
      Colonna destra:
@@ -23,7 +23,7 @@
    IMMAGINI (2 per articolo): se l'articolo non passa `images`, il layout cerca
      public/img/articoli/<nome-pagina>-1.webp   (in alto)
      public/img/articoli/<nome-pagina>-2.webp   (in mezzo al testo)
-   Finché il file non c'è, al suo posto resta un riquadro grigio.
+   Finché il file non c'è, l'immagine semplicemente non viene mostrata.
    ===================================================================== */
 import fs from 'node:fs';
 import nodePath from 'node:path';
@@ -87,7 +87,7 @@ const imgs = [1, 2].map((n, i) => {
 // --- Testo: id a h2 e h3, indice e divisione a metà ---
 // L'indice mostra ogni <h2> con tutti i suoi <h3>.
 const toId = (s: string) =>
-  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 type TocItem = { id: string; label: string; children: { id: string; label: string }[] };
@@ -182,7 +182,7 @@ const schema: Record<string, unknown>[] = [
   image={imgs[0].exists ? `${SITE}${imgs[0].src}` : undefined}>
   <Navbar />
 
-  <main>
+  <main id="contenuto">
     <div class="post-page">
     <article class="post">
       <nav class="crumbs" aria-label="Percorso">
@@ -190,7 +190,7 @@ const schema: Record<string, unknown>[] = [
       </nav>
 
       <div class="post-body">
-      <!-- Colonna sinistra: autore + indice (fissa su desktop) -->
+      {/* Colonna sinistra: autore + indice (fissa su desktop) */}
       <aside class="toc-col">
         <a class="author-card" href="/chi-sono" rel="author">
           <img src="/img/foto-profilo-alessandro-difa.webp" alt="Alessandro DiFa"
@@ -198,7 +198,7 @@ const schema: Record<string, unknown>[] = [
           <span>
             <span class="author-label">Autore</span>
             <span class="author-name">Alessandro DiFa</span>
-            <span class="author-role">Copywriter</span>
+            <span class="author-role">Web designer e marketing specialist</span>
           </span>
         </a>
 
@@ -228,7 +228,7 @@ const schema: Record<string, unknown>[] = [
       </aside>
 
       <div class="post-main">
-      <!-- 1. Titolo e descrizione -->
+      {/* 1. Titolo e descrizione */}
       <header class="post-head">
         <h1>{h1}</h1>
         <p class="summary">{summary}</p>
@@ -247,20 +247,22 @@ const schema: Record<string, unknown>[] = [
         </div>
       </header>
 
-      <!-- 2. Immagine -->
-      {imgs[0].exists
-        ? <img class="img img-top" src={imgs[0].src} alt={imgs[0].alt} loading="eager" fetchpriority="high" />
-        : <div class="img img-top img-empty" data-file={imgs[0].src}></div>}
+      {/* 2. Immagine */}
+      {imgs[0].exists && (
+        <img class="img img-top" src={imgs[0].src} alt={imgs[0].alt}
+          width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+      )}
 
-      <!-- 3. Testo -->
+      {/* 3. Testo */}
       <div class="content" set:html={parte1} />
 
-      <!-- 4. Immagine -->
-      {imgs[1].exists
-        ? <img class="img" src={imgs[1].src} alt={imgs[1].alt} loading="lazy" />
-        : <div class="img img-empty" data-file={imgs[1].src}></div>}
+      {/* 4. Immagine */}
+      {imgs[1].exists && (
+        <img class="img" src={imgs[1].src} alt={imgs[1].alt}
+          width="1600" height="900" loading="lazy" decoding="async" />
+      )}
 
-      <!-- 5. Testo -->
+      {/* 5. Testo */}
       {parte2 && <div class="content" set:html={parte2} />}
 
       {sources.length > 0 && (
@@ -274,14 +276,14 @@ const schema: Record<string, unknown>[] = [
         </section>
       )}
 
-      <!-- 6. Link al servizio -->
+      {/* 6. Link al servizio */}
       <aside class="service" aria-label="Servizio collegato">
         <p class="label">Il servizio</p>
         <p class="service-name">{service.name}</p>
         <a class="btn" href={service.href}>{service.cta} →</a>
       </aside>
 
-      <!-- 7. FAQ -->
+      {/* 7. FAQ */}
       {faq.length > 0 && (
         <section class="faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Domande frequenti</h2>
@@ -326,7 +328,7 @@ const schema: Record<string, unknown>[] = [
   }
 </script>
 
-<!-- Globale ma tutto sotto .post: vale anche per il testo degli articoli -->
+{/* Globale ma tutto sotto .post: vale anche per il testo degli articoli */}
 <style is:global>
   /* Colori: tutti dal :root di global.css (nessun colore scritto a mano) */
   .post-page { background: var(--bg); }
@@ -372,7 +374,6 @@ const schema: Record<string, unknown>[] = [
     margin: 40px 0;
   }
   .post .img-top { margin: 0 0 32px; }
-  .post .img-empty { background: var(--bg-card-hover); }
 
   /* Riassumi con l'IA */
   .post .ai-summary {
@@ -601,7 +602,7 @@ const schema: Record<string, unknown>[] = [
     left: 50%;
     width: 12px;
     height: 2px;
-    background: var(--accent);
+    background: #fff; /* la card FAQ è scura: l'accento blu scuro non si vedeva (1,18:1) */
     transform: translate(-50%, -50%);
     transition: transform 0.3s ease;
   }

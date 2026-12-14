@@ -24,7 +24,21 @@ export type Crumb = { name: string; path: string };
 export const toPlainText = (html: string) =>
   html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-export const pageUrl = (path: string) => new URL(path, SITE).href;
+/** Percorso "pulito" per gli URL canonici.
+ *  Con build.format 'file' Astro.url.pathname vale "/chi-sono.html" (e "/index.html" in home):
+ *  "/index.html" → "/", "/chi-sono.html" → "/chi-sono", "/blog/" → "/blog" */
+export const cleanPath = (path: string) =>
+  path.replace(/(?:\/index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+
+export const pageUrl = (path: string) => new URL(cleanPath(path), SITE).href;
+
+/** Link WhatsApp con messaggio già scritto (prima era copiato in 5 pagine) */
+export const whatsappLink = (msg: string) =>
+  `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
+
+/** JSON-LD sicuro dentro <script>: "<" diventa \u003c, quindi un testo con
+ *  "</script>" non può chiudere il tag (prevenzione XSS) */
+export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 /** FAQPage: domande e risposte mostrate nella sezione FAQ della pagina */
 export function faqSchema(faq: Faq[], path: string) {

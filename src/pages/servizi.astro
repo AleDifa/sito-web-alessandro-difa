@@ -8,7 +8,7 @@ import { IDS, pageUrl, toPlainText, breadcrumbSchema, termsSchema } from '../lib
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Servizi di web design e marketing ad Ancona | Alessandro DiFa";
-const seoDescription = "Siti web, e-commerce, foto e video, gestione social, Google Maps, analisi di mercato e Power BI per aziende di Ancona e delle Marche.";
+const seoDescription = "Siti web, e-commerce, foto e video, gestione social, Google Maps e Power BI per aziende di Ancona e delle Marche.";
 const path = '/servizi';
 
 /* Elenco dei servizi: alimenta sia le schede visibili sia lo schema.
@@ -159,15 +159,15 @@ const schema = [
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
-  <main>
-    <section class="section" style="padding: 1px; background: #000">
+  <main id="contenuto">
+    <section class="section intro-band">
       <div class="container hero-container">
 
         <div class="shared-liquid-bg">
           <FluidBackground />
         </div>
 
-        <!-- Sfumatura nera in basso: smorza la fine brusca dell'effetto onde -->
+        {/* Sfumatura nera in basso: smorza la fine brusca dell'effetto onde */}
         <div class="fade-bottom"></div>
 
         <header class="page-intro">
@@ -183,9 +183,7 @@ const schema = [
           </p>
         </header>
 
-     <!--   <h2 class="block-title">I servizi</h2> -->
-
-        <!-- Indice in stile libro: porta alla scheda del servizio in questa pagina -->
+        {/* Indice in stile libro: porta alla scheda del servizio in questa pagina */}
         <nav class="toc" aria-labelledby="toc-title">
           <p class="toc-title" id="toc-title">Indice dei Servizi</p>
           <ol>
@@ -202,6 +200,7 @@ const schema = [
           </ol>
         </nav>
 
+        <h2 class="sr-only">I servizi</h2>
         <div class="services-list">
           {services.map((s, i) => (
             <article class="service-row" id={s.id}>
@@ -214,7 +213,7 @@ const schema = [
 
                 <p class="service-desc">{s.desc}</p>
 
-                <h4 class="service-label">Cosa include</h4>
+                <p class="service-label">Cosa include</p>
                 <ul class="service-includes">
                   {s.includes.map((item) => <li>{item}</li>)}
                 </ul>
@@ -231,15 +230,11 @@ const schema = [
       </div>
     </section>
 
-  
-
     <section class="section glossary-section" aria-labelledby="titolo-glossario">
       <div class="container">
         <table class="glossary">
+          <caption class="glossary-title"><h2 id="titolo-glossario">Glossario</h2></caption>
           <thead>
-            <tr>
-              <th colspan="2" class="glossary-title"><h2 id="titolo-glossario">Glossario</h2></th>
-            </tr>
             <tr>
               <th scope="col">Termine</th>
               <th scope="col">Significato</th>
@@ -264,25 +259,28 @@ const schema = [
 </Layout>
 
 <script>
-  // Glossario: le definizioni compaiono mentre scorri (come la risposta sulla GEO in home)
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
-
+  // Glossario: le definizioni compaiono mentre scorri.
+  // IntersectionObserver nativo al posto di GSAP + ScrollTrigger (~110 KB in meno)
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('.glossary td').forEach((dd) => {
-      gsap.fromTo(dd,
-        { opacity: 0, y: 12 },
-        {
-          opacity: 1, y: 0, ease: 'power1.out',
-          scrollTrigger: { trigger: dd, start: 'top 90%', end: 'top 65%', scrub: 1 },
-        });
-    });
+    const cells = document.querySelectorAll<HTMLElement>('.glossary td');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    cells.forEach((td) => { td.classList.add('will-reveal'); io.observe(td); });
   }
 </script>
 
 <style>
   /* ===== Intestazione con sfondo animato ===== */
+  .intro-band {
+    padding: 1px; /* al posto dei 120px di .section */
+    background: #000;
+  }
+
   .hero-container {
     position: relative;
     overflow: hidden;
@@ -309,7 +307,6 @@ const schema = [
 
   /* Il contenuto sta sopra lo sfondo animato */
   .page-intro,
-  .block-title,
   .toc,
   .services-list {
     position: relative;
@@ -332,16 +329,6 @@ const schema = [
     margin-bottom: 12px;
   }
 
-  /* ===== Titoli di sezione ===== */
-  .block-title {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 3vw, 32px);
-    line-height: 1.2;
-    margin: 0 0 20px;
-    color: var(--text);
-    text-align: center;
-  }
-
   /* ===== Indice in stile libro ===== */
   .toc {
     max-width: 760px;
@@ -359,8 +346,7 @@ const schema = [
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text);
-    opacity: 0.6;
+    color: var(--text-muted); /* 4,8:1 (prima testo al 60%: 3,4:1) */
   }
 
   .toc ol {
@@ -394,7 +380,7 @@ const schema = [
 
   .toc a:hover .toc-text,
   .toc a:hover .toc-arrow {
-    color: #60a5fa;
+    color: #2563eb;
   }
 
   /* ===== Schede dei servizi ===== */
@@ -439,7 +425,7 @@ const schema = [
   }
 
   .service-title a:hover {
-    color: #60a5fa;
+    color: #2563eb;
   }
 
   .service-desc,
@@ -478,54 +464,12 @@ const schema = [
     margin-top: 12px;
     font-size: 15px;
     font-weight: 600;
-    color: #60a5fa;
+    color: #2563eb; /* 5,2:1 su bianco (prima #60a5fa, 2,5:1) */
     text-decoration: none;
   }
 
   .service-more:hover {
     text-decoration: underline;
-  }
-
-  /* ===== Come lavoro ===== */
-  .narrow {
-    max-width: 760px;
-  }
-
-  .steps {
-    list-style: none;
-    counter-reset: step;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    padding: 0;
-    margin: 0;
-  }
-
-  .steps li {
-    counter-increment: step;
-    padding: 24px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-
-  .steps h3 {
-    margin: 0 0 8px;
-    font-size: 18px;
-    color: var(--text);
-  }
-
-  .steps h3::before {
-    content: counter(step) ". ";
-    color: #0a66c2; /* blu LinkedIn */
-  }
-
-  .steps p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text);
-    opacity: 0.8;
   }
 
   /* ===== Glossario: tabella bianca su sfondo nero ===== */
@@ -548,7 +492,16 @@ const schema = [
     padding: 20px 24px;
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 0;
   }
+
+  /* Comparsa delle definizioni (classi aggiunte dallo script) */
+  .glossary td.will-reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .glossary td.will-reveal.is-visible { opacity: 1; transform: none; }
 
   .glossary .glossary-title h2 {
     margin: 0;
@@ -559,7 +512,7 @@ const schema = [
   }
 
   /* Riga "Termine | Significato" */
-  .glossary thead tr + tr th {
+  .glossary thead th {
     padding: 14px 24px;
     font-size: 12px;
     font-weight: 700;
@@ -597,18 +550,15 @@ const schema = [
     color: rgba(255, 255, 255, 0.85);
   }
 
-  /* Su mobile: termine sopra, significato sotto */
-  @media (max-width: 640px) {
-    .glossary tbody th { width: 35%; }
-    .glossary tbody th,
-    .glossary td,
-    .glossary thead tr + tr th { padding: 14px 12px; }
-    .glossary tbody th { font-size: 15px; }
-    .glossary td { font-size: 14px; }
-  }
-
   /* ===== Mobile ===== */
   @media (max-width: 640px) {
+    /* Glossario: colonne più strette */
+    .glossary tbody th { width: 35%; font-size: 15px; }
+    .glossary tbody th,
+    .glossary td,
+    .glossary thead th { padding: 14px 12px; }
+    .glossary td { font-size: 14px; }
+
     .hero-container {
       padding-bottom: 120px;
     }
@@ -625,10 +575,6 @@ const schema = [
 
     .service-number {
       font-size: 32px;
-    }
-
-    .steps {
-      grid-template-columns: 1fr;
     }
 
     .toc {

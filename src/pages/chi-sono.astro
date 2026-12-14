@@ -3,24 +3,25 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
-import { faqSchema, type Faq } from '../lib/schema';
+import { SITE, IDS, pageUrl, faqSchema, breadcrumbSchema, type Faq } from '../lib/schema';
 
 const nome = "Alessandro DiFa";
 const citta = "Ancona";
 const linkedin = "https://www.linkedin.com/in/alessandro-difa/";
 
-const siteUrl = Astro.site?.origin ?? "";
-const pageUrl = `${siteUrl}/chi-sono`;
+const path = "/chi-sono";
+const url = pageUrl(path);
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = `Chi sono | ${nome}, Web Designer e SEO ad ${citta}`;
 const seoDescription = `Sono ${nome}, web designer ad ${citta}. Aiuto attività e professionisti delle Marche a farsi trovare su Google, Google Maps e ChatGPT e a ricevere più richieste.`;
 
-const foto = { src: "/img/foto-profilo-alessandro-difa.webp", alt: `${nome}, web designer e consulente SEO ad ${citta}`, w: 600, h: 800 };
+// w e h = dimensioni reali dei file (il CSS decide quanto grandi mostrarle)
+const foto = { src: "/img/foto-profilo-alessandro-difa.webp", alt: `${nome}, web designer e consulente SEO ad ${citta}`, w: 378, h: 491 };
 
 const altreFoto = [
-  { src: "/img/foto-profilo-alessandrodifa-moto.webp", alt: `${nome} in moto a Portonovo`, w: 400, h: 200, pos: "50% 20%" }, // parte dall'alto: si vede la testa
-  { src: "/img/alessandro-difa-foto.webp", alt: `${nome} a Fuerteventura`, w: 600, h: 400, pos: "50% 50%" },
+  { src: "/img/foto-profilo-alessandrodifa-moto.webp", alt: `${nome} in moto a Portonovo`, w: 900, h: 1263, pos: "50% 20%" }, // parte dall'alto: si vede la testa
+  { src: "/img/alessandro-difa-foto.webp", alt: `${nome} a Fuerteventura`, w: 692, h: 444, pos: "50% 50%" },
 ];
 
 const brand = ["Toyota", "Stellantis", "Alpitour", "Ministero dell'Ambiente e della Sicurezza Energetica"];
@@ -56,8 +57,8 @@ const profili = [
 ];
 
 const faq: Faq[] = [
-  { q: "Lavori in tutte le marche?", a: "Si. Lo studio è ad Ancona, ma lavoro con attività di tutte le Marche: Pesaro, Macerata, Fermo, Ascoli e dintorni. Molto si può fare anche a distanza." },
-  { q: "manutenzione e gestione siti", a: "Sì. Si parte guardando cosa funziona e cosa no, poi si decide insieme se conviene sistemarlo." },
+  { q: "Lavori in tutte le Marche?", a: "Sì. Lo studio è ad Ancona, ma lavoro con attività di tutte le Marche: Pesaro, Macerata, Fermo, Ascoli e dintorni. Molto si può fare anche a distanza." },
+  { q: "Ti occupi anche di manutenzione e gestione di siti già esistenti?", a: "Sì. Si parte guardando cosa funziona e cosa no, poi si decide insieme se conviene sistemarlo." },
   { q: "Fai anche le foto in azienda?", a: 'Sì, foto e video della tua attività, dei prodotti e del team. Trovi tutto nel <a href="/servizio-fotografico">servizio fotografico</a>.' },
 ];
 
@@ -66,26 +67,24 @@ const dateModified = "2026-12-11";
 /* SCHEMA / JSON-LD: ProfilePage con la Person "Alessandro DiFa" (stesso @id
    dello schema globale in Layout.astro) + FAQ + breadcrumb.
    Ogni proprietà corrisponde a qualcosa di visibile nella pagina. */
-const PERSON_ID = `${siteUrl}/#alessandro`;
-
 const schema = [
   {
     "@type": "ProfilePage",
-    "@id": `${pageUrl}#pagina`,
-    url: pageUrl,
+    "@id": `${url}#pagina`,
+    url,
     name: seoTitle,
     inLanguage: "it-IT",
     dateModified,
-    isPartOf: { "@id": `${siteUrl}/#website` },
-    mainEntity: { "@id": PERSON_ID },
+    isPartOf: { "@id": IDS.website },
+    mainEntity: { "@id": IDS.person },
   },
   {
     "@type": "Person",
-    "@id": PERSON_ID,
+    "@id": IDS.person,
     name: nome,
-    jobTitle: "Web designer",
+    jobTitle: "Web designer e marketing specialist", // uguale allo schema globale (Layout)
     description: bio,
-    image: `${siteUrl}${foto.src}`,
+    image: `${SITE}${foto.src}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Via Alessandro Orsi 15",
@@ -96,24 +95,18 @@ const schema = [
     knowsAbout: risultati.map((r) => r.cta),
     sameAs: [linkedin, profili[3].href, profili[4].href],
   },
-  faqSchema(faq, "/chi-sono"),
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "Chi sono", item: pageUrl },
-    ],
-  },
+  faqSchema(faq, path),
+  breadcrumbSchema([{ name: "Chi sono", path }]),
 ];
 ---
 
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
-  <main>
+  <main id="contenuto">
     <article class="cs" aria-labelledby="titolo-chi-sono">
 
-      <!-- HERO: etichetta, titolo grande, testo, 2 bottoni | foto -->
+      {/* HERO: etichetta, titolo grande, testo, 2 bottoni | foto */}
       <section class="cs-hero">
         <div class="cs-wrap cs-hero-grid">
           <div>
@@ -133,7 +126,10 @@ const schema = [
         </div>
       </section>
 
-      <!-- IN BREVE: righe tipo scheda -->
+      {/* Da "In breve" in giù: sfondo chiaro, lo stesso della home. Nero solo l'hero. */}
+      <div class="cs-light">
+
+      {/* IN BREVE: righe tipo scheda */}
       <section class="cs-section" id="in-breve" aria-labelledby="titolo-breve">
         <div class="cs-wrap">
           <h2 id="titolo-breve" class="cs-h2">In breve</h2>
@@ -148,10 +144,7 @@ const schema = [
         </div>
       </section>
 
-      <!-- Da qui in giù sfondo bianco, con sfumatura nera dall'alto -->
-      <div class="cs-light">
-
-      <!-- FOTO: moto a Portonovo e Fuerteventura -->
+      {/* FOTO: moto a Portonovo e Fuerteventura */}
       <section class="cs-section" aria-label="Foto di Alessandro DiFa">
         <div class="cs-wrap cs-gallery">
           {altreFoto.map((f) => (
@@ -163,7 +156,7 @@ const schema = [
         </div>
       </section>
 
-      <!-- ESPERIENZA IN GRANDI AZIENDE + bottone LinkedIn -->
+      {/* ESPERIENZA IN GRANDI AZIENDE + bottone LinkedIn */}
       <section class="cs-section" aria-labelledby="titolo-storia">
         <div class="cs-wrap cs-narrow">
           <h2 id="titolo-storia" class="cs-h2">Esperienza in grandi aziende</h2>
@@ -184,7 +177,7 @@ const schema = [
         </div>
       </section>
 
-      <!-- COSA OTTIENI: griglia di card -->
+      {/* COSA OTTIENI: griglia di card */}
       <section class="cs-section" aria-labelledby="titolo-ottieni">
         <div class="cs-wrap">
           <h2 id="titolo-ottieni" class="cs-h2">Cosa posso fare per te</h2>
@@ -203,7 +196,7 @@ const schema = [
         </div>
       </section>
 
-      <!-- DOVE TROVARMI: tabella contatti e profili -->
+      {/* DOVE TROVARMI: tabella contatti e profili */}
       <section class="cs-section" aria-labelledby="titolo-dove">
         <div class="cs-wrap">
           <h2 id="titolo-dove" class="cs-h2">Dove trovarmi</h2>
@@ -221,7 +214,7 @@ const schema = [
         </div>
       </section>
 
-      <!-- FAQ -->
+      {/* FAQ */}
       <section class="cs-section" aria-labelledby="titolo-faq">
         <div class="cs-wrap">
           <h2 id="titolo-faq" class="cs-h2">Domande frequenti</h2>
@@ -260,15 +253,16 @@ const schema = [
   }
   .cs h1, .cs h2, .cs h3 { color: var(--cs-text); }
 
-  /* Parte chiara dopo "In breve": bianco con sfumatura nera dall'alto */
+  /* Parte chiara da "In breve" in giù: stesso sfondo della home (--bg, #F8FAFC),
+     senza sfumatura. Card bianche con un filo di bordo, come nella home. */
   .cs-light {
-    --cs-card: #F1F5F9;
+    --cs-card: #fff;
     --cs-line: rgba(29, 44, 91, 0.12);
     --cs-text: #1D2C5B;
     --cs-dim: #334155;
     --cs-blue-text: #0a66c2;
     color: var(--cs-text);
-    background: linear-gradient(to bottom, #000 0, #fff 340px);
+    background: var(--bg);
   }
   .cs-light > .cs-section:first-child { border-top: 0; }
 
@@ -402,6 +396,7 @@ const schema = [
     padding: 26px 24px;
     background: var(--cs-card);
     border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--cs-line); /* contorno: la card bianca resta visibile sul fondo chiaro */
     border-left: 3px solid transparent;
     transition: border-color 0.2s ease;
   }

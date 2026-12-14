@@ -1,0 +1,123 @@
+---
+/* Pagine legali (privacy policy, cookie policy): solo testo, non indicizzate. */
+import Layout from './Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  h1: string;
+  title: string;        // <title> della pagina
+  description: string;
+  updated: string;      // ultimo aggiornamento, formato AAAA-MM-GG
+}
+
+const { h1, title, description, updated } = Astro.props;
+
+const fmt = new Intl.DateTimeFormat('it-IT', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Rome',
+});
+---
+
+<Layout title={title} description={description} noindex>
+  <Navbar />
+  <main id="contenuto" class="legal-page">
+    <article class="legal">
+      <h1>{h1}</h1>
+      <p class="legal-updated">
+        Ultimo aggiornamento: <time datetime={updated}>{fmt.format(new Date(updated))}</time>
+      </p>
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal-page {
+    padding: calc(var(--nav-h) + 56px) clamp(16px, 5vw, 96px) 96px;
+  }
+
+  .legal {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .legal h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.1;
+  }
+
+  .legal-updated {
+    margin: 0 0 40px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* Il testo arriva dallo slot: servono selettori :global() */
+  .legal :global(h2) {
+    margin: 40px 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+  }
+
+  .legal :global(h3) {
+    margin: 24px 0 8px;
+    font-size: 17px;
+    color: var(--heading);
+  }
+
+  .legal :global(p),
+  .legal :global(ul) {
+    margin: 0 0 16px;
+  }
+
+  .legal :global(ul) { padding-left: 22px; }
+  .legal :global(li) { margin-bottom: 6px; }
+
+  .legal :global(a) {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .legal :global(code) {
+    font-size: 0.9em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--bg-card-hover);
+  }
+
+  /* Tabelle dei cookie: scorrono di lato su schermi stretti */
+  .legal :global(.table-wrap) {
+    overflow-x: auto;
+    margin: 0 0 16px;
+  }
+
+  .legal :global(table) {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  .legal :global(th),
+  .legal :global(td) {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--border);
+  }
+
+  .legal :global(th) {
+    background: var(--bg-card);
+    color: var(--heading);
+  }
+</style>

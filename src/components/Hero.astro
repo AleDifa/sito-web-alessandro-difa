@@ -6,21 +6,16 @@
 
   <div class="container">
     <div class="hero-inner">
-
       <h1 class="hero-title">
-        <span class="title-line">Realizzazione siti web Ancona</span>
+        <span class="title-line">Realizzazione siti web Ancona</span>{' '}
         <span class="title-line title-line--small">ed in tutte le Marche</span>
       </h1>
- 
-
     </div>
   </div>
 
 </section>
 
-
 <style>
-
   .hero {
     position: relative;
     min-height: 90vh;
@@ -29,49 +24,31 @@
     overflow: hidden;
     pointer-events: none;
   }
-  .hero .container {
+
+  .container {
+    position: relative;
+    z-index: 2;
     pointer-events: none;
   }
+
   .hero-inner {
+    max-width: 720px;
     pointer-events: auto;
   }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  /* subtle grain for texture, keeps the black from looking flat/digital */
-  .hero-grain {
-    position: absolute;
-    inset: 0;
-    opacity: 0.04;
-  }
-
 
   .hero-badge {
     position: absolute;
     right: 90px;
     z-index: 20;
-    font-family: var(--font-display, inherit);
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: 20px;
     letter-spacing: 0.02em;
-    color: var(--accent, #3b82f6);
-  }
-
-  .container {
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-inner {
-    max-width: 720px;
+    color: #6b8cff; /* 6,4:1 sullo sfondo nero (prima 2,4:1) */
   }
 
   .hero-title {
-    font-family: var(--font-display, sans-serif);
+    font-family: var(--font-display);
     font-weight: 800;
     text-transform: uppercase;
     font-size: clamp(26px, 4vw, 46px);
@@ -81,38 +58,19 @@
     margin: 0 0 28px;
   }
 
- .title-line { display: block; }
- /* Seconda riga un po' più piccola della prima */
- .title-line--small { font-size: 0.75em; margin-top: 0.15em; }
+  .title-line { display: block; }
+  /* Seconda riga un po' più piccola della prima */
+  .title-line--small { font-size: 0.75em; margin-top: 0.15em; }
 
- .accent-word:not(:last-child)::after {
-  content: " ";
-}
-
-
-@media (max-width: 640px) {
-  .hero-badge {
-    right: 28px;
-    bottom: 24px;    
-    font-size: 14px;
+  @media (max-width: 640px) {
+    .hero-badge {
+      right: 28px;
+      bottom: 24px;
+      font-size: 14px;
+    }
+    .hero-title {
+      font-size: clamp(30px, 8vw, 46px);
+      line-height: 1.1;
+    }
   }
-  .hero-title {
-    font-size: clamp(30px,8vw, 46px);
-    line-height: 1.1;
-  }
- .hero-title-accent {
-    font-size: clamp(23px, 7vw, 38px);
-    line-height: 1.15;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
-  .accent-word {
-    display: block;
-  }
-  .accent-word:not(:last-child)::after {
-    content: none; 
-  }
-}
 </style>

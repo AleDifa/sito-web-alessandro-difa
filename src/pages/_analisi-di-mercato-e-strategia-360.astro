@@ -92,7 +92,7 @@ const schema = [
 <main>
 
   <section class="hero section section--tight-bottom">
-    <div class="container">
+    <div class="am-container">
       <div class="hero-inner">
         <h1 class="hero-title">
           <span class="title-line">Consulenza marketing e analisi di mercato</span>
@@ -110,7 +110,7 @@ const schema = [
   </section>
 
   <section class="section section--tight-top" aria-labelledby="offerte-title">
-    <div class="container container--wide">
+    <div class="am-container am-container--wide">
       <h2 id="offerte-title" class="block-title">Come posso aiutarti</h2>
 
       <div class="offers-grid">
@@ -133,7 +133,7 @@ const schema = [
   </section>
 
   <section class="section section--tight-top" aria-labelledby="programma-title">
-    <div class="container container--wide">
+    <div class="am-container am-container--wide">
       <h2 id="programma-title" class="block-title">Il programma: 10 moduli per una strategia completa</h2>
 
       <div class="modules-grid">
@@ -151,7 +151,7 @@ const schema = [
   </section>
 
   <section class="section section--tight-top" aria-labelledby="processo-title">
-    <div class="container">
+    <div class="am-container">
       <h2 id="processo-title" class="block-title">Come funziona</h2>
 
       <ol class="steps">
@@ -169,7 +169,7 @@ const schema = [
   </section>
 
   <section class="section section--tight-top" aria-labelledby="faq-title">
-    <div class="container">
+    <div class="am-container">
       <h2 id="faq-title" class="block-title">Domande frequenti</h2>
 
       <div class="faq-list">
@@ -183,7 +183,7 @@ const schema = [
     </div>
   </section>
 
-  <!-- Articolo collegato (MARKUP SEMANTICO: <aside>) -->
+  {/* Articolo collegato (MARKUP SEMANTICO: <aside>) */}
   <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
   <div class="cta-wrap">
@@ -210,8 +210,8 @@ const schema = [
     background: var(--bg);
   }
 
-  .container { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  .container--wide { max-width: 1180px; }
+  .am-container { position: relative; z-index: 2; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .am-container--wide { max-width: 1180px; }
 
   .section { padding: 96px 0; }
   .section--tight-bottom { padding-bottom: 56px; }
@@ -245,7 +245,7 @@ const schema = [
 
   .hero-tagline {
     margin: 0 0 16px;
-    font-family: var(--font-serif, Georgia, 'Times New Roman', serif);
+    font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
     font-size: clamp(19px, 2.4vw, 26px);

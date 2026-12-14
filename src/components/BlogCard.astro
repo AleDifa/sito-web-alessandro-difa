@@ -80,8 +80,10 @@ const fmt = new Intl.DateTimeFormat('it-IT', {
   .news-title a:focus-visible {
     color: #0a66c2; /* blu LinkedIn */
   }
+  /* Focus da tastiera: il bordo va sul ::after, che copre già tutta la card
+     (funziona anche nei browser senza :has()) */
   .news-title a:focus-visible { outline: none; }
-  .news:has(a:focus-visible) {
+  .news-title a:focus-visible::after {
     outline: 2px solid var(--blue, #3b82f6);
     outline-offset: 6px;
     border-radius: 6px;

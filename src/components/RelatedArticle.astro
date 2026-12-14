@@ -71,10 +71,13 @@ const { href, title, desc, label = 'Approfondisci sul blog', more = "Leggi l'art
     position: absolute;
     inset: 0;
   }
+  /* Focus da tastiera: il bordo va sul ::after, che copre già tutto il riquadro
+     (funziona anche nei browser senza :has()) */
   .related-title a:focus-visible { outline: none; }
-  .related-inner:has(a:focus-visible) {
+  .related-title a:focus-visible::after {
     outline: 2px solid #3b82f6;
     outline-offset: 4px;
+    border-radius: var(--radius, 14px);
   }
   .related-desc {
     margin: 0 0 12px;

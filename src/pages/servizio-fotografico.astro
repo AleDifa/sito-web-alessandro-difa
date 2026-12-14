@@ -3,8 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
-
-import '../styles/global.css';
 import ServiceFaq from '../components/ServiceFaq.astro';
 import RelatedArticle from '../components/RelatedArticle.astro';
 import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
@@ -95,9 +93,9 @@ const schema = [
   <Navbar />
 
 
-  <main>
+  <main id="contenuto">
 
-    <!-- Scritta decorativa: scorre lungo un percorso attorno ai cerchi (script in fondo) -->
+    {/* Scritta decorativa: scorre lungo un percorso attorno ai cerchi (script in fondo) */}
     <div class="ciak" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg">
         <path id="ciak-fwd" fill="none" />
@@ -107,7 +105,7 @@ const schema = [
       </svg>
     </div>
 
-    <!-- ============ HERO ============ -->
+    {/* ============ HERO ============ */}
     <section class="hero section section--tight-bottom">
 
       <div class="hero-bg" aria-hidden="true">
@@ -116,7 +114,7 @@ const schema = [
       </div>
 
 
-      <div class="container">
+      <div class="sf-container">
         <div class="hero-inner">
 
           <h1 class="hero-title">
@@ -133,9 +131,9 @@ const schema = [
 
     </section>
 
-    <!-- ============ COSA FOTOGRAFO (cerchi) ============ -->
+    {/* ============ COSA FOTOGRAFO (cerchi) ============ */}
     <section class="section shoots-section" aria-labelledby="shoots-title">
-      <div class="container">
+      <div class="sf-container">
         <div class="section-head">
           <h2 class="shoots-heading" id="shoots-title">Fotografo di prodotti e servizi: mi sposto io nella tua sede per realizzare foto e video</h2>
         </div>
@@ -153,7 +151,7 @@ const schema = [
       </div>
     </section>
 
-    <!-- MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> -->
+    {/* MARKUP SEMANTICO: FAQ in <section>/<details>, articolo collegato in <aside> */}
     <ServiceFaq faq={faq} />
     <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 
@@ -364,11 +362,14 @@ const schema = [
     --bg: #121212;
     --ink: #f5f3ee;
     --ink-dim: rgba(245, 243, 238, 0.62);
-    --accent: var(--accent, #3b82f6);
+    /* --accent arriva dal tema scuro (#378fe9): "--accent: var(--accent, …)" era un ciclo
+       che rendeva la variabile non valida in tutto <main> */
     background: var(--bg);
     position: relative; /* riferimento per la scritta "Ciak, si gira!" */
   }
-  .container {
+  /* Contenitore più stretto di .container (global.css): nome proprio, così non lo ridefinisce */
+  .sf-container {
+    width: 100%;
     max-width: 1040px;
     margin: 0 auto;
     padding: 0 24px;
@@ -463,7 +464,7 @@ const schema = [
   .ciak {
     position: absolute;
     inset: 0;
-    z-index: 1; /* sopra lo sfondo, sotto i contenuti (.container ha z-index 2) */
+    z-index: 1; /* sopra lo sfondo, sotto i contenuti (.sf-container ha z-index 2) */
     overflow: hidden;
     pointer-events: none;
     user-select: none;

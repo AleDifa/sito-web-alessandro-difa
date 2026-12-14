@@ -33,11 +33,9 @@ const services = [
 <section class="section" id="servizi">
   <div class="container">
 
-    <div class="text-center" style="margin-bottom: 16px;">
-      <h2 class="section-title">Cosa ottieni per la tua attività</h2>
-    </div>
+    <h2 class="section-title text-center">Cosa ottieni per la tua attività</h2>
 
-    <p class="section-subtitle text-center" style="color: #fff; font-weight: 700;">
+    <p class="section-subtitle text-center">
       Più visibilità, più credibilità e più clienti: online, su Google Maps e sui social.
     </p>
 
@@ -55,18 +53,14 @@ const services = [
       ))}
     </ul>
 
-    <a
-      href="/servizi"
-      class="mio-bottone"
-      onclick="typeof gtag === 'function' && gtag('event', 'click_bottone_servizi');"
-    >
+    <a href="/servizi" class="btn-servizi" data-ga-event="click_bottone_servizi">
       Scopri tutti i servizi nel dettaglio
     </a>
 
   </div>
 </section>
 
-<!-- Striscia di chiusura -->
+{/* Striscia di chiusura */}
 <div class="texture-finale" aria-hidden="true"></div>
 
 <style>
@@ -76,29 +70,40 @@ const services = [
     overflow: hidden;
     display: flex;
     align-items: center;
-    background: url("/img/deserto.webp") center / 100% 100% no-repeat;
+    /* cover: riempie senza deformare (100% 100% stirava la foto verticale) */
+    background: url("/img/deserto.webp") center / cover no-repeat;
   }
 
   .section > .container {
     width: 100%;
   }
 
-  .section-title { color: #fff; }
+  .section-title { color: #fff; margin-bottom: 16px; }
 
   .section-subtitle {
     margin-bottom: 40px;
+    color: #fff;
+    font-weight: 700;
   }
 
-  /* ── Texture finale ── */
+  /* ── Texture finale ──
+     L'SVG è bianco: ha bisogno del suo fondo scuro, altrimenti sparisce
+     sullo sfondo chiaro della pagina (#F8FAFC). Il disegno resta al 60%
+     su un ::before, così l'opacità non schiarisce anche il fondo. */
   .texture-finale {
+    position: relative;
     width: 100%;
     height: 21px;
-    background-image: url("/img/texture-egitto.svg");
-    background-repeat: repeat-x;
-    background-position: center;
-    background-size: auto 100%;
-    opacity: 0.6;
+    background: #0C0D10;
     pointer-events: none;
+  }
+
+  .texture-finale::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/img/texture-egitto.svg") center / auto 100% repeat-x;
+    opacity: 0.6;
   }
 
   /* ── Lista servizi ── */
@@ -154,7 +159,7 @@ const services = [
   }
 
   .service-row:hover .service-link {
-    color: #60a5fa;
+    color: #2563eb; /* 5,2:1 su bianco (prima #60a5fa, 2,5:1) */
   }
 
   /* Rende cliccabile l'intera riga */
@@ -173,7 +178,7 @@ const services = [
   }
 
   /* ── Bottone ── */
-  .mio-bottone {
+  .btn-servizi {
     display: block;
     width: fit-content;
     margin: 48px auto 0;
@@ -188,7 +193,7 @@ const services = [
     transition: filter 0.2s ease, transform 0.2s ease;
   }
 
-  .mio-bottone:hover {
+  .btn-servizi:hover {
     filter: brightness(1.08);
     transform: translateY(-1px);
   }

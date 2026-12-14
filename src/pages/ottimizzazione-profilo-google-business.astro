@@ -4,15 +4,14 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PacchettiServizio, { type Package } from '../components/PacchettiServizio.astro';
 import RelatedArticle from '../components/RelatedArticle.astro';
-import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, whatsappLink as whatsapp, type Faq, type Term } from '../lib/schema';
+import { chatDiretta } from '../lib/servizi';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Aggiungere la tua attività su Google Maps";
 const seoDescription = "Aggiungo la tua attività su Google Maps e curo la scheda Google Business Profile: area servita, foto, coerenza con il sito e post. Inserimento da 50€.";
 const path = '/ottimizzazione-profilo-google-business';
 
-// Apre la chat WhatsApp con il messaggio già scritto
-const whatsapp = (msg: string) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
 // Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
 const article = {
@@ -49,7 +48,7 @@ const included = [
   { title: 'Dati coerenti ovunque', text: 'Google Maps, Google My Business e sito web dicono le stesse cose' },
   { title: 'Recensioni', text: 'come chiederle ai clienti soddisfatti e come rispondere, anche a quelle negative' },
   { title: 'Scheda tua', text: 'il profilo resta intestato a te e lo gestisci quando vuoi' },
-  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+  chatDiretta,
 ];
 
 // FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
@@ -112,9 +111,13 @@ const schema = [
   faqs={faq}
   faqBg="/img/sfondo-ametista.webp"
 />
-<!-- Sfondo nero pieno, come la sezione FAQ sopra -->
-<div style="background: #000;">
+{/* Sfondo nero pieno, come la sezione FAQ sopra */}
+<div class="related-band">
   <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 </div>
 <Footer />
 </Layout>
+
+<style>
+  .related-band { background: #000; }
+</style>

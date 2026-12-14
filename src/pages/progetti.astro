@@ -1,9 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro'; 
-import Footer from '../components/Footer.astro'; 
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
-
+import { SITE, IDS, pageUrl, toPlainText, breadcrumbSchema } from '../lib/schema';
 
 const projects = [
   {
@@ -20,7 +20,7 @@ const projects = [
 
     Configurazione di un sistema di <strong>backup</strong> per mettere al sicuro il sito, il catalogo prodotti e gli ordini.`,
     image: '/img/n1-sex-shop-sito-web.webp',
-    link: 'TODO-URL-SITO' // TODO: inserire l'indirizzo del sito
+    link: '' // TODO: inserire l'indirizzo del sito; finché è vuoto la card non è cliccabile
   },
   {
     title: 'Aurora per le Marche',
@@ -39,12 +39,8 @@ const seoDescription = "Siti web, strategie di visibilità su Google e IA e camp
 // Testo introduttivo visibile (usato anche come description dello schema)
 const intro = "Alcuni dei siti web e dei progetti di marketing che ho realizzato. Clicca su un progetto per visitare il sito.";
 
-const SITE = Astro.site?.origin ?? "https://alessandrodifa.com";
-const pageUrl = `${SITE}/progetti`;
-const PERSON_ID = `${SITE}/#alessandro`;
-
-// La descrizione dei progetti contiene HTML (<strong>): nello schema va solo testo
-const toPlainText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const path = "/progetti";
+const url = pageUrl(path);
 
 /* =====================================================================
    SCHEMA / JSON-LD (dati invisibili per Google e le IA)
@@ -62,18 +58,18 @@ const toPlainText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/
 const schema = [
   {
     "@type": "CollectionPage",
-    "@id": `${pageUrl}#pagina`,
-    url: pageUrl,
+    "@id": `${url}#pagina`,
+    url,
     name: seoTitle,
     description: intro,
     inLanguage: "it-IT",
-    isPartOf: { "@id": `${SITE}/#website` },
-    about: { "@id": PERSON_ID },
-    mainEntity: { "@id": `${pageUrl}#progetti` },
+    isPartOf: { "@id": IDS.website },
+    about: { "@id": IDS.person },
+    mainEntity: { "@id": `${url}#progetti` },
   },
   {
     "@type": "ItemList",
-    "@id": `${pageUrl}#progetti`,
+    "@id": `${url}#progetti`,
     name: "Progetti realizzati da Alessandro DiFa",
     numberOfItems: projects.length,
     itemListElement: projects.map((p, i) => ({
@@ -82,64 +78,64 @@ const schema = [
       item: {
         "@type": "WebSite",
         name: p.title,
-        url: p.link,
+        ...(p.link && { url: p.link }),
+        // La descrizione contiene HTML (<strong>): nello schema va solo testo
         description: toPlainText(p.description),
         image: `${SITE}${p.image}`,
-        creator: { "@id": PERSON_ID },
+        creator: { "@id": IDS.person },
       },
     })),
   },
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-      { "@type": "ListItem", position: 2, name: "Progetti", item: pageUrl },
-    ],
-  },
+  breadcrumbSchema([{ name: "Progetti", path }]),
 ];
 ---
 <Layout title={seoTitle} description={seoDescription} schema={schema}>
   <Navbar />
 
-  <!-- =====================================================================
+  {/* =====================================================================
        MARKUP SEMANTICO (HTML)
        ---------------------------------------------------------------------
        <main> contenuto principale · <h1> unico, titolo della pagina ·
        <ul>/<li> l'elenco dei progetti · <article> ogni progetto, che ha
        senso anche da solo · <h2> il nome del progetto · alt descrittivo
        sugli screenshot. Lo schema JSON-LD in alto conferma questi contenuti.
-       ===================================================================== -->
-  <main>
+       ===================================================================== */}
+  <main id="contenuto">
     <section class="section" id="Progetti" aria-labelledby="titolo-progetti">
       <div class="container">
-        <!-- Intestazione: <h1> + intro (Schema: CollectionPage.name / description) -->
+        {/* Intestazione: <h1> + intro (Schema: CollectionPage.name / description) */}
         <header class="text-center projects-head">
           <h1 class="section-title" id="titolo-progetti">Portfolio: siti web e progetti realizzati</h1>
           <p class="projects-intro">{intro}</p>
         </header>
 
-        <!-- Elenco progetti: <ul> + <article> (Schema: ItemList → WebSite) -->
+        {/* Elenco progetti: <ul> + <article> (Schema: ItemList → WebSite) */}
         <ul class="projects-grid">
-          {projects.map((project) => (
-            <li>
-              <article class="project-item">
-                <a href={project.link} class="project-card" target="_blank" rel="noopener noreferrer">
-                  <div class="image-wrapper">
-                    <img src={project.image} alt={`Homepage del sito web di ${project.title}`} loading="lazy" decoding="async" />
-                  </div>
-                  <div class="project-info">
-                    <h2 class="project-title">{project.title}</h2>
-                    <p class="project-description" set:html={project.description} />
-                  </div>
-                </a>
-              </article>
-            </li>
-          ))}
+          {projects.map((project) => {
+            // Senza indirizzo la card non è un link (niente href vuoti o finti)
+            const Card = project.link ? 'a' : 'div';
+            return (
+              <li>
+                <article class="project-item">
+                  <Card class="project-card"
+                    {...(project.link && { href: project.link, target: '_blank', rel: 'noopener noreferrer' })}>
+                    <div class="image-wrapper">
+                      <img src={project.image} alt={`Homepage del sito web di ${project.title}`} loading="lazy" decoding="async" />
+                    </div>
+                    <div class="project-info">
+                      <h2 class="project-title">{project.title}</h2>
+                      <p class="project-description" set:html={project.description} />
+                    </div>
+                  </Card>
+                </article>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
 
-    <!-- Contatti: la <section> dentro Contact ha già id="contatti" (link "Contatti" della navbar) -->
+    {/* Contatti: la <section> dentro Contact ha già id="contatti" (link "Contatti" della navbar) */}
     <Contact />
   </main>
 
@@ -147,30 +143,6 @@ const schema = [
 </Layout>
 
 <style>
-  .section {
-    color: #ffffff;
-  }
-
-  .project-title {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.25;
-    margin: 0;
-  }
-
-  .project-description {
-    font-size: 15px;
-    color: var(--text);
-    opacity: 0.75;
-    line-height: 1.65;
-    max-width: 720px;
-    margin: 0;
-    white-space: pre-line;
-  }
-
-
   /* Intestazione */
   .projects-head { margin-bottom: 40px; }
   .projects-head .section-title { margin-bottom: 16px; }
@@ -208,7 +180,7 @@ const schema = [
     display: flex;
     flex-direction: column;
     text-decoration: none;
-    color: inherit;
+    color: #ffffff;
     border-radius: 18px;
     overflow: hidden;
     background-color: #142032;
@@ -223,7 +195,7 @@ const schema = [
   }
 
   /* --- EFFETTO HOVER SCROLL DELL'IMMAGINE --- */
-.image-wrapper {
+  .image-wrapper {
     width: 100%;
     height: 480px;
     overflow: hidden;
@@ -233,7 +205,6 @@ const schema = [
 
   .image-wrapper img {
     width: 100%; /* Se togli questo o lo cambi con la larghezza reale, l'immagine non si rimpicciolisce */
-    width: 100%; 
     height: auto;
     position: absolute;
     top: 0;
@@ -275,26 +246,24 @@ const schema = [
   }
 
   .project-title {
+    margin: 0;
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 600;
-    margin: 0;
+    line-height: 1.25;
     color: #ffffff;
   }
 
   .project-description {
-    font-size: 0.9rem;
-    color: #9ca3af;
+    max-width: 720px;
     margin: 0;
+    font-size: 0.9rem;
     line-height: 1.4;
+    color: #9ca3af; /* 6,4:1 sul fondo della card (prima era anche al 75%: 4,2:1) */
+    white-space: pre-line;
   }
 
-  /* Responsive per Tablet e Mobile */
-  @media (max-width: 1024px) {
-    .projects-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
+  /* Mobile: una colonna */
   @media (max-width: 640px) {
     .projects-grid {
       grid-template-columns: 1fr;

@@ -28,18 +28,7 @@ interface Props {
 const { packages, defaultPkg, label = 'Scegli il pacchetto', group = 'pacchetto' } = Astro.props;
 const multi = packages.length > 1;
 const selected = defaultPkg ?? packages[0].id;
-
-// Mostra solo il pannello del pacchetto selezionato (CSS puro, senza JS)
-const panelRules = multi
-  ? '<style>' +
-    packages.map((p) => `.plan:has(#pkg-${p.id}:checked) [data-pkg="${p.id}"]`).join(',') +
-    ' { display: block; animation: pkg-fade-in 0.3s ease; }' +
-    ' @keyframes pkg-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }' +
-    '</style>'
-  : '';
 ---
-
-<Fragment set:html={panelRules} />
 
 <div class="plan">
   {multi && (
@@ -107,7 +96,8 @@ const panelRules = multi
 <script>
   // Se arrivi con un'ancora (es. #negozio-online) seleziona quel pacchetto
   const pick = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; } // es. "#%E0%A4%A"
     const radio = id && document.getElementById(`pkg-${id}`);
     if (radio instanceof HTMLInputElement) radio.checked = true;
   };
@@ -157,7 +147,6 @@ const panelRules = multi
   .seg {
     display: grid;
     grid-auto-flow: column;
-  /*   grid-auto-columns: minmax(0, 1fr); le pillole si stringono invece di allargare il riquadro */
     gap: 6px;
     padding: 6px;
     background: var(--track-bg);
@@ -203,7 +192,7 @@ const panelRules = multi
     padding: 2px 7px;
     border-radius: 999px;
     background: var(--brand);
-    color: #06101f;
+    color: #fff; /* era #06101f su #0a66c2: 3,35:1 */
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -211,10 +200,26 @@ const panelRules = multi
   }
   .seg-input:checked + .seg-btn .seg-badge { background: #fff; color: var(--brand-strong); }
 
-  /* Pannelli: si vede solo quello selezionato */
-  /* Le regole che mostrano il pannello scelto sono generate sopra (panelRules) */
+  /* Pannelli: si vede solo quello selezionato (CSS puro, senza JS).
+     La radio N mostra il pannello N. Con un 5° pacchetto aggiungi la riga 5. */
   .panel { display: none; scroll-margin-top: 120px; }
   .panel--only { display: block; }
+  .plan:has(.seg-input:nth-of-type(1):checked) .panel:nth-of-type(1),
+  .plan:has(.seg-input:nth-of-type(2):checked) .panel:nth-of-type(2),
+  .plan:has(.seg-input:nth-of-type(3):checked) .panel:nth-of-type(3),
+  .plan:has(.seg-input:nth-of-type(4):checked) .panel:nth-of-type(4) {
+    display: block;
+    animation: pkg-fade-in 0.3s ease;
+  }
+  @keyframes pkg-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* Browser senza :has() (Firefox < 121, Safari < 15.4): mostra tutti i pacchetti */
+  @supports not selector(:has(*)) {
+    .panel { display: block; margin-top: 32px; }
+    .seg-group { display: none; }
+  }
 
   .panel-kicker {
     margin: 0 0 8px;

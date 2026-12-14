@@ -14,7 +14,7 @@ import Sitiweb from '../components/Sitiweb.astro';
 
 <Layout>
   <Navbar />
-  <main>
+  <main id="contenuto">
 
     <div class="hero-intro-wrapper">
       <div class="shared-liquid-bg">
@@ -79,43 +79,3 @@ import Sitiweb from '../components/Sitiweb.astro';
   }
 </style>
 
-<style is:global>
-  /* Smooth scroll reveal for elements entering viewport */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.service-card, .step-card, .gb-card, .why-item, .stat').forEach(el => {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-
-  const nav = document.querySelector('.nav-wrapper') as HTMLElement;
-  if (nav) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
-        nav.style.background = 'rgba(10,10,10,0.95)';
-      } else {
-        nav.style.background = 'rgba(10,10,10,0.8)';
-      }
-    });
-  }
-</script>

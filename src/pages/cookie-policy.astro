@@ -1,0 +1,75 @@
+---
+/* BOZZA da far verificare a chi si occupa di privacy prima della pubblicazione.
+   Deve restare allineata a CookieBanner.astro (chiave cookie-consent-v1, ID di Google Analytics). */
+import LegalLayout from '../layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+  h1="Cookie policy"
+  title="Cookie policy | Alessandro DiFa"
+  description="Quali cookie usa alessandrodifa.com, a cosa servono e come cambiare la tua scelta."
+  updated="2026-12-14"
+>
+  <p>
+    Questa pagina spiega quali cookie e strumenti simili usa alessandrodifa.com e come puoi
+    cambiare la tua scelta. Per tutto il resto leggi la <a href="/privacy-policy">privacy policy</a>.
+  </p>
+
+  <h2>Strumenti tecnici, sempre attivi</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">A cosa serve</th><th scope="col">Durata</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>cookie-consent-v1</code></td>
+          <td>memoria del browser (localStorage)</td>
+          <td>ricorda se hai accettato o rifiutato le statistiche</td>
+          <td>finché non cambi scelta o non cancelli i dati del browser</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Non richiede consenso: serve proprio a rispettare la tua scelta.</p>
+
+  <h2>Statistiche, solo con il tuo consenso</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Nome</th><th scope="col">Fornitore</th><th scope="col">A cosa serve</th><th scope="col">Durata</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>_ga</code></td>
+          <td>Google Analytics 4 (Google Ireland Ltd.)</td>
+          <td>distingue i visitatori in forma pseudonima, per contare le visite</td>
+          <td>2 anni</td>
+        </tr>
+        <tr>
+          <td><code>_ga_BB91F3XBC6</code></td>
+          <td>Google Analytics 4 (Google Ireland Ltd.)</td>
+          <td>conserva lo stato della visita</td>
+          <td>2 anni</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Finché non premi «Accetta», Google Analytics non viene caricato e questi cookie non vengono
+    scritti. Se poi revochi il consenso, il sito li cancella.
+    Come Google tratta i dati: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">informativa di Google</a>.
+  </p>
+
+  <h2>Niente pubblicità né profilazione</h2>
+  <p>
+    Il sito non usa cookie pubblicitari o di profilazione. Font, immagini e video sono serviti
+    direttamente da alessandrodifa.com, senza richieste a servizi esterni.
+  </p>
+
+  <h2>Come cambiare la scelta</h2>
+  <p>
+    In qualsiasi momento dal link «Preferenze cookie» in fondo a ogni pagina, oppure cancellando
+    cookie e dati del sito dalle impostazioni del browser.
+  </p>
+</LegalLayout>

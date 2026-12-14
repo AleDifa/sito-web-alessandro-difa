@@ -1,0 +1,319 @@
+---
+/* Testo che si "accende" lettera per lettera mentre si scorre (GSAP + ScrollTrigger).
+   Componente Astro senza React: stesso markup e stessa animazione della vecchia
+   ScrollReveal.jsx, ma senza scaricare React (~60 KB gzip in meno sulla home). */
+
+interface Line {
+  text: string;
+  tag?: string;         // tag HTML della riga (default div, es. "h2")
+  italic?: boolean;
+  bold?: boolean;
+  nowrap?: boolean;     // la riga non va mai a capo (il font si riduce se serve)
+  gapBefore?: boolean;  // stacco visivo prima della riga
+  leaf?: boolean;       // dopo il testo compare la grafica leafSrc
+  leafStart?: boolean;  // da questa riga la grafica si gira e mostra leafBackSrc
+  color?: string;       // colore delle lettere della riga
+  wordStyles?: Record<string, string>; // { "1:1": "white big" } -> word--white word--big
+  icons?: Record<string, string>;      // { "ChatGpt": "/img/icons/chatgpt.svg" }
+}
+
+interface Props {
+  lines: (string | Line)[];
+  leafSrc?: string;
+  leafAlt?: string;
+  leafBackSrc?: string;
+}
+
+const { lines = [], leafSrc = '', leafAlt = '', leafBackSrc = '' } = Astro.props;
+
+const rows = lines.map((raw) => {
+  const line: Line = typeof raw === 'string' ? { text: raw } : raw;
+
+  const words = line.text.split(' ').map((wordText) => {
+    // L'icona va subito dopo la parola, prima della punteggiatura finale
+    const [, core, punct] = wordText.match(/^(.*?)([,.;:!?)]*)$/) ?? ['', wordText, ''];
+    const icon = line.icons?.[core.replace(/^\(/, '')];
+    const style = line.wordStyles?.[core];
+    return {
+      className: ['word', ...(style ? style.split(' ').map((s) => `word--${s}`) : [])].join(' '),
+      chars: [...(icon ? core : wordText)],
+      icon,
+      punct: icon ? [...punct] : [],
+    };
+  });
+
+  return {
+    Tag: line.tag ?? 'div',
+    className: [
+      'line',
+      line.italic && 'line--italic',
+      line.bold && 'line--bold',
+      line.nowrap && 'line--nowrap',
+      line.gapBefore && 'line--gap',
+      line.leafStart && 'line--leaf-start',
+    ].filter(Boolean).join(' '),
+    style: line.color ? `--char-color: ${line.color}` : undefined,
+    text: line.text,
+    words,
+    hasLeaf: Boolean(line.leaf && leafSrc),
+  };
+});
+---
+
+<div class="textRevealWrapper" data-scroll-reveal>
+  <div class="text">
+    {rows.map(({ Tag, className, style, text, words, hasLeaf }) => (
+      <Tag class={className} style={style}>
+        {/* Gli screen reader leggono la frase intera, non lettera per lettera */}
+        <span class="sr-only">{text}</span>
+        <span aria-hidden="true">
+          {words.map((word, i) => (
+            <>
+              {i > 0 && ' '}
+              <span class={word.className}>
+                {word.chars.map((c) => <span class="char">{c}</span>)}
+                {word.icon && (
+                  <span class="char char-icon" aria-hidden="true" style={`--icon: url("${word.icon}")`}></span>
+                )}
+                {word.punct.map((c) => <span class="char">{c}</span>)}
+              </span>
+            </>
+          ))}
+        </span>
+        {hasLeaf && (
+          <>
+            {' '}
+            <span class="reveal-leaf">
+              {leafAlt && <span class="sr-only">{leafAlt}</span>}
+              <span class="reveal-leaf__card">
+                <img class="reveal-leaf__face" src={leafSrc} alt="" aria-hidden="true" />
+                {leafBackSrc && (
+                  <img class="reveal-leaf__face reveal-leaf__face--back" src={leafBackSrc} alt="" aria-hidden="true" />
+                )}
+              </span>
+            </span>
+          </>
+        )}
+      </Tag>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const STAGGER = 0.1;  // ritardo tra una lettera e la successiva
+  const CHAR_DUR = 0.5; // durata dell'accensione di ogni lettera
+
+  // Riduce il font finché il testo entra tutto sotto la navbar
+  // e le righe "nowrap" stanno nella larghezza dello schermo
+  function fitText(wrapper: HTMLElement) {
+    const text = wrapper.querySelector<HTMLElement>('.text');
+    if (!text) return;
+    const nowrapLines = [...wrapper.querySelectorAll<HTMLElement>('.line--nowrap')];
+    text.style.fontSize = '';
+    const cs = getComputedStyle(wrapper);
+    const maxH = wrapper.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const overflows = () =>
+      text.offsetHeight > maxH || nowrapLines.some((l) => l.scrollWidth > l.clientWidth);
+
+    let size = parseFloat(getComputedStyle(text).fontSize);
+    while (size > 12 && overflows()) {
+      size -= 0.5;
+      text.style.fontSize = `${size}px`;
+    }
+  }
+
+  function setup(wrapper: HTMLElement) {
+    const fit = () => fitText(wrapper);
+    fit();
+    document.fonts?.ready.then(fit);
+
+    // Movimento ridotto: niente pin né scrub, il testo resta già acceso (vedi CSS)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      wrapper.classList.add('is-static');
+      window.addEventListener('resize', fit);
+      return;
+    }
+
+    ScrollTrigger.addEventListener('refresh', fit);
+
+    const isMobile = window.matchMedia('(max-width: 600px)').matches;
+    const chars = [...wrapper.querySelectorAll<HTMLElement>('.char')];
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: wrapper,
+        start: 'top top',
+        end: isMobile ? '+=320%' : '+=220%',
+        scrub: isMobile ? 0.8 : 1.5,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    tl.fromTo(chars, { opacity: 0.15 }, { opacity: 1, duration: CHAR_DUR, ease: 'none', stagger: STAGGER });
+
+    // Grafica dentro il testo: si accende insieme alla sua riga
+    const leaf = wrapper.querySelector<HTMLElement>('.reveal-leaf');
+    if (leaf) {
+      const leafLineChars = [...(leaf.closest('.line')?.querySelectorAll<HTMLElement>('.char') ?? [])];
+      const lastChar = leafLineChars.at(-1);
+      const revealAt = lastChar ? (chars.indexOf(lastChar) + 1) * STAGGER : 0;
+      tl.fromTo(leaf, { opacity: 0.15 }, { opacity: 1, duration: CHAR_DUR, ease: 'none' }, revealAt);
+
+      // Dalla riga con leafStart la grafica si gira come una carta (asse Y)
+      // e sul retro compare il secondo simbolo (es. il picchio)
+      const card = leaf.querySelector('.reveal-leaf__card');
+      const startChar = wrapper.querySelector<HTMLElement>('.line--leaf-start .char');
+      if (card && startChar) {
+        tl.to(card, { rotationY: 180, duration: 1.4, ease: 'power2.inOut' }, chars.indexOf(startChar) * STAGGER);
+      }
+    }
+
+    tl.to({}, { duration: 1 }); // pausa finale a testo completo
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-scroll-reveal]').forEach(setup);
+</script>
+
+<style>
+  /* Il wrapper è alto esattamente quanto lo schermo; il testo parte sotto la navbar */
+  .textRevealWrapper {
+    position: relative;
+    height: 100vh;
+    height: 100svh;               /* evita salti con la barra del browser su mobile */
+    box-sizing: border-box;
+    padding-top: calc(var(--nav-h) + 16px);
+    padding-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .text {
+    width: 100%;
+    max-width: min(1100px, calc(100% - 40px));  /* righe meno lunghe su desktop */
+    margin: 0 auto;
+    text-align: center;
+    font-family: var(--font-display);
+    /* prende il valore più piccolo tra larghezza e altezza */
+    font-size: clamp(1.4rem, min(5vw, 5.5vh), 3.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .line {
+    margin-bottom: 0.4em;         /* in em: scala con il font */
+    display: block;
+    width: 100%;
+  }
+
+  /* h1-h3 usati come riga: stesso aspetto delle altre righe */
+  h1.line, h2.line, h3.line {
+    font: inherit;
+    margin-top: 0;
+  }
+
+  .line--italic,
+  .line--italic .word,
+  .line--italic .char {
+    font-style: italic;
+  }
+
+  .line--bold,
+  .line--bold .word,
+  .line--bold .char {
+    font-weight: 700;
+  }
+
+  .line--nowrap { white-space: nowrap; }   /* riga che non va mai a capo */
+  .line--gap { margin-top: 1.6em; }        /* stacco visivo prima della riga */
+
+  .word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .char {
+    display: inline-block;
+    color: var(--char-color, #F5F3EE);  /* una riga può avere il suo colore (opzione color) */
+  }
+
+  /* Lettere "spente" solo se JS è attivo (classe js su <html>, vedi Layout)
+     e non c'è la preferenza "riduci movimento": senza JS il testo resta leggibile */
+  :global(.js) .textRevealWrapper:not(.is-static) .char { opacity: 0.15; }
+
+  /* Stili per singola parola (opzione wordStyles della riga) */
+  .word--white { --char-color: #fff; }
+  .word--big { font-size: 1.4em; line-height: 1; }
+
+  /* Icona dopo una parola (es. ChatGPT): prende il colore della riga
+     e si accende con lo scroll come le lettere */
+  .char-icon {
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.2em;
+    vertical-align: -0.05em;
+    background-color: var(--char-color, #F5F3EE);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* Grafica SVG dentro la riga, al posto delle parole.
+     È una "carta" a due facce: davanti la scritta, dietro il simbolo. */
+  .reveal-leaf {
+    display: inline-block;
+    height: 1.5em;                /* scala con il testo */
+    aspect-ratio: 717 / 307;      /* proporzioni della scritta Regione Marche */
+    vertical-align: middle;
+    pointer-events: none;
+    perspective: 600px;           /* profondità 3D della rotazione */
+    will-change: opacity;
+  }
+
+  .reveal-leaf__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .reveal-leaf__face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;          /* il simbolo resta proporzionato e centrato */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Il picchio è più grande della carta ma esce solo verso l'alto:
+     la base resta allineata alla scritta e l'interlinea non cambia */
+  .reveal-leaf__face--back {
+    inset: auto;
+    left: 50%;
+    bottom: 0;
+    height: 2.4em;                /* dimensione del picchio */
+    width: auto;
+    aspect-ratio: 327 / 395;
+    transform: translateX(-50%) rotateY(180deg);
+  }
+
+  @media (max-width: 600px) {
+    .textRevealWrapper {
+      padding-top: calc(var(--nav-h) + 20px);  /* spazio per il picchio */
+      padding-bottom: 1rem;
+    }
+    .text { max-width: 100%; }
+    .line--gap { margin-top: 1.1em; }
+  }
+</style>

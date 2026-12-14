@@ -3,10 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PacchettiServizio from '../components/PacchettiServizio.astro';
-import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Term } from '../lib/schema';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, whatsappLink as whatsapp, type Term } from '../lib/schema';
+import { chatDiretta } from '../lib/servizi';
 
-// Apre la chat WhatsApp con il messaggio già scritto
-const whatsapp = (msg) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
 /* ================= PACCHETTO ================= */
 const packages = [
@@ -18,7 +17,7 @@ const packages = [
     subtitle: 'Il tuo negozio, ma senza saracinesca',
     price: '1.500',
     features: [
-      'Wordpress con WooCommerce o Shopify, scelgo con te la piattaforma giusta',
+      'WordPress con WooCommerce o Shopify, scelgo con te la piattaforma giusta',
       'Catalogo prodotti con schede curate',
       'Pagamenti online sicuri: carte, PayPal e altri metodi',
       'Spedizioni e gestione fiscale configurate',
@@ -37,7 +36,7 @@ const included = [
   { title: 'Accesso al portale del sito', text: 'la tua area personale per gestire prodotti, prezzi e ordini quando vuoi' },
   { title: 'Dominio e sito tuoi', text: 'il dominio è intestato a te e il negozio è di tua proprietà' },
   { title: 'Visibilità su Google e IA', text: 'SEO e GEO inclusi, per far trovare i tuoi prodotti su Google e citare da ChatGPT e Gemini' },
-  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+  chatDiretta,
 ];
 
 /* ================= FAQ ================= */
@@ -49,7 +48,7 @@ const faqs = [
   },
   {
     q: 'Quanto costa realizzare un e-commerce?',
-    a: 'Si parte da 2.000€. Il prezzo finale dipende dal numero di prodotti, dalle funzioni richieste e dalle integrazioni (pagamenti, spedizioni, gestionale).',
+    a: 'Si parte da 1.500 €. Il prezzo finale dipende dal numero di prodotti, dalle funzioni richieste e dalle integrazioni (pagamenti, spedizioni, gestionale).',
   },
   {
     q: 'Posso pagare a rate?',

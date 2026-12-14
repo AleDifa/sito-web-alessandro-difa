@@ -4,7 +4,7 @@
 <footer class="footer">
   <div class="footer-brand">Alessandro DiFa</div>
 
-  <!-- Video full-bleed, largo quanto tutto lo schermo -->
+  {/* Video full-bleed, largo quanto tutto lo schermo */}
   <div class="footer-video">
     <video
       class="footer-video-el"
@@ -22,8 +22,10 @@
 <script>
   const video = document.querySelector<HTMLVideoElement>('.footer-video-el');
 
-  if (video) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Con "riduci movimento" resta il poster: niente download da 1,9 MB
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (video && !reduceMotion) {
     let loaded = false;
 
     const observer = new IntersectionObserver(
@@ -37,7 +39,7 @@
             video.load();
             loaded = true;
           }
-          if (!reduceMotion) video.play().catch(() => {});
+          video.play().catch(() => {});
         } else if (loaded) {
           video.pause(); // non consuma CPU quando non è visibile
         }
@@ -51,18 +53,18 @@
 
   <div class="container">
     <div class="footer-inner">
-      <!-- P.IVA + bandiere -->
+      {/* P.IVA + bandiere */}
       <div class="footer-legal">
         <span class="footer-piva">P.IVA 03054620426</span>
         <span class="footer-flags">
-          <!-- Bandiera Italia -->
-          <svg width="24" height="16" viewBox="0 0 3 2" aria-label="Italia">
+          {/* Bandiera Italia */}
+          <svg width="24" height="16" viewBox="0 0 3 2" role="img" aria-label="Italia">
             <rect width="1" height="2" x="0" fill="#009246"/>
             <rect width="1" height="2" x="1" fill="#fff"/>
             <rect width="1" height="2" x="2" fill="#ce2b37"/>
           </svg>
-          <!-- Bandiera Europa -->
-          <svg width="24" height="16" viewBox="0 0 810 540" aria-label="Europa">
+          {/* Bandiera Europa */}
+          <svg width="24" height="16" viewBox="0 0 810 540" role="img" aria-label="Europa">
             <rect width="810" height="540" fill="#003399"/>
             <g fill="#ffcc00">
               <circle cx="405" cy="78" r="16"/>
@@ -81,6 +83,13 @@
           </svg>
         </span>
       </div>
+
+      {/* Link legali: obbligatori con Google Analytics */}
+      <nav class="footer-links" aria-label="Note legali">
+        <a href="/privacy-policy">Privacy policy</a>
+        <a href="/cookie-policy">Cookie policy</a>
+        <button type="button" data-cookie-settings>Preferenze cookie</button>
+      </nav>
     </div>
   </div>
 </footer>
@@ -101,15 +110,10 @@
     margin-bottom: 32px;
   }
 
-  /* Full-bleed: il video esce dal container e occupa tutta la larghezza dello schermo */
+  /* Il footer è già largo quanto lo schermo: basta width 100% */
   .footer-video {
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    aspect-ratio: 14 / 2; 
+    width: 100%;
+    aspect-ratio: 14 / 2;
     overflow: hidden;
     background: var(--bg-card);
     margin-bottom: 32px;
@@ -148,6 +152,24 @@
   .footer-flags svg {
     border-radius: 2px;
     display: block;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    font-size: 14px;
+  }
+  .footer-links a,
+  .footer-links button {
+    color: var(--text);
+    background: none;
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
 
   /* Su mobile la striscia 14/2 sarebbe alta circa 50px */

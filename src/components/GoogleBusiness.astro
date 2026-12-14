@@ -1,13 +1,8 @@
 ---
-/* onlyMaps: mostra solo la sezione "Come comparire su Google Maps"
-   (usato nella pagina ottimizzazione-profilo-google-business).
-   mapsTitle: testo dell'h2 della sezione Maps (se assente, quello della home). */
-interface Props { onlyMaps?: boolean; mapsTitle?: string }
-const { onlyMaps = false, mapsTitle } = Astro.props;
+/* Home: posizionamento su Google (SERP animata) e presenza su Google Maps */
 ---
 
-<!-- ========== GOOGLE SEARCH ========== -->
-{!onlyMaps && (
+{/* ========== GOOGLE SEARCH ========== */}
 <section class="rank-hero" id="google-search">
   <div class="container">
     <div class="rank-layout">
@@ -43,12 +38,11 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
         </div>
       </div>
 
-      <div class="rank-visual animate-fade-up delay-2">
+      <div class="rank-visual animate-fade-up delay-2" aria-hidden="true">
         <div class="serp-phone">
           <div class="serp-card">
 
-            <!-- Barra di stato del telefono -->
-            <div class="serp-status" aria-hidden="true">
+            <div class="serp-status">
               <span>9:41</span>
               <span class="serp-notch"></span>
               <span>5G ▮</span>
@@ -92,7 +86,6 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
                 <div class="serp-body">
                   <span class="serp-url muted">concorrente-a.it</span>
                   <span class="serp-title muted">Concorrente A</span>
-             {/* <span class="serp-desc muted">Descrizione generica del servizio offerto...</span> */} 
                 </div>
               </div>
 
@@ -103,7 +96,6 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
                 <div class="serp-body">
                   <span class="serp-url muted">concorrente-b.it</span>
                   <span class="serp-title muted">Concorrente B</span>
-             {/* <span class="serp-desc muted">Altro competitor nel tuo stesso settore...</span> */}
                 </div>
               </div>
             </div>
@@ -116,24 +108,23 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
     </div>
   </div>
 </section>
-)}
 
 
-<!-- ========== GOOGLE MAPS ========== -->
+{/* ========== GOOGLE MAPS ========== */}
 <section class="gb-section" id="google-business">
   <div class="gb-glow"></div>
 
   <div class="container">
     <h2 class="gb-title animate-fade-up delay-1">
-      {mapsTitle ?? <Fragment>Come comparire<br />su Google Maps</Fragment>}
+      Come comparire<br />su Google Maps
     </h2>
 
     <div class="gb-visual">
-      <div class="gb-map-mock">
+      <div class="gb-map-mock" aria-hidden="true">
         <svg class="map-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <rect width="400" height="300" fill="#1a2332" />
           <g transform="rotate(-25 200 150)">
-            <!-- Strade verticali -->
+            {/* Strade verticali */}
             <line x1="-90" y1="-100" x2="-90" y2="450" class="mroad" />
             <line x1="-20" y1="-100" x2="-20" y2="450" class="mroad mroad-thin" />
             <line x1="50"  y1="-100" x2="50"  y2="450" class="mroad mroad-major" />
@@ -143,7 +134,7 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
             <line x1="330" y1="-100" x2="330" y2="450" class="mroad mroad-major" />
             <line x1="400" y1="-100" x2="400" y2="450" class="mroad mroad-thin" />
 
-            <!-- Strade orizzontali -->
+            {/* Strade orizzontali */}
             <line x1="-100" y1="-60" x2="450" y2="-60" class="mroad mroad-thin" />
             <line x1="-100" y1="10"  x2="450" y2="10"  class="mroad" />
             <line x1="-100" y1="80"  x2="450" y2="80"  class="mroad mroad-thin" />
@@ -152,7 +143,7 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
             <line x1="-100" y1="290" x2="450" y2="290" class="mroad" />
             <line x1="-100" y1="360" x2="450" y2="360" class="mroad mroad-thin" />
 
-            <!-- Edifici -->
+            {/* Edifici */}
             <rect x="-70" y="-40" width="42" height="30" rx="2" class="mbldg" />
             <rect x="-70" y="20"  width="38" height="26" rx="2" class="mbldg" />
             <rect x="0"   y="-45" width="30" height="60" rx="2" class="mbldg mbldg-lg" />
@@ -193,7 +184,7 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
           </g>
         </svg>
 
-        <!-- Pin principale -->
+        {/* Pin principale */}
         <div class="map-pin main-pin">
           <div class="pin-card">
             <div class="pin-card-header">
@@ -208,7 +199,7 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
           </div>
         </div>
 
-        <!-- Pin concorrenti -->
+        {/* Pin concorrenti */}
         <div class="map-pin" style="top:55%;left:20%"><div class="pin-icon-sm"></div></div>
         <div class="map-pin" style="top:65%;left:70%"><div class="pin-icon-sm"></div></div>
         <div class="map-pin" style="top:70%;left:55%"><div class="pin-icon-sm"></div></div>
@@ -217,8 +208,8 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
       <div class="gb-results">
         <p class="section-subtitle-center">
           La <dfn title="SEO locale">SEO locale</dfn> fa comparire tra i primi risultati su Google Maps
-          la tua attività, quando i clienti cercano nella tua zona.
-          <a class="gb-link" href="/come-inserire-attivita-su-google-maps">Come inserire l'attività su Google Maps →</a>
+          la tua attività, quando i clienti cercano nella tua zona.{' '}
+          <a class="gb-link" href="/come-farsi-trovare-su-google-maps">Come farsi trovare su Google Maps →</a>
         </p>
 
         <div class="gbr-label">
@@ -255,11 +246,6 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
 
 
 <style>
-  :global(html), :global(body) {
-    overflow-x: hidden;
-    width: 100%;
-  }
-
   /* ================= GOOGLE SEARCH ================= */
   .rank-hero {
     position: relative;
@@ -394,10 +380,11 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
     display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: 13px;
   }
-  .rank-num-from { color: #9aa0a6; animation: fadeOut 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
-  .rank-num-to   { color: #1a73e8; opacity: 0; animation: fadeIn 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
-  @keyframes fadeOut { 0%,32% { opacity: 1; } 50%,100% { opacity: 0; } }
-  @keyframes fadeIn  { 0%,50% { opacity: 0; } 68%,100% { opacity: 1; } }
+  .rank-num-from { color: #9aa0a6; animation: gb-rank-out 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
+  .rank-num-to   { color: #1a73e8; opacity: 0; animation: gb-rank-in 7s cubic-bezier(.65,0,.35,1) infinite alternate; }
+  /* Nomi con prefisso: i @keyframes sono globali e "fadeIn" esisteva già in global.css */
+  @keyframes gb-rank-out { 0%,32% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes gb-rank-in  { 0%,50% { opacity: 0; } 68%,100% { opacity: 1; } }
 
   .serp-rank-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; color: #dadce0; }
 
@@ -584,14 +571,14 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
   .gb-link {
     display: inline-block;
     margin-top: 6px;
-    color: #60a5fa;
+    color: #1d4ed8; /* 6,7:1 sullo sfondo chiaro (prima #60a5fa, 2,5:1) */
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .gb-link:hover,
-  .gb-link:focus-visible { color: #93c5fd; }
+  .gb-link:focus-visible { color: #1e40af; }
 
   .gbr-label {
     display: flex;
@@ -661,26 +648,42 @@ const { onlyMaps = false, mapsTitle } = Astro.props;
     .pin-card-cat { font-size: 9px; }
     .pin-icon { width: 34px; height: 34px; }
   }
+
+  /* Movimento ridotto: animazioni ferme sullo stato finale (tu al 1° posto) */
+  @media (prefers-reduced-motion: reduce) {
+    .serp-row, .rank-num, .serp-up-chip, .serp-caret, .float-chip, .pin-icon { animation: none; }
+    .serp-row-you { transform: none; }
+    .serp-row-a { transform: translateY(100px); }
+    .serp-row-b { transform: translateY(200px); }
+    .rank-num-from { opacity: 0; }
+    .rank-num-to, .serp-up-chip { opacity: 1; }
+  }
 </style>
 
-<script is:inline>
-  (function () {
-    // Effetto digitazione nella barra di ricerca
-    const el = document.getElementById('serpTyped');
-    if (el) {
-      const phrases = ['ristorante pesce Ancona', 'massaggiatore vicino a me', 'personal trainer Pesaro'];
-      let p = 0, c = 0, deleting = false;
+<script>
+  // Effetto digitazione nella barra di ricerca: gira solo quando la sezione è visibile
+  const el = document.getElementById('serpTyped');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phrases = ['ristorante pesce Ancona', 'massaggiatore vicino a me', 'personal trainer Pesaro'];
 
-      (function tick() {
-        const phrase = phrases[p];
-        el.textContent = phrase.slice(0, deleting ? c-- : c++);
+  if (el && reduce) {
+    el.textContent = phrases[0];
+  } else if (el) {
+    let p = 0, c = 0, deleting = false;
+    let timer: number | undefined;
 
-        let delay = deleting ? 40 : 80;
-        if (!deleting && c > phrase.length) { delay = 1400; deleting = true; }
-        else if (deleting && c < 0) { deleting = false; c = 0; p = (p + 1) % phrases.length; delay = 400; }
+    const tick = () => {
+      const phrase = phrases[p];
+      el.textContent = phrase.slice(0, deleting ? c-- : c++);
+      let delay = deleting ? 40 : 80;
+      if (!deleting && c > phrase.length) { delay = 1400; deleting = true; }
+      else if (deleting && c < 0) { deleting = false; c = 0; p = (p + 1) % phrases.length; delay = 400; }
+      timer = window.setTimeout(tick, delay);
+    };
 
-        setTimeout(tick, delay);
-      })();
-    }
-  })();
+    new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (entry.isIntersecting) tick();
+    }).observe(el);
+  }
 </script>

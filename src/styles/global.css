@@ -1,13 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+/* I font arrivano da <Font /> nel Layout (self-hosted): niente @import esterni */
 
 :root {
   /* Palette chiara (TEST): Deep Navy #1D2C5B · Royal Slate #334A8F · Warm Amber #F59E0B
      Alabaster #F8FAFC · White #FFFFFF · Charcoal Slate #334155 · Cool Mist #E2E8F0
      (vecchia palette scura "Denim Grafite": #0C0D10 #121924 #223047 #2F4A6B #7AA0C7 #E8EEF6) */
-  --navy: #1D2C5B;          /* titoli, footer, logo */
-  --slate: #334A8F;         /* hover, icone, sottotitoli, link */
-  --amber: #F59E0B;         /* bottoni CTA, badge */
-  --amber-hover: #D97706;
   --bg: #F8FAFC;            /* sfondo pagina */
   --bg-card: #FFFFFF;       /* card, navbar */
   --bg-card-hover: #F1F5F9; /* rilievo leggero */
@@ -16,19 +12,17 @@
   --heading: #1D2C5B;       /* titoli */
   --text: #334155;          /* testo */
   --text-muted: #64748B;    /* testo secondario */
-  --text-subtle: #94A3B8;
+  --text-subtle: #64748B;   /* era #94A3B8: 2,56:1 su bianco, ora 4,76:1 */
   --blue: #334A8F;
   --blue-light: #334A8F;
   --blue-glow: rgba(51,74,143,0.10);
   --accent: #334A8F;        /* accento (link, etichette) */
-  --green: #22c55e;
-  --yellow: #eab308;
-  --red: #ef4444;
   --radius: 16px;
   --radius-sm: 10px;
   --radius-xs: 6px;
-  --font-display: 'Baskervville', serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-display: var(--font-baskervville);
+  --font-body: var(--font-dm-sans);
+  --nav-h: 64px;            /* altezza della navbar fissa */
 }
 
 /* Pagine dei singoli servizi (01, 02, 03…): sfondo nero, non nero pieno.
@@ -42,7 +36,7 @@
   --heading: #F5F3EE;
   --text: #E8EEF6;
   --text-muted: rgba(232,238,246,0.68);
-  --text-subtle: rgba(232,238,246,0.45);
+  --text-subtle: rgba(232,238,246,0.62);  /* era 0.45: 3,99:1 sulle card */
   --blue: #378fe9;
   --blue-light: #378fe9;
   --blue-glow: rgba(55,143,233,0.15);
@@ -64,7 +58,6 @@ html, body {
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* iOS e browser in-app (Instagram) non ingrandiscono il testo */
   text-size-adjust: 100%;
 }
@@ -82,58 +75,22 @@ body {
 
 h1, h2, h3, h4, h5, h6 { color: var(--heading); }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
+/* Scrollbar: 8px, abbastanza larga da afferrare col mouse */
+::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: rgba(51,74,143,0.4); border-radius: 2px; }
 
 
-/* spazio ai lati dello schermo, regola sia mobile che non con clamp. 24px mobile, 6% desktop, schermi giganti 96 */
+/* Spazio ai lati dello schermo: 5% della larghezza, minimo 16px (telefoni), massimo 96px (schermi grandi) */
 .container {
   max-width: none;
   width: 100%;
   margin: 0 auto;
-  padding: 0 clamp(1px, 5vw, 96px);
+  padding: 0 clamp(16px, 5vw, 96px);
 }
 
 .section {
   padding: 120px 0;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(245,158,11,0.12);
-  border: 1px solid rgba(245,158,11,0.4);
-  color: var(--navy);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 100px;
-  margin-bottom: 24px;
-}
-
-.badge::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--amber);
-  border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.8); }
-}
-
-.section-label {
-  text-align: center;
-  margin-bottom: 12px;
 }
 
 .section-title {
@@ -164,45 +121,10 @@ h1, h2, h3, h4, h5, h6 { color: var(--heading); }
 
 .text-center { text-align: center; }
 
-
-.btn-primary:hover {
-  background: var(--amber-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(245,158,11,0.35);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  padding: 14px 26px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-secondary:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card);
-}
-
-/* Animations */
+/* Comparsa dal basso (usata in GoogleBusiness) */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .animate-fade-up {
@@ -211,25 +133,47 @@ h1, h2, h3, h4, h5, h6 { color: var(--heading); }
 
 .animate-fade-up.delay-1 { animation-delay: 0.1s; opacity: 0; }
 .animate-fade-up.delay-2 { animation-delay: 0.2s; opacity: 0; }
-.animate-fade-up.delay-3 { animation-delay: 0.3s; opacity: 0; }
 .animate-fade-up.delay-4 { animation-delay: 0.4s; opacity: 0; }
-.animate-fade-up.delay-5 { animation-delay: 0.5s; opacity: 0; }
 
-/* Tag pills */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 16px;
+/* Scorrimento morbido solo per chi non ha chiesto di ridurre il movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-.tag {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-subtle);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 100px;
-  letter-spacing: 0.03em;
+/* Movimento ridotto (impostazione del sistema): animazioni e transizioni quasi istantanee */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
+
+/* Testo visibile solo agli screen reader (prima era solo in ScrollReveal.css) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Vai al contenuto": nascosto finché non arriva il focus da tastiera */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1001;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }

@@ -1,81 +1,57 @@
 ---
-import ScrollReveal from './ScrollReveal.jsx';
+import ScrollReveal from './ScrollReveal.astro';
 
 const introLines = [
   { text: "Opero in tutta la", leaf: true },   // leaf: true -> dopo il testo compare la scritta SVG "Regione Marche"
-  { text: "realizzazione siti web,", tag: "h2", bold: true, nowrap: true },
-  { text: "realizzazione ecommerce,", tag: "h2", bold: true, nowrap: true },
-  { text: "fotografo prodotti,", tag: "h2", bold: true, nowrap: true },
-  { text: "gestione social per aziende", tag: "h2", bold: true, nowrap: true },
+  // Frammenti di una frase, non titoli: il titolo vero della sezione è l'h2 qui sotto
+  { text: "realizzazione siti web,", bold: true, nowrap: true },
+  { text: "realizzazione ecommerce,", bold: true, nowrap: true },
+  { text: "fotografo prodotti,", bold: true, nowrap: true },
+  { text: "gestione social per aziende", bold: true, nowrap: true },
 
   // leafStart: true -> da qui la scritta si gira e mostra il picchio
   { text: "Niente \"consegna del sito e sparisco\": curo manutenzione, offerte e prodotti, e ti affianco nel marketing con lezioni 1:1 per sfruttarlo ogni giorno incluso nel prezzo.", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
     // "lezioni 1:1" in bianco, "1:1" anche più grande
     wordStyles: { lezioni: "white", "1:1": "white big" } },
-  
 ];
 ---
 
-<section class="intro-section">
+<section class="intro-section" aria-labelledby="intro-title">
+  <h2 id="intro-title" class="sr-only">Realizzazione siti web, e-commerce, foto di prodotto e gestione social nelle Marche</h2>
   <div class="intro-content">
-    <ScrollReveal client:load lines={introLines} leafSrc="/img/regione-marche.svg" leafAlt="Regione Marche"
+    <ScrollReveal
+      lines={introLines}
+      leafSrc="/img/regione-marche.svg"
+      leafAlt="Regione Marche"
       leafBackSrc="/img/picchio-marche.svg"
-      leafBackAlt="" />
+    />
   </div>
 </section>
 
 <style>
-.intro-section {
-  position: relative;
-  padding: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 10, 10, 0) 0,
-    rgba(10, 10, 10, 0.72) 30vh,
-    rgba(10, 10, 10, 0.72) 100%
-  );
-  padding-bottom: 120px;
-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
-}
+  .intro-section {
+    position: relative;
+    padding: 0 0 120px;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 10, 10, 0) 0,
+      rgba(10, 10, 10, 0.72) 30vh,
+      rgba(10, 10, 10, 0.72) 100%
+    );
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
+  }
 
-.intro-content {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 53px);
-}
-
-.intro-geo {
-  max-width: 46ch;
-  margin: 0.8em auto 0;
-  font-family: var(--font-body, sans-serif);
-  font-size: clamp(1rem, min(1.8vw, 2.2vh), 1.3rem);
-  font-weight: 400;
-  line-height: 1.5;
-  color: rgba(245, 243, 238, 0.88);
-}
-
-@media (max-width: 600px) {
   .intro-content {
-    width: 100%;
-    padding: 0 16px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 53px);
   }
-  /* in em: si riduce insieme al testo sopra */
-  .intro-geo {
-    font-size: max(0.75em, 13px);
-    line-height: 1.4;
+
+  @media (max-width: 600px) {
+    .intro-content {
+      width: 100%;
+      padding: 0 16px;
+    }
   }
-}
-
-.intro-geo a {
-  color: #60a5fa;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.intro-geo a:hover,
-.intro-geo a:focus-visible {
-  color: #93c5fd;
-}
 </style>

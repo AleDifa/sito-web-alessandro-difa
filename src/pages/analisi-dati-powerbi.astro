@@ -4,15 +4,14 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PacchettiServizio, { type Package } from '../components/PacchettiServizio.astro';
 import RelatedArticle from '../components/RelatedArticle.astro';
-import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq, type Term } from '../lib/schema';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, whatsappLink as whatsapp, type Faq, type Term } from '../lib/schema';
+import { chatDiretta } from '../lib/servizi';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
 const seoTitle = "Analisi dati e dashboard Power BI | Data analyst freelance";
 const seoDescription = "Analisi dati e business intelligence: modellazione dati, query SQL e MongoDB e dashboard Power BI per trasformare i dati della tua azienda in decisioni.";
 const path = '/analisi-dati-powerbi';
 
-// Apre la chat WhatsApp con il messaggio già scritto
-const whatsapp = (msg: string) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
 // Articolo del blog collegato a questo servizio (cluster servizio ↔ articolo)
 const article = {
@@ -48,7 +47,7 @@ const included = [
   { title: 'Dati puliti', text: 'query e pipeline che sistemano e preparano i dati, senza conti a mano' },
   { title: 'Dashboard Power BI', text: 'grafici chiari e interattivi, pronti da condividere con il tuo team' },
   { title: 'KPI su misura', text: 'scegliamo insieme i numeri che contano per i tuoi obiettivi' },
-  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+  chatDiretta,
 ];
 
 // FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
@@ -106,9 +105,13 @@ const schema = [
   faqs={faq}
   faqBg="/img/sfondo-pirite.webp"
 />
-<!-- Sfondo nero pieno, come la sezione FAQ sopra -->
-<div style="background: #000;">
+{/* Sfondo nero pieno, come la sezione FAQ sopra */}
+<div class="related-band">
   <RelatedArticle href={article.href} title={article.title} desc={article.desc} />
 </div>
 <Footer />
 </Layout>
+
+<style>
+  .related-band { background: #000; }
+</style>

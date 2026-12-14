@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PacchettiServizio, { type Package } from '../components/PacchettiServizio.astro';
-import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, type Faq } from '../lib/schema';
+import { serviceSchema, faqSchema, termsSchema, breadcrumbSchema, whatsappLink as whatsapp, type Faq } from '../lib/schema';
+import { chatDiretta } from '../lib/servizi';
 
 const citta = "Ancona";
 
@@ -12,8 +13,6 @@ const seoTitle = `Gestione Social Media ad ${citta} | Instagram, Facebook, Linke
 const seoDescription = `Gestione social media ad ${citta}: calendario editoriale, creazione di foto e video, pubblicazione e analisi dei risultati su Instagram, Facebook e LinkedIn.`;
 const path = '/gestione-social-media';
 
-// Apre la chat WhatsApp con il messaggio già scritto
-const whatsapp = (msg: string) => `https://wa.me/393924588449?text=${encodeURIComponent(msg)}`;
 
 // Articolo del blog collegato a questo servizio
 const article = {
@@ -66,7 +65,7 @@ const included = [
   { title: 'Testi pronti', text: 'per ogni post, storia e reel' },
   { title: 'Pubblicazione', text: 'su Instagram, Facebook e LinkedIn' },
   { title: 'Monitoraggio e analisi', text: "l'andamento delle campagne e dei risultati, per migliorare nel tempo" },
-  { title: 'Chat diretta con me', text: 'su WhatsApp, prima, durante e .. quando vuoi tu, mi puoi scrivere sempre :)' },
+  chatDiretta,
 ];
 
 // FAQ: mostrate in pagina e nello schema (FAQPage). Possono contenere <dfn> e link.
@@ -80,18 +79,6 @@ const faq: Faq[] = [
     a: "No: calendario editoriale, testi, foto e video li curo io. Ti chiedo solo di approvare i contenuti prima della pubblicazione.",
   },
   {
-    q: "Cos'è il piano editoriale?",
-    a: "Il <dfn id=\"piano-editoriale\">piano editoriale</dfn> è il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo. Lo preparo ogni mese e te lo faccio approvare prima della pubblicazione.",
-  },
-  {
-    q: "Quante volte a settimana pubblichi?",
-    a: "Dipende dall'attività e dai canali: conta la costanza più della quantità. Ne parlo in <a href=\"/come-gestire-i-social-aziendali\">come gestire i social di un'azienda</a>.",
-  },
-  {
-    q: `Lavori solo ad ${citta}?`,
-    a: `Ho base ad ${citta} e lavoro in tutte le Marche; seguo clienti anche da remoto.`,
-  },
-    {
     q: "Cos'è il piano editoriale?",
     a: "Il <dfn id=\"piano-editoriale\">piano editoriale</dfn> è il calendario che stabilisce cosa pubblicare, su quale social, in che giorno e con quale obiettivo. Lo preparo ogni mese e te lo faccio approvare prima della pubblicazione.",
   },

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
+import CookieBanner from '../components/CookieBanner.astro';
+import { SITE, IDS, pageUrl, jsonLd } from '../lib/schema';
 
 interface Props {
   title?: string;
@@ -16,43 +19,41 @@ interface Props {
   noindex?: boolean;
 }
 
+// Anteprima per i social (1200x630): il porto di Ancona con la Mole Vanvitelliana
+const DEFAULT_IMAGE = `${SITE}/img/og-default.jpg`;
+
 const {
-  // 53 caratteri
-  title = "NUOVO: realizzazione siti web ed e-commerce ad Ancona",
+  title = "Realizzazione siti web ad Ancona | Alessandro DiFa",
 
   // 136 caratteri
   description = "Creazione siti web ed e-commerce ad Ancona, Macerata, Pesaro e Ascoli: servizio fotografico, gestione social e reputazione online a 360°.",
 
-  image = "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
+  image = DEFAULT_IMAGE,
   schema: pageSchema = [],
   ogType = 'website',
   theme = 'light',
   noindex = false,
 } = Astro.props;
 
-const SITE = 'https://alessandrodifa.com';
-const canonical = new URL(Astro.url.pathname, SITE).href;
+// pageUrl toglie ".html" e "index": /index.html → https://alessandrodifa.com/
+const canonical = pageUrl(Astro.url.pathname);
 
-// Identificativi delle entità: le pagine usano gli stessi indirizzi per richiamarle
-const SCHEMA_IDS = {
-  website: 'https://alessandrodifa.com/#website',
-  business: 'https://alessandrodifa.com/#business',
-  person: 'https://alessandrodifa.com/#alessandro',
-};
+const isDefaultImage = image === DEFAULT_IMAGE;
+const imageAlt = isDefaultImage ? 'Il porto di Ancona con la Mole Vanvitelliana, ripreso dal drone' : title;
 
 /* ================= SCHEMA GLOBALE (uguale su tutte le pagine) ================= */
 const globalSchema = [
   {
     "@type": "WebSite",
-    "@id": SCHEMA_IDS.website,
+    "@id": IDS.website,
     "url": `${SITE}/`,
     "name": "Alessandro DiFa",
     "inLanguage": "it-IT",
-    "publisher": { "@id": SCHEMA_IDS.business },
+    "publisher": { "@id": IDS.business },
   },
   {
     "@type": "ProfessionalService",
-    "@id": SCHEMA_IDS.business,
+    "@id": IDS.business,
     "name": "Alessandro DiFa - realizzazione siti",
     "image": "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
     // Descrizione FISSA dell'attività: non usare la meta description della pagina,
@@ -109,7 +110,7 @@ const globalSchema = [
     ],
     "priceRange": "€€",
     "vatID": "IT03054620426", // P.IVA (dal footer): conferma l'identità dell'attività
-    "founder": { "@id": SCHEMA_IDS.person },
+    "founder": { "@id": IDS.person },
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
@@ -126,12 +127,12 @@ const globalSchema = [
   },
   {
     "@type": "Person",
-    "@id": SCHEMA_IDS.person,
+    "@id": IDS.person,
     "name": "Alessandro DiFa",
     "jobTitle": "Web designer e marketing specialist",
     "image": "https://alessandrodifa.com/img/foto-profilo-alessandro-difa.webp",
     "url": `${SITE}/`,
-    "worksFor": { "@id": SCHEMA_IDS.business },
+    "worksFor": { "@id": IDS.business },
     "sameAs": [
       "https://www.linkedin.com/in/alessandro-difa/",
       "https://www.instagram.com/alessandro_difa/",
@@ -152,34 +153,36 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <!-- Open Graph -->
+    {/* Open Graph */}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Alessandro DiFa" />
     <meta property="og:image" content={image} />
+    {isDefaultImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Canonical -->
     <link rel="canonical" href={canonical} />
 
-    <!-- Schema.org: un unico blocco con entità globali + entità della pagina -->
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    {/* Schema.org: un unico blocco con entità globali + entità della pagina */}
+    <script type="application/ld+json" set:html={jsonLd(schema)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BB91F3XBC6"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BB91F3XBC6');
-    </script>
+
+    {/* Font self-hosted (vedi "fonts" in astro.config.mjs) */}
+    <Font cssVariable="--font-dm-sans" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-baskervville" preload={[{ style: 'normal' }]} />
+
+    {/* Segnala che JS è attivo: le animazioni partono "spente" solo se JS c'è */}
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body class={theme === 'dark' ? 'theme-dark' : undefined}>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
     <slot />
+    <CookieBanner />
   </body>
 </html>

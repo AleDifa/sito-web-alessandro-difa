@@ -29,11 +29,11 @@ const {
 const titleLines = Array.isArray(title) ? title : [title];
 ---
 
-<main>
+<main id="contenuto">
 
-<!-- ================= PACCHETTI ================= -->
+{/* ================= PACCHETTI ================= */}
 <section class="pricing section" aria-labelledby="pacchetti-title">
-  <div class="container">
+  <div class="ps-container">
     <header class="page-head">
       <h1 class="hero-title" style={titleColor ? `color: ${titleColor}` : undefined}>
         {titleLines.map((t) => (
@@ -50,9 +50,9 @@ const titleLines = Array.isArray(title) ? title : [title];
   </div>
 </section>
 
-<!-- ================= COSA RICEVERAI ================= -->
+{/* ================= COSA RICEVERAI ================= */}
 <section class="included section section--tight-top" aria-labelledby="ricevi-title">
-  <div class="container">
+  <div class="ps-container">
     <h2 id="ricevi-title" class="block-title">Cosa riceverai</h2>
 
     <ul class="inc-list">
@@ -68,9 +68,9 @@ const titleLines = Array.isArray(title) ? title : [title];
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
+{/* ================= FAQ ================= */}
 <section class="faq section" aria-labelledby="faq-title" style={`--faq-bg: url("${faqBg}")`}>
-  <div class="container">
+  <div class="ps-container">
     <h2 id="faq-title" class="block-title">Domande frequenti</h2>
 
     <div class="faq-list">
@@ -89,23 +89,20 @@ const titleLines = Array.isArray(title) ? title : [title];
 <style>
   /* ================= TOKEN ================= */
   main {
-    /* colori: tutti dal :root di global.css */
+    /* colori: tutti dal :root di global.css (i riquadri di PianoPacchetti hanno i loro) */
     --ink: var(--text);
     --ink-dim: var(--text-muted);
-    --ink-faint: var(--text-subtle);
     --line: var(--border);
     --brand: var(--accent);
-    --brand-strong: #0a66c2;
-    --brand-strong-hover: #004182;
     --brand-soft: var(--blue-glow);
-    --card-bg: var(--bg-card);
-    --track-bg: var(--bg);
     background: var(--bg);
   }
 
-  .container {
+  /* Contenitore più stretto di .container (global.css): nome proprio, così non lo ridefinisce */
+  .ps-container {
     position: relative;
     z-index: 2;
+    width: 100%;
     max-width: 1040px;
     margin: 0 auto;
     padding: 0 24px;
@@ -113,17 +110,6 @@ const titleLines = Array.isArray(title) ? title : [title];
 
   .section { padding: 96px 0; }
   .section--tight-top { padding-top: 0; }
-
-  .eyebrow {
-    margin: 0 0 12px;
-    font-family: var(--font-body, sans-serif);
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--brand);
-  }
-  .eyebrow--center { text-align: center; }
 
   .block-title {
     margin: 0 0 40px;
@@ -258,7 +244,6 @@ const titleLines = Array.isArray(title) ? title : [title];
        che le domande siano poche o tante (74vw = proporzioni 1200x890) */
     min-height: min(74vw, 100vh);
   }
-  .faq > .container { width: 100%; }
 
   .faq-list {
     display: flex;
