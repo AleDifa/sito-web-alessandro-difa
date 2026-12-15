@@ -3,6 +3,7 @@ import FluidBackground from '../components/FluidBackground.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Contact from '../components/Contact.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import Footer from '../components/Footer.astro';
 import { IDS, pageUrl, toPlainText, breadcrumbSchema, termsSchema } from '../lib/schema';
 
@@ -251,6 +252,9 @@ const schema = [
         </table>
       </div>
     </section>
+
+    {/* Recensioni Google subito prima del contatto: rassicurano chi sta per chiedere un preventivo */}
+    <GoogleReviews />
 
     <Contact />
   </main>

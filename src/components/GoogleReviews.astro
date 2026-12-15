@@ -1,0 +1,402 @@
+---
+/* Sezione "google-reviews": riepilogo delle stelle Google a sinistra,
+   recensioni a scorrimento a destra (freccia per vederne altre).
+   I dati stanno in src/lib/google-reviews.ts: senza recensioni la sezione non viene mostrata. */
+import { googleReviews } from '../lib/google-reviews';
+
+const { rating, total, url, reviews } = googleReviews;
+const count = total || reviews.length;
+
+const label =
+  rating >= 4.5 ? 'Eccellente' :
+  rating >= 4   ? 'Ottimo' :
+  rating >= 3.5 ? 'Buono' : 'Discreto';
+
+const ratingText = rating.toLocaleString('it-IT', { maximumFractionDigits: 1 });
+const starsWidth = `${Math.max(0, Math.min(5, rating)) / 5 * 100}%`;
+
+/* Data "1 Dicembre 2026" (giorno, mese per esteso con la maiuscola, anno) */
+const formatDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const month = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('it-IT', { month: 'long', timeZone: 'UTC' });
+  return `${d} ${month.charAt(0).toUpperCase()}${month.slice(1)} ${y}`;
+};
+
+/* Colore dell'avatar con l'iniziale: sempre lo stesso per lo stesso nome */
+const avatarColors = ['#C2185B', '#1A73E8', '#188038', '#E37400', '#7B1FA2', '#00897B', '#5D4037'];
+const colorFor = (name: string) =>
+  avatarColors[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % avatarColors.length];
+
+const starPath = 'M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z';
+const googleG = [
+  ['M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z', '#4285f4'],
+  ['M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z', '#34a853'],
+  ['M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z', '#fbbc05'],
+  ['M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z', '#ea4335'],
+];
+---
+
+{reviews.length > 0 && (
+  <section class="google-reviews" id="google-reviews" aria-labelledby="google-reviews-title">
+    <div class="container">
+      <h2 class="sr-only" id="google-reviews-title">Recensioni su Google</h2>
+
+      <div class="gr-layout">
+
+        {/* Riepilogo */}
+        <div class="gr-summary">
+          <p class="gr-label">{label}</p>
+
+          <div class="gr-stars gr-stars--lg" role="img" aria-label={`${ratingText} su 5 stelle`}>
+            <div class="gr-stars-base">
+              {Array.from({ length: 5 }, () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={starPath} /></svg>)}
+            </div>
+            <div class="gr-stars-fill" style={`width:${starsWidth}`}>
+              {Array.from({ length: 5 }, () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={starPath} /></svg>)}
+            </div>
+          </div>
+
+          <p class="gr-count">Basato su <strong>{count} {count === 1 ? 'recensione' : 'recensioni'}</strong></p>
+
+          {url ? (
+            <a class="gr-google" href={url} target="_blank" rel="noopener" aria-label="Vedi tutte le recensioni su Google">
+              <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span>
+            </a>
+          ) : (
+            <span class="gr-google" aria-label="Google">
+              <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span>
+            </span>
+          )}
+        </div>
+
+        {/* Recensioni a scorrimento */}
+        <div class="gr-carousel">
+          <ul class="gr-track" tabindex="0" aria-label="Recensioni dei clienti">
+            {reviews.map((r) => (
+              <li class="gr-card">
+                <div class="gr-head">
+                  {r.avatar ? (
+                    <img class="gr-avatar" src={r.avatar} alt="" width="52" height="52" loading="lazy" decoding="async" />
+                  ) : (
+                    <span class="gr-avatar gr-avatar--initial" style={`background:${colorFor(r.author)}`} aria-hidden="true">
+                      {r.author.trim().charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <div class="gr-who">
+                    <p class="gr-author" title={r.author}>{r.author}</p>
+                    <time class="gr-date" datetime={r.date}>{formatDate(r.date)}</time>
+                  </div>
+                  <svg class="gr-g" viewBox="0 0 24 24" aria-hidden="true">
+                    {googleG.map(([d, fill]) => <path d={d} fill={fill} />)}
+                  </svg>
+                </div>
+
+                <div class="gr-rating">
+                  <span class="gr-stars" role="img" aria-label={`${r.rating} su 5 stelle`}>
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <svg viewBox="0 0 24 24" aria-hidden="true" class={i < r.rating ? 'on' : 'off'}><path d={starPath} /></svg>
+                    ))}
+                  </span>
+                </div>
+
+                <p class="gr-text">{r.text}</p>
+                <button type="button" class="gr-more" aria-expanded="false" hidden>Leggi di più</button>
+              </li>
+            ))}
+          </ul>
+
+          <button type="button" class="gr-arrow gr-arrow--prev" aria-label="Recensioni precedenti" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" class="gr-arrow gr-arrow--next" aria-label="Altre recensioni" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .google-reviews {
+    padding: clamp(56px, 8vw, 96px) 0;
+    background: var(--bg);
+  }
+
+  .gr-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+
+  /* ===== Riepilogo ===== */
+  .gr-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .gr-label {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--heading);
+  }
+
+  .gr-count {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .gr-count strong { font-weight: 700; color: var(--heading); }
+
+  .gr-google {
+    font-family: 'Product Sans', Arial, Helvetica, sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  a.gr-google:hover,
+  a.gr-google:focus-visible { opacity: 0.8; }
+  .g-b { color: #4285F4; } .g-r { color: #EA4335; } .g-y { color: #FBBC05; } .g-g { color: #34A853; }
+
+  /* Stelle */
+  .gr-stars { display: inline-flex; gap: 2px; }
+  .gr-stars svg { width: 18px; height: 18px; fill: #FBBC04; }
+  .gr-stars svg.off { fill: var(--border-hover); }
+
+  .gr-stars--lg { position: relative; display: inline-block; }
+  .gr-stars-base,
+  .gr-stars-fill { display: flex; gap: 2px; }
+  .gr-stars--lg svg { width: 32px; height: 32px; flex-shrink: 0; }
+  .gr-stars-base svg { fill: var(--border-hover); }
+  .gr-stars-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+  .gr-stars-fill svg { fill: #FBBC04; }
+
+  /* ===== Carosello ===== */
+  .gr-carousel { position: relative; min-width: 0; }
+
+  .gr-track {
+    --gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--gap); /* align-items: stretch -> schede tutte alte uguali */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-sm);
+  }
+  .gr-track::-webkit-scrollbar { display: none; }
+  .gr-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .gr-card {
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    scroll-snap-align: start;
+  }
+
+  .gr-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .gr-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+  /* bordo sottile: i loghi su fondo bianco non si perdono nella scheda bianca */
+  img.gr-avatar { box-sizing: border-box; border: 1px solid var(--border); background: #fff; }
+  .gr-avatar--initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .gr-who { min-width: 0; flex: 1; }
+  .gr-author {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--heading);
+    /* nomi lunghi su due righe al massimo */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .gr-date { font-size: 14px; color: var(--text-muted); }
+
+  .gr-g { width: 24px; height: 24px; flex-shrink: 0; align-self: flex-start; }
+
+  .gr-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .gr-rating .gr-stars svg { width: 22px; height: 22px; }
+
+  .gr-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .gr-card.is-open { cursor: pointer; }
+  .gr-card.is-open .gr-text {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+
+  .gr-more {
+    align-self: flex-start;
+    margin-top: auto; /* "Leggi tutto" sempre in fondo alla scheda */
+    padding: 14px 0 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .gr-more:hover,
+  .gr-more:focus-visible { color: var(--accent); text-decoration: underline; }
+
+  /* Frecce */
+  .gr-arrow {
+    position: absolute;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    color: var(--text);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.2s ease, border-color 0.2s ease;
+    z-index: 2;
+  }
+  .gr-arrow[hidden] { display: none; }
+  .gr-arrow:hover,
+  .gr-arrow:focus-visible { background: var(--bg-card-hover); border-color: var(--border-hover); }
+  .gr-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gr-arrow--prev { left: -18px; }
+  .gr-arrow--next { right: -18px; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .gr-card { flex-basis: calc((100% - var(--gap)) / 2); }
+  }
+
+  @media (max-width: 760px) {
+    .gr-layout { grid-template-columns: minmax(0, 1fr); }
+    .gr-card { flex-basis: 85%; }
+    .gr-arrow--prev { left: -8px; }
+    .gr-arrow--next { right: -8px; }
+  }
+</style>
+
+<script>
+  // Frecce del carosello e "Leggi tutto": si attivano solo dove servono.
+  document.querySelectorAll<HTMLElement>('.google-reviews').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('.gr-track');
+    const prev = section.querySelector<HTMLButtonElement>('.gr-arrow--prev');
+    const next = section.querySelector<HTMLButtonElement>('.gr-arrow--next');
+    if (!track || !prev || !next) return;
+
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('.gr-card');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.offsetWidth + gap : track.clientWidth;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.hidden = track.scrollLeft <= 2;
+      next.hidden = track.scrollLeft >= max - 2;
+    };
+
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('scroll', update, { passive: true });
+
+    // "Leggi tutto" solo per i testi tagliati
+    const checkMore = () => {
+      track.querySelectorAll<HTMLElement>('.gr-card').forEach((card) => {
+        const text = card.querySelector<HTMLElement>('.gr-text');
+        const btn = card.querySelector<HTMLButtonElement>('.gr-more');
+        if (!text || !btn || card.classList.contains('is-open')) return;
+        btn.hidden = text.scrollHeight <= text.clientHeight + 1;
+      });
+    };
+
+    const setOpen = (card: HTMLElement, open: boolean) => {
+      const btn = card.querySelector<HTMLButtonElement>('.gr-more');
+      card.classList.toggle('is-open', open);
+      btn?.setAttribute('aria-expanded', String(open));
+      if (btn) btn.textContent = open ? 'Mostra meno' : 'Leggi di più';
+    };
+
+    // "Leggi di più" apre la recensione; una volta aperta, un clic in un punto
+    // qualsiasi della scheda la richiude (il pulsante resta per chi usa la tastiera).
+    track.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      const card = target.closest<HTMLElement>('.gr-card');
+      if (!card) return;
+      if (card.classList.contains('is-open')) {
+        if (window.getSelection()?.toString()) return; // stava selezionando del testo
+        setOpen(card, false);
+      } else if (target.closest('.gr-more')) {
+        setOpen(card, true);
+      }
+    });
+
+    new ResizeObserver(() => { update(); checkMore(); }).observe(track);
+  });
+</script>

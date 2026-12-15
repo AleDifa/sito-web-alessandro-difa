@@ -1,0 +1,49 @@
+/* Recensioni Google Maps mostrate nella sezione "google-reviews" (home e /servizi).
+
+   Copia qui le recensioni VERE della scheda Google Business, così come sono su Google
+   (niente modifiche al testo). Finché `reviews` è vuoto la sezione non viene mostrata.
+
+   - rating: media delle stelle mostrata da Google (es. 4.9)
+   - total:  numero totale di recensioni su Google
+   - url:    link alla scheda Google (pulsante "Vedi tutte su Google").
+             Su Google Maps: Condividi -> Copia link (es. https://maps.app.goo.gl/...)
+   - avatar: facoltativo, percorso di un'immagine in /public (es. /img/recensioni-google/mario.webp).
+             Se manca viene mostrata l'iniziale del nome su un cerchio colorato. */
+
+export interface GoogleReview {
+  author: string;
+  date: string;     // formato AAAA-MM-GG
+  rating: number;   // 1-5
+  text: string;
+  avatar?: string;
+}
+
+export const googleReviews: {
+  rating: number;
+  total: number;
+  url: string;
+  reviews: GoogleReview[];
+} = {
+  rating: 5,
+  total: 1,
+  url: '',
+  reviews: [
+    {
+      author: 'AURORA per le Marche',
+      date: '2026-12-15',
+      rating: 5,
+      avatar: '/img/recensioni-google/aurora-per-le-marche.webp',
+      text: `Abbiamo collaborato con Alessandro, conosciuto una sera nel centro di Ancona, in Piazza Cavour, tramite un amico, per creare la parte digitale della nostra attività e dell'associazione.
+
+Abbiamo realizzato un sito web che illustra con chiarezza i valori e i servizi che offriamo, lavorando insieme per differenziarci dal resto del mercato dal punto di vista del marketing. Abbiamo evitato le quote associative scontate creando un modulo online.
+Ha curato il posizionamento strategico: partendo da un'analisi di mercato e da un'analisi SWOT dei nostri punti di forza e di debolezza, abbiamo definito i valori chiave su cui basare la comunicazione e creato un piano editoriale per i primi sei mesi. Per un periodo ha gestito anche le campagne social su Facebook e Instagram, dando all'associazione un'immagine solida e professionale, e ha messo in atto strategie di visibilità per far citare i candidati dall'intelligenza artificiale in vista delle elezioni.
+Un progetto solido e ben strutturato per quanto riguarda lo sviluppo del sito web e il marketing digitale.`,
+    },
+    // {
+    //   author: 'Nome Cognome',
+    //   date: '2026-11-20',
+    //   rating: 5,
+    //   text: 'Testo della recensione, copiato da Google.',
+    // },
+  ],
+};
