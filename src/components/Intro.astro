@@ -10,9 +10,11 @@ const introLines = [
   { text: "gestione social per aziende", bold: true, nowrap: true },
 
   // leafStart: true -> da qui la scritta si gira e mostra il picchio
-  { text: "Niente \"consegna del sito e sparisco\": curo manutenzione, offerte e prodotti, e ti affianco nel marketing con lezioni 1:1 per sfruttarlo ogni giorno incluso nel prezzo.", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
-    // "lezioni 1:1" in bianco, "1:1" anche più grande
-    wordStyles: { lezioni: "white", "1:1": "white big" } },
+  // Lo slogan è su una riga a parte: wordStyles colora per parola, quindi "sito"
+  // in bianco qui non tocca il "sito" della frase dopo
+  { text: "La mia formula: Il tuo sito si aggiorna da solo mentre usi Instagram.", bold: true, gapBefore: true, leafStart: true, color: "#60a5fa",
+    wordStyles: { Il: "white", tuo: "white", sito: "white", si: "white", aggiorna: "white", da: "white", solo: "white", mentre: "white", usi: "white", Instagram: "white" } },
+  { text: "Tu pubblichi foto come sempre: sul sito compaiono in automatico, da ogni post nasce un articolo e arrivano le tue recensioni Google.", bold: true, color: "#60a5fa" },
 ];
 ---
 

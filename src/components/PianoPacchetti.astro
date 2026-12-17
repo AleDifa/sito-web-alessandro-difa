@@ -15,6 +15,7 @@ export interface Package {
   features: string[]; // possono contenere link
   ideal: string;
   cta: string;
+  ctaSub?: string;    // seconda riga del pulsante, più piccola (es. "di nuova generazione")
   href: string;
   phone?: boolean;    // mostra "oppure chiama" sotto il pulsante (conversione Google Ads su tel:)
 }
@@ -92,7 +93,7 @@ const selected = defaultPkg ?? packages[0].id;
         class="plan-btn"
         href={p.href}
         {...(p.href.startsWith('https://wa.me/') && { target: '_blank', rel: 'noopener', title: 'Apre la chat WhatsApp' })}
-      >{p.cta}</a>
+      >{p.cta}{p.ctaSub && <span class="plan-btn-sub">{p.ctaSub}</span>}</a>
 
       {p.phone && (
         <p class="plan-phone">oppure chiama <a href={PHONE_HREF}>{PHONE_LABEL}</a></p>
@@ -348,6 +349,14 @@ const selected = defaultPkg ?? packages[0].id;
     text-transform: uppercase;
     text-decoration: none;
     transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .plan-btn-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
   }
   .plan-btn:hover { transform: translateY(-2px); background: var(--brand-strong-hover); }
   .plan-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }

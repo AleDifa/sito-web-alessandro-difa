@@ -16,13 +16,14 @@ interface Props {
   packages: Package[];
   defaultPkg?: string;
   included: Item[];
+  includedTable?: boolean; // "Cosa riceverai" come tabella a due colonne invece che elenco
   faqs: FaqItem[];
   faqBg?: string;    // foto di sfondo delle FAQ
   titleColor?: string; // colore dell'H1 (default rosso #842020)
 }
 
 const {
-  title, heading, sub, packages, defaultPkg, included, faqs,
+  title, heading, sub, packages, defaultPkg, included, includedTable = false, faqs,
   faqBg = '/img/sfondo-cristalli-quarzo.webp',
   titleColor,
 } = Astro.props;
@@ -55,16 +56,35 @@ const titleLines = Array.isArray(title) ? title : [title];
   <div class="ps-container">
     <h2 id="ricevi-title" class="block-title">Cosa riceverai</h2>
 
-    <ul class="inc-list">
-      {included.map((it) => (
-        <li>
-          <span class="check" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg>
-          </span>
-          <span><strong>{it.title}</strong>: {it.text}</span>
-        </li>
-      ))}
-    </ul>
+    {includedTable ? (
+      <table class="inc-table">
+        <thead>
+          <tr>
+            <th scope="col">Lavoro</th>
+            <th scope="col">Cos'è</th>
+          </tr>
+        </thead>
+        <tbody>
+          {included.map((it) => (
+            <tr>
+              <th scope="row">{it.title}</th>
+              <td>{it.text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : (
+      <ul class="inc-list">
+        {included.map((it) => (
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg>
+            </span>
+            <span><strong>{it.title}</strong>: {it.text}</span>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>
 
@@ -227,6 +247,50 @@ const titleLines = Array.isArray(title) ? title : [title];
     color: var(--ink-dim);
   }
   .inc-list strong { color: var(--ink); font-weight: 600; }
+
+  /* Tabella a due colonne (stesso stile del glossario di /servizi) */
+  .inc-table {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .inc-table thead th {
+    padding: 14px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    color: #378fe9;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .inc-table tbody th,
+  .inc-table td {
+    padding: 18px 24px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .inc-table tbody th {
+    width: 32%;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .inc-table td {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  @media (max-width: 640px) {
+    .inc-table tbody th { width: 38%; font-size: 14.5px; }
+    .inc-table tbody th,
+    .inc-table td,
+    .inc-table thead th { padding: 12px; }
+    .inc-table td { font-size: 14px; }
+  }
 
   /* ================= FAQ ================= */
   /* Foto come sfondo della sezione, intera e senza deformarla (vedi "contain" sotto).

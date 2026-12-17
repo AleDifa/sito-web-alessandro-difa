@@ -18,6 +18,7 @@ const packages = [
     title: 'Sito vetrina',
     subtitle: 'La tua attività online, chiara e credibile',
     price: '400',
+    note: '<span>Pagabile anche a rate</span>',
     features: [
       '1 o 2 pagine ordinate e veloci',
       'Chi sei, cosa fai e come contattarti',
@@ -36,16 +37,17 @@ const packages = [
     badge: 'Top',
     kicker: 'Il più richiesto',
     title: 'Sito web professionale',
-    subtitle: 'Costruito per portarti clienti',
+    subtitle: 'Si aggiorna da solo con il tuo Instagram',
     price: '1.300',
+    note: '<span>Pagabile anche a rate</span>',
     features: [
-      'Pagine dedicate a ogni tuo servizio',
-      'SEO per apparire su Google',
-      'Ottimizzazione per ChatGPT e Gemini',
+      'I tuoi post compaiono sul sito in automatico',
+      'Da ogni post nasce un articolo sul tuo servizio',
+      'SEO per Google e ottimizzazione per ChatGPT e Gemini',
       'Testi scritti per trasformare visite in richieste',
       'Collegamento profili: social, Maps, WhatsApp Business',
     ],
-    ideal: 'professionisti, studi e aziende che vogliono acquisire clienti online.',
+    ideal: 'attività che usano Instagram ma vogliono farsi trovare da chi non le conosce ancora. Nessuno cerca "corso di ceramica" su Instagram: lo cerca su Google.',
     cta: 'Chiedi info sul sito professionale',
     href: whatsapp('Ciao Alessandro, vorrei informazioni sul sito web professionale'),
     phone: true,
@@ -54,12 +56,18 @@ const packages = [
 const defaultPkg = 'sito-professionale';
 
 /* ================= COSA RICEVERAI ================= */
+/* Su questa pagina diventa una tabella a due colonne (includedTable) */
 const included = [
-  { title: 'Foto di tua proprietà', text: 'scattate da me, se siamo vicini, o create apposta per te' },
-  { title: 'Visibilità su Google e IA', text: 'SEO e GEO inclusi, per farti trovare su Google e citare da ChatGPT e Gemini' },
-  chatDiretta,
-  { title: 'Sito su misura', text: 'fatto a codice o con WordPress, a seconda delle tue esigenze' },
-  { title: 'Dominio e sito tuoi', text: 'il dominio è intestato a te e il sito è di tua proprietà' },
+  { title: 'Sito su misura', text: 'Fatto a codice o con WordPress, a seconda delle tue esigenze.' },
+  { title: 'Post di Instagram sul sito', text: 'Le foto che pubblichi su Instagram compaiono sul sito in automatico (sito professionale).' },
+  { title: 'Un articolo per ogni post', text: 'Da ogni post nasce un articolo sul tuo servizio, che Google può trovare e mostrare (sito professionale).' },
+  { title: 'Recensioni Google sul sito', text: 'Le recensioni della tua scheda Google Maps compaiono anche sul sito (sito professionale).' },
+  { title: 'Visibilità su Google e IA', text: 'SEO e GEO inclusi, per farti trovare su Google e citare da ChatGPT e Gemini.' },
+  { title: 'Testi che portano richieste', text: 'Testi scritti per trasformare chi visita il sito in un contatto.' },
+  { title: 'Presenza su portali e directory', text: 'Inserisco la tua attività su Bing Places, Rete Imprese, Rete Italia, portali e riviste di settore: serve a farti citare dal maggior numero di siti possibile, così diventi più autorevole agli occhi di Google.' },
+  { title: 'Foto di tua proprietà', text: 'Scattate da me, se siamo vicini, o create apposta per te.' },
+  { title: chatDiretta.title, text: 'Supporto h24 :)' },
+  { title: 'Dominio e sito tuoi', text: 'Il dominio è intestato a te e il sito è di tua proprietà.' },
 ];
 
 /* ================= FAQ ================= */
@@ -132,6 +140,7 @@ const schema = [
   packages={packages}
   defaultPkg={defaultPkg}
   included={included}
+  includedTable
   faqs={faqs}
 />
 <Footer />

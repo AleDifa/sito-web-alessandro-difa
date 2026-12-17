@@ -19,15 +19,16 @@ const services = [
     id: 'siti-web',
     title: 'Realizzazione siti web',
     link: '/realizzazione-siti-web',
-    desc: 'Siti su misura, scritti in codice o su WordPress, veloci da caricare e costruiti per farsi trovare su Google e per essere citati dagli assistenti IA come ChatGPT e Gemini.',
+    desc: 'Siti di nuova generazione che si aggiornano da soli con il tuo Instagram: tu pubblichi come sempre, il sito si riempie di contenuti e ti fa trovare su Google, ChatGPT e Gemini.',
     includes: [
-      'Landing page di una pagina o sito professionale con più pagine',
-      'Testi e codice ottimizzati per la SEO e la GEO',
-      'Versione per smartphone veloce e ordinata',
-      'Assistenza, aggiornamenti e restyling dopo la pubblicazione',
+      'Sito vetrina di 1 o 2 pagine, oppure sito professionale con più pagine',
+      'Nel sito professionale i tuoi post compaiono sul sito in automatico',
+      'Da ogni post nasce un articolo sul tuo servizio',
+      'SEO per Google e ottimizzazione per ChatGPT e Gemini',
+      'Testi scritti per trasformare visite in richieste',
     ],
-    ideal: 'professionisti, studi, attività locali e aziende che vogliono più contatti dal web.',
-    price: 'da 400€ per un sito leggero, da 1.300€ per un sito professionale.',
+    ideal: 'attività che usano Instagram ma vogliono farsi trovare da chi non le conosce ancora. Nessuno cerca "corso di ceramica" su Instagram: lo cerca su Google.',
+    price: 'da 400€ per un sito vetrina, da 1.300€ per un sito professionale.',
   },
   {
     id: 'ecommerce',
@@ -173,14 +174,12 @@ const schema = [
 
         <header class="page-intro">
           <h1 class="section-title">Servizi di web design e marketing ad Ancona</h1>
-          <p class="section-subtitle">
-            Sono Alessandro DiFa e aiuto le attività di Ancona e delle Marche a farsi trovare e scegliere online.
-            Realizzo siti web ed e-commerce, foto e video aziendali, gestisco i social e la scheda Google Maps,
-            e analizzo mercato e dati per decidere dove puntare.
+          <p class="section-subtitle intro-gap">
+            Realizzo siti web ed e-commerce di nuova generazione.
           </p>
           <p class="section-subtitle">
-            Ogni servizio si può scegliere da solo o insieme agli altri. Qui sotto trovi cosa include,
-            per chi è pensato e, dove possibile, il prezzo di partenza.
+            Qui sotto trovi cosa include ogni servizio: per informazioni più dettagliate
+            clicca il link in ciascuna scheda.
           </p>
         </header>
 
@@ -331,6 +330,11 @@ const schema = [
 
   .page-intro .section-subtitle {
     margin-bottom: 12px;
+  }
+
+  /* Stacco tra il titolo e il testo */
+  .page-intro .intro-gap {
+    margin-top: 40px;
   }
 
   /* ===== Indice in stile libro ===== */
