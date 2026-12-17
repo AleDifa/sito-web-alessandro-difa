@@ -81,10 +81,11 @@ const googleG = [
                     </span>
                   )}
                   <div class="gr-who">
-                    <p class="gr-author" title={r.author}>{r.author}</p>
-                    {r.website && (
-                      <a class="gr-site" href={`https://${r.website}`} target="_blank" rel="noopener">{r.website}</a>
-                    )}
+                    <p class="gr-author" title={r.author}>
+                      {r.website ? (
+                        <a href={`https://${r.website}`} target="_blank" rel="noopener" title={`Apre ${r.website}`}>{r.author}</a>
+                      ) : r.author}
+                    </p>
                     <time class="gr-date" datetime={r.date}>{formatDate(r.date)}</time>
                   </div>
                   <svg class="gr-g" viewBox="0 0 24 24" aria-hidden="true">
@@ -252,16 +253,17 @@ const googleG = [
   }
 
   .gr-who { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-  .gr-site {
-    max-width: 100%;
-    font-size: 13px;
-    font-weight: 600;
-    color: #1d4ed8;
+  /* Nome cliccabile: porta al sito di chi ha scritto la recensione */
+  .gr-author a {
+    color: inherit;
     text-decoration: none;
-    overflow-wrap: anywhere; /* dominio intero, va a capo se la scheda è stretta */
   }
-  .gr-site:hover,
-  .gr-site:focus-visible { text-decoration: underline; }
+  .gr-author a:hover,
+  .gr-author a:focus-visible {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .gr-author {
     margin: 0;
     font-size: 17px;
