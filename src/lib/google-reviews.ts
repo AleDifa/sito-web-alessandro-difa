@@ -26,9 +26,28 @@ export const googleReviews: {
   reviews: GoogleReview[];
 } = {
   rating: 5,
-  total: 1,
+  total: 3,
   url: 'https://search.google.com/local/reviews?placeid=ChIJq4HS1XsSCEIRzKYebTKEn6k',
   reviews: [
+    {
+      author: 'Conero Surf Club',
+      date: '2026-12-17',
+      rating: 5,
+      avatar: '/img/recensioni-google/conero-surf-club.webp',
+      website: 'conerosurfclub.it',
+      text: `Abbiamo collaborato con Alessandro per la creazione del nostro sito web professionale, partendo da una base che avevamo già preparato.
+Alessandro ha compreso immediatamente le nostre esigenze, valorizzando al meglio il materiale iniziale e creando un sito ben progettato, moderno ed estremamente intuitivo.
+Nel corso del tempo, ci ha supportato con grande professionalità e disponibilità.
+È sempre stato attento alle nuove funzionalità di cui avevamo bisogno, occupandosi di modifiche grafiche e dell'aggiornamento di eventi, fotografie e temi, ogni volta che si è reso necessario.
+Se dovessimo descrivere Alessandro in tre semplici parole: affidabile, rapido e disponibile.
+Grazie.`,
+    },
+    {
+      author: 'Riccardo Damiani',
+      date: '2026-12-17',
+      rating: 5,
+      text: 'Veramente bravo!',
+    },
     {
       author: 'AURORA per le Marche',
       date: '2026-12-15',
