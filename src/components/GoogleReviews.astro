@@ -58,14 +58,12 @@ const googleG = [
 
           <p class="gr-count">Basato su <strong>{count} {count === 1 ? 'recensione' : 'recensioni'}</strong></p>
 
-          {url ? (
-            <a class="gr-google" href={url} target="_blank" rel="noopener" aria-label="Vedi tutte le recensioni su Google">
-              <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span>
-            </a>
-          ) : (
-            <span class="gr-google" aria-label="Google">
-              <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span>
-            </span>
+          <span class="gr-google" role="img" aria-label="Google">
+            <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span>
+          </span>
+
+          {url && (
+            <a class="gr-all" href={url} target="_blank" rel="noopener">Leggi tutte le recensioni →</a>
           )}
         </div>
 
@@ -84,6 +82,9 @@ const googleG = [
                   )}
                   <div class="gr-who">
                     <p class="gr-author" title={r.author}>{r.author}</p>
+                    {r.website && (
+                      <a class="gr-site" href={`https://${r.website}`} target="_blank" rel="noopener">{r.website}</a>
+                    )}
                     <time class="gr-date" datetime={r.date}>{formatDate(r.date)}</time>
                   </div>
                   <svg class="gr-g" viewBox="0 0 24 24" aria-hidden="true">
@@ -167,8 +168,16 @@ const googleG = [
     line-height: 1.1;
     text-decoration: none;
   }
-  a.gr-google:hover,
-  a.gr-google:focus-visible { opacity: 0.8; }
+  .gr-all {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d4ed8; /* stesso blu dei link di GoogleBusiness */
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .gr-all:hover,
+  .gr-all:focus-visible { color: #1e40af; }
   .g-b { color: #4285F4; } .g-r { color: #EA4335; } .g-y { color: #FBBC05; } .g-g { color: #34A853; }
 
   /* Stelle */
@@ -242,7 +251,17 @@ const googleG = [
     font-weight: 600;
   }
 
-  .gr-who { min-width: 0; flex: 1; }
+  .gr-who { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+  .gr-site {
+    max-width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    overflow-wrap: anywhere; /* dominio intero, va a capo se la scheda è stretta */
+  }
+  .gr-site:hover,
+  .gr-site:focus-visible { text-decoration: underline; }
   .gr-author {
     margin: 0;
     font-size: 17px;
@@ -388,7 +407,7 @@ const googleG = [
     track.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
       const card = target.closest<HTMLElement>('.gr-card');
-      if (!card) return;
+      if (!card || target.closest('a')) return; // il link al sito non chiude la scheda
       if (card.classList.contains('is-open')) {
         if (window.getSelection()?.toString()) return; // stava selezionando del testo
         setOpen(card, false);

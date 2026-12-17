@@ -188,5 +188,32 @@ const schema = {
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
     <slot />
     <CookieBanner />
+
+    {/* Conversioni Google Ads: clic su WhatsApp e sul telefono.
+        Invia qualcosa solo se gtag esiste, cioè dopo "Accetta" nel banner cookie
+        (gtag e il config AW-11087416413 li carica CookieBanner). */}
+    <script is:inline>
+      if (!window.__adsClickTracking) {
+        window.__adsClickTracking = true;
+
+        document.addEventListener('click', function (e) {
+          var link = e.target.closest && e.target.closest('a[href]');
+          if (!link || typeof window.gtag !== 'function') return;
+          var href = link.getAttribute('href');
+
+          if (/wa\.me|whatsapp/i.test(href)) {
+            window.gtag('event', 'conversion', {
+              send_to: 'AW-11087416413/mq-WCMSqt84dEN2Y8qYp',
+              value: 1.0,
+              currency: 'EUR'
+            });
+          } else if (/^tel:/i.test(href)) {
+            window.gtag('event', 'conversion', {
+              send_to: 'AW-11087416413/QQUsCMeqt84dEN2Y8qYp'
+            });
+          }
+        }, true);
+      }
+    </script>
   </body>
 </html>

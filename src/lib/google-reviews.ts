@@ -5,8 +5,8 @@
 
    - rating: media delle stelle mostrata da Google (es. 4.9)
    - total:  numero totale di recensioni su Google
-   - url:    link alla scheda Google (pulsante "Vedi tutte su Google").
-             Su Google Maps: Condividi -> Copia link (es. https://maps.app.goo.gl/...)
+   - url:    pagina con tutte le recensioni della scheda Google ("Leggi tutte le recensioni →")
+   - website: facoltativo, dominio di chi ha scritto la recensione, mostrato sotto il nome
    - avatar: facoltativo, percorso di un'immagine in /public (es. /img/recensioni-google/mario.webp).
              Se manca viene mostrata l'iniziale del nome su un cerchio colorato. */
 
@@ -16,6 +16,7 @@ export interface GoogleReview {
   rating: number;   // 1-5
   text: string;
   avatar?: string;
+  website?: string; // dominio di chi scrive, senza https:// (es. auroraperlemarche.eu)
 }
 
 export const googleReviews: {
@@ -26,13 +27,14 @@ export const googleReviews: {
 } = {
   rating: 5,
   total: 1,
-  url: '',
+  url: 'https://search.google.com/local/reviews?placeid=ChIJq4HS1XsSCEIRzKYebTKEn6k',
   reviews: [
     {
       author: 'AURORA per le Marche',
       date: '2026-12-15',
       rating: 5,
       avatar: '/img/recensioni-google/aurora-per-le-marche.webp',
+      website: 'auroraperlemarche.eu',
       text: `Abbiamo collaborato con Alessandro, conosciuto una sera nel centro di Ancona, in Piazza Cavour, tramite un amico, per creare la parte digitale della nostra attività e dell'associazione.
 
 Abbiamo realizzato un sito web che illustra con chiarezza i valori e i servizi che offriamo, lavorando insieme per differenziarci dal resto del mercato dal punto di vista del marketing. Abbiamo evitato le quote associative scontate creando un modulo online.

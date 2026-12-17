@@ -6,13 +6,15 @@
    - La scelta resta salvata; si cambia dal link "Preferenze cookie" nel footer.
    ===================================================================== */
 const GA_ID = 'G-BB91F3XBC6';
+const ADS_ID = 'AW-11087416413'; // Google Ads: conversioni (clic su WhatsApp e telefono, vedi Layout.astro)
 ---
 
 <div id="cookie-banner" class="cookie-banner" role="dialog"
-  aria-labelledby="cookie-title" aria-describedby="cookie-text" data-ga={GA_ID} hidden>
+  aria-labelledby="cookie-title" aria-describedby="cookie-text" data-ga={GA_ID} data-ads={ADS_ID} hidden>
   <p id="cookie-title" class="cookie-title">Cookie</p>
   <p id="cookie-text">
-    Uso solo cookie tecnici e, se accetti, Google Analytics per contare le visite in forma aggregata.{' '}
+    Uso solo cookie tecnici e, se accetti, Google Analytics per contare le visite in forma aggregata
+    e Google Ads per misurare i contatti arrivati dagli annunci.{' '}
     <a href="/cookie-policy">Cookie policy</a> · <a href="/privacy-policy">Privacy policy</a>
   </p>
   <div class="cookie-actions">
@@ -26,6 +28,7 @@ const GA_ID = 'G-BB91F3XBC6';
   const KEY = 'cookie-consent-v1';
   const banner = document.getElementById('cookie-banner');
   const GA_ID = banner?.dataset.ga ?? '';
+  const ADS_ID = banner?.dataset.ads ?? '';
 
   function loadAnalytics() {
     if (!GA_ID || window.gtag) return;
@@ -34,18 +37,19 @@ const GA_ID = 'G-BB91F3XBC6';
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', GA_ID);
+    if (ADS_ID) window.gtag('config', ADS_ID); // senza questo le conversioni AW-... non partono
     const s = document.createElement('script');
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(s);
   }
 
-  // Alla revoca cancella i cookie _ga, _ga_XXXX già scritti
+  // Alla revoca cancella i cookie _ga, _ga_XXXX (Analytics) e _gcl_* (Google Ads) già scritti
   function clearAnalyticsCookies() {
     const host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';')
       .map((c) => c.split('=')[0].trim())
-      .filter((name) => name.startsWith('_ga'))
+      .filter((name) => name.startsWith('_ga') || name.startsWith('_gcl'))
       .forEach((name) => {
         document.cookie = `${name}=; Max-Age=0; path=/`;
         document.cookie = `${name}=; Max-Age=0; path=/; domain=.${host}`;

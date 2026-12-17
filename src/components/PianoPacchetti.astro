@@ -16,7 +16,11 @@ export interface Package {
   ideal: string;
   cta: string;
   href: string;
+  phone?: boolean;    // mostra "oppure chiama" sotto il pulsante (conversione Google Ads su tel:)
 }
+
+const PHONE_HREF = 'tel:+393924588449';
+const PHONE_LABEL = '392 4588449';
 
 interface Props {
   packages: Package[];
@@ -89,6 +93,10 @@ const selected = defaultPkg ?? packages[0].id;
         href={p.href}
         {...(p.href.startsWith('https://wa.me/') && { target: '_blank', rel: 'noopener', title: 'Apre la chat WhatsApp' })}
       >{p.cta}</a>
+
+      {p.phone && (
+        <p class="plan-phone">oppure chiama <a href={PHONE_HREF}>{PHONE_LABEL}</a></p>
+      )}
     </article>
   ))}
 </div>
@@ -343,6 +351,21 @@ const selected = defaultPkg ?? packages[0].id;
   }
   .plan-btn:hover { transform: translateY(-2px); background: var(--brand-strong-hover); }
   .plan-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  .plan-phone {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 15px;
+    color: var(--ink-dim);
+  }
+  .plan-phone a {
+    color: var(--brand);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+  .plan-phone a:hover { color: var(--brand-strong-hover); }
 
   .checks li :global(a) { color: var(--brand); }
   .checks li :global(a:hover) { color: var(--brand-hover); }
