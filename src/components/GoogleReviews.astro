@@ -86,7 +86,7 @@ const googleG = [
                         <a href={`https://${r.website}`} target="_blank" rel="noopener" title={`Apre ${r.website}`}>{r.author}</a>
                       ) : r.author}
                     </p>
-                    <time class="gr-date" datetime={r.date}>{formatDate(r.date)}</time>
+                    {r.date && <time class="gr-date" datetime={r.date}>{formatDate(r.date)}</time>}
                   </div>
                   <svg class="gr-g" viewBox="0 0 24 24" aria-hidden="true">
                     {googleG.map(([d, fill]) => <path d={d} fill={fill} />)}

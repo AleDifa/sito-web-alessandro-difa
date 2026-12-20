@@ -12,7 +12,7 @@
 
 export interface GoogleReview {
   author: string;
-  date: string;     // formato AAAA-MM-GG
+  date?: string;    // formato AAAA-MM-GG; se manca la data non viene mostrata
   rating: number;   // 1-5
   text: string;
   avatar?: string;
@@ -26,7 +26,7 @@ export const googleReviews: {
   reviews: GoogleReview[];
 } = {
   rating: 5,
-  total: 3,
+  total: 4,
   url: 'https://search.google.com/local/reviews?placeid=ChIJq4HS1XsSCEIRzKYebTKEn6k',
   reviews: [
     {
@@ -43,10 +43,11 @@ Se dovessimo descrivere Alessandro in tre semplici parole: affidabile, rapido e 
 Grazie.`,
     },
     {
-      author: 'Riccardo Damiani',
-      date: '2026-12-17',
+      author: 'Anastasia',
+      date: '2026-12-19',
       rating: 5,
-      text: 'Veramente bravo!',
+      avatar: '/img/recensioni-google/anastasia.webp',
+      text: `Working with Alessandro on our SEO was one of the best decisions we made for my company. In 6/8 months, our organic traffic grew. Then built a clear content strategy around what our customers actually search for, which brought us more qualified leads and new clients every month. Communication was always clear, and the monthly reports explained results in plain language, with no jargon. He is professional, reliable and always available to answer questions. Highly recommended for any business that wants real, measurable growth from search`,
     },
     {
       author: 'AURORA per le Marche',
@@ -59,6 +60,12 @@ Grazie.`,
 Abbiamo realizzato un sito web che illustra con chiarezza i valori e i servizi che offriamo, lavorando insieme per differenziarci dal resto del mercato dal punto di vista del marketing. Abbiamo evitato le quote associative scontate creando un modulo online.
 Ha curato il posizionamento strategico: partendo da un'analisi di mercato e da un'analisi SWOT dei nostri punti di forza e di debolezza, abbiamo definito i valori chiave su cui basare la comunicazione e creato un piano editoriale per i primi sei mesi. Per un periodo ha gestito anche le campagne social su Facebook e Instagram, dando all'associazione un'immagine solida e professionale, e ha messo in atto strategie di visibilità per far citare i candidati dall'intelligenza artificiale in vista delle elezioni.
 Un progetto solido e ben strutturato per quanto riguarda lo sviluppo del sito web e il marketing digitale.`,
+    },
+    {
+      author: 'Riccardo Damiani',
+      date: '2026-12-17',
+      rating: 5,
+      text: 'Veramente bravo!',
     },
     // {
     //   author: 'Nome Cognome',
