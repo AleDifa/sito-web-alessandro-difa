@@ -26,9 +26,16 @@ export const googleReviews: {
   reviews: GoogleReview[];
 } = {
   rating: 5,
-  total: 4,
+  total: 5,
   url: 'https://search.google.com/local/reviews?placeid=ChIJq4HS1XsSCEIRzKYebTKEn6k',
   reviews: [
+    {
+      author: 'Ambra Tarallo',
+      date: '2026-12-21',
+      rating: 5,
+      avatar: '/img/recensioni-google/ambra-tarallo.webp',
+      text: 'Professionista serio, rapido e super disponibile! Ha gestito la migrazione completa del nostro sito e-commerce con grande precisione e attenzione, risolvendo ogni dettaglio tecnico senza alcun disservizio. Consigliatissimo a chi cerca competenza e affidabilità.',
+    },
     {
       author: 'Conero Surf Club',
       date: '2026-12-17',
