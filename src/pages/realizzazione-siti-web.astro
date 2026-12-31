@@ -39,14 +39,14 @@ const packages = [
     title: 'Sito web professionale',
     subtitle: 'Si aggiorna da solo con il tuo Instagram 📸✨',
     price: '1.300',
-    note: '<span>Pagabile anche a rate</span>',
+    fixed: true,
+    note: '<span>Gestione, SEO e assistenza incluse per 1 anno</span> · pagabile anche a rate',
     features: [
       'I tuoi post compaiono sul sito in automatico come foto nuove',
       'Da ogni post nasce un articolo sul tuo servizio, che intercetta chi lo cerca su Google',
-      'SEO per Google e per comparire nelle risposte di ChatGPT, Gemini e Perplexity',
-      'Collegamento profili digitali a 360°: social, Maps, WhatsApp, giornali',
+      '<strong>SEO inclusa per il primo anno</strong>: aggiorno il sito con le parole chiave migliori per farti trovare su Google e nelle risposte di ChatGPT, Gemini e Perplexity',
+      'Collegamento profili digitali a 360°: social, giornali, Google Maps, WhatsApp e altro',
       'Pagina promozionale dedicata a prodotti e servizi',
-      'Assistenza 24h per sempre',
     ],
     ideal: 'attività che usano Instagram ma vogliono farsi trovare da chi non le conosce ancora. Nessuno cerca "corso di ceramica" su Instagram: lo cerca su Google.',
     cta: 'Chiedi info sul sito professionale',
@@ -111,8 +111,10 @@ const faqs = [
   },
 ];
 
-const seoTitle = "Creazione siti web: pacchetti e prezzi | Alessandro DiFa";
-const seoDescription = "Siti web su misura e landing page: scegli il pacchetto più adatto, con SEO per Google e assistenti IA.";
+// La home punta sulla ricerca locale ("realizzazione siti web Ancona"),
+// questa pagina su pacchetti e prezzi: così non si fanno concorrenza su Google.
+const seoTitle = "Prezzi siti web: pacchetti da 400€ | Alessandro DiFa";
+const seoDescription = "Pacchetti e prezzi per il tuo sito web: sito vetrina da 400€, sito professionale da 1.300€, pagabili anche a rate. SEO per Google e assistenti IA inclusa.";
 const path = '/realizzazione-siti-web';
 
 /* SCHEMA / JSON-LD: Service + FAQPage + DefinedTerm (GEO) + Breadcrumb. */
@@ -135,7 +137,7 @@ const schema = [
 <Layout title={seoTitle} description={seoDescription} schema={schema} theme="dark">
 <Navbar />
 <PacchettiServizio
-  title="Realizzazione siti web"
+  title={["Siti web:", "pacchetti e prezzi"]}
   heading="Scegli il pacchetto più adatto"
   sub="Due soluzioni, prezzi chiari. Il sito resta sempre tuo."
   packages={packages}

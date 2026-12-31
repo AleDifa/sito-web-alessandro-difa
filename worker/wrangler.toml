@@ -1,0 +1,21 @@
+# Worker "verifica-ia": vedi src/index.ts
+name = "verifica-ia"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+# Indirizzo pubblico: https://verifica-ia.alessandro-difa93.workers.dev
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Siti che possono usare il worker (il sito vero e quello in prova sul computer)
+ALLOWED_ORIGINS = "https://alessandrodifa.com,http://localhost:4321"
+# Prove al giorno per persona e in totale: proteggono il credito di Claude
+MAX_PER_IP_PER_DAY = "3"
+MAX_PER_DAY = "30"
+
+# Contatori delle prove. L'id si ottiene con:
+#   npx wrangler kv namespace create LIMITS
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "ae4d6020c25f4d7bbfe5a9122340e6cb"

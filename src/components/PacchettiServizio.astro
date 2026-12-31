@@ -37,10 +37,11 @@ const titleLines = Array.isArray(title) ? title : [title];
   <div class="ps-container">
     <header class="page-head">
       <h1 class="hero-title" style={titleColor ? `color: ${titleColor}` : undefined}>
-        {titleLines.map((t) => (
-          <span class="title-line">
+        {/* Spazio tra le righe: a schermo vanno a capo, ma nel testo dell'H1 non si attaccano */}
+        {titleLines.map((t, li) => (
+          <>{li > 0 && ' '}<span class="title-line">
             {t.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="title-word">{w}</span></>)}
-          </span>
+          </span></>
         ))}
       </h1>
       <h2 id="pacchetti-title" class="page-title">{heading}</h2>

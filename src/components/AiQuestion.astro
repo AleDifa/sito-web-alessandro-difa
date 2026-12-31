@@ -1,9 +1,18 @@
 ---
-/* Sezione semplice: la domanda "ti trovano su Google e sulle IA?" + spiegazione GEO */
+/* Home, subito dopo l'Intro: perché il sito di nuova generazione aiuta SEO e GEO,
+   poi la domanda "ti trovano su Google e sulle IA?" e la prova dal vivo.
+
+   La prova: il visitatore scrive servizio, città e (se vuole) il nome della sua attività.
+   Il worker Cloudflare "verifica-ia" (cartella worker/) chiede a Claude, con ricerca sul web
+   da quella città, chi consiglierebbe; il riquadro mostra i nomi e se l'attività c'è.
+   Senza indirizzo del worker (src/lib/verifica-ia.ts) o senza JavaScript, la ricerca
+   apre Google in una nuova scheda. */
+import { VERIFICA_IA_URL } from '../lib/verifica-ia';
 ---
 
 <section class="ai-question" aria-labelledby="ai-question-title">
   <div class="ai-question__inner">
+    {/* 1. La domanda */}
     <h2 id="ai-question-title" class="ai-question__title">
       Quando una persona chiede consiglio a Google e all'intelligenza artificiale
       (ChatGpt<img src="/img/icons/chatgpt.svg" alt="" aria-hidden="true" width="24" height="24" />,
@@ -12,12 +21,326 @@
       trova te o i tuoi competitor?
     </h2>
 
+    {/* 2. La prova */}
+    <form
+      class="vi-form"
+      action="https://www.google.com/search"
+      method="get"
+      target="_blank"
+      data-endpoint={VERIFICA_IA_URL}
+      data-verifica-ia
+    >
+      <div class="vi-fields">
+        <div class="vi-field">
+          <label for="vi-servizio">Il tuo servizio</label>
+          <input id="vi-servizio" name="q" type="text" placeholder="es. parrucchiere" maxlength="60" autocomplete="off" required />
+        </div>
+        <div class="vi-field">
+          <label for="vi-citta">Città</label>
+          <input id="vi-citta" name="citta" type="text" placeholder="es. Ancona" maxlength="40" autocomplete="address-level2" required />
+        </div>
+        <div class="vi-field vi-field--wide">
+          <label for="vi-attivita">Il nome della tua attività <span class="vi-optional">(facoltativo)</span></label>
+          <input id="vi-attivita" name="attivita" type="text" placeholder="es. Salone Maria" maxlength="60" autocomplete="organization" />
+        </div>
+      </div>
+      <input type="hidden" name="pws" value="0" />
+      <input type="hidden" name="hl" value="it" />
+      <input type="hidden" name="gl" value="it" />
+      <button type="submit" class="vi-btn" data-ga-event="verifica_ia">
+        {VERIFICA_IA_URL ? "Chiedi all'intelligenza artificiale" : 'Cerca su Google'}
+      </button>
+    </form>
+
+    {/* 3. Perché il sito di nuova generazione aiuta a comparire (collega all'Intro sopra) */}
     <p class="ai-question__text">
-      Si chiama <strong>GEO</strong>: rendere i contenuti del tuo sito citabili per l'intelligenza
-      artificiale. <a href="/come-apparire-su-chatgpt#cos-e-la-geo">Scopri cos'è la GEO →</a>
+      Più il tuo sito ha contenuti nuovi e utili, più è facile che Google e l'intelligenza
+      artificiale lo trovino e lo consiglino. Con il sito di nuova generazione succede da solo:
+      ogni post su Instagram diventa un nuovo articolo, con <strong>SEO</strong> (per Google)
+      e <strong>GEO</strong> (per l'intelligenza artificiale) già integrate.
+      <a href="/come-apparire-su-chatgpt#cos-e-la-geo">Scopri cos'è la GEO →</a>
     </p>
   </div>
+
+  {/* Riquadro con la risposta (si apre sopra la pagina) */}
+  <dialog class="vi-dialog" aria-labelledby="vi-title" data-verifica-ia-dialog>
+    <div class="vi-card">
+      <button type="button" class="vi-close" aria-label="Chiudi" data-vi-close>×</button>
+      <p class="vi-kicker">Cosa risponde l'intelligenza artificiale a chi cerca</p>
+      <h3 id="vi-title" class="vi-query" data-vi-query></h3>
+
+      <div class="vi-loading" data-vi-loading role="status">
+        <span class="vi-spinner" aria-hidden="true"></span>
+        <p>Sto chiedendo all'intelligenza artificiale, come farebbe un tuo cliente. Ci vogliono circa 20 secondi.</p>
+      </div>
+
+      <div class="vi-result" data-vi-result hidden>
+        <p class="vi-verdict" data-vi-verdict></p>
+        {/* La risposta dell'IA, copiata così com'è */}
+        <div class="vi-answer" data-vi-answer></div>
+        <p class="vi-note" data-vi-note></p>
+      </div>
+
+      <p class="vi-error" data-vi-error hidden></p>
+
+      <a class="vi-cta" data-vi-cta href="https://wa.me/393924588449" target="_blank" rel="noopener" data-ga-event="verifica_ia_whatsapp" hidden>
+        Scrivimi su WhatsApp
+      </a>
+    </div>
+  </dialog>
 </section>
+
+<script>
+  const WHATSAPP = 'https://wa.me/393924588449';
+
+  // "ancona" -> "Ancona", "porto san giorgio" -> "Porto San Giorgio"
+  const maiuscole = (c: string) => c.replace(/(^|[\s'-])(\p{L})/gu, (_m, sep: string, l: string) => sep + l.toUpperCase());
+  // "a Recanati" ma "ad Ancona"
+  const aCitta = (c: string) => {
+    const città = maiuscole(c);
+    return /^A/.test(città) ? `ad ${città}` : `a ${città}`;
+  };
+
+  const ERRORI: Record<string, string> = {
+    limite_persona: 'Hai già fatto tutte le prove di oggi. Torna domani, oppure scrivimi su WhatsApp e la facciamo insieme.',
+    limite_giornaliero: 'Oggi sono state fatte tante prove e il servizio è in pausa fino a domani. Intanto puoi scrivermi su WhatsApp.',
+    input: 'Scrivi il servizio che offri, per esempio "parrucchiere".',
+  };
+  const ERRORE_GENERICO = 'Qualcosa non ha funzionato. Riprova tra qualche minuto.';
+
+  type Risultato = {
+    ok: true;
+    servizio: string;
+    citta: string;
+    attivita: string;
+    risposta: string;    // testo dell'IA, invariato
+    consigliati: number; // quante attività nomina
+    presente: boolean;
+    nome_trovato: string | null;
+    rimaste: number;
+  };
+
+  function setup(form: HTMLFormElement) {
+    const endpoint = form.dataset.endpoint ?? '';
+    const dialog = document.querySelector<HTMLDialogElement>('[data-verifica-ia-dialog]');
+    const $ = <T extends HTMLElement>(sel: string) => dialog?.querySelector<T>(sel) ?? null;
+    const servizioEl = form.querySelector<HTMLInputElement>('#vi-servizio')!;
+    const cittaEl = form.querySelector<HTMLInputElement>('#vi-citta')!;
+    const attivitaEl = form.querySelector<HTMLInputElement>('#vi-attivita')!;
+
+    // Città del visitatore, chiesta una volta sola quando inizia a compilare
+    let cittaChiesta = false;
+    form.addEventListener('focusin', () => {
+      if (cittaChiesta || !endpoint) return;
+      cittaChiesta = true;
+      fetch(`${endpoint}/citta`)
+        .then((r) => r.json())
+        .then((d: { citta?: string | null }) => {
+          if (d.citta && !cittaEl.value) cittaEl.value = d.citta;
+        })
+        .catch(() => {});
+    });
+
+    dialog?.querySelector('[data-vi-close]')?.addEventListener('click', () => dialog.close());
+    // Clic fuori dal riquadro: chiude
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const servizio = servizioEl.value.trim();
+      const citta = cittaEl.value.trim();
+      const attivita = attivitaEl.value.trim();
+
+      // Worker non ancora configurato: ricerca su Google in una nuova scheda
+      if (!endpoint || !dialog) {
+        const q = encodeURIComponent(`${servizio} ${citta}`.trim());
+        window.open(`https://www.google.com/search?q=${q}&pws=0&hl=it&gl=it`, '_blank', 'noopener');
+        return;
+      }
+
+      // Stato iniziale del riquadro: caricamento
+      $('[data-vi-query]')!.textContent = `«${servizio} ${aCitta(citta)}»`;
+      $('[data-vi-loading]')!.hidden = false;
+      $('[data-vi-result]')!.hidden = true;
+      $('[data-vi-error]')!.hidden = true;
+      $('[data-vi-cta]')!.hidden = true;
+      dialog.showModal();
+
+      const btn = form.querySelector<HTMLButtonElement>('.vi-btn')!;
+      btn.disabled = true;
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 90_000);
+
+      try {
+        const res = await fetch(`${endpoint}/verifica`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ servizio, citta, attivita }),
+          signal: stop.signal,
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.errore ?? 'servizio');
+        mostraRisultato(data as Risultato);
+      } catch (err) {
+        const codice = err instanceof Error ? err.message : '';
+        mostraErrore(ERRORI[codice] ?? ERRORE_GENERICO, servizio, citta);
+      } finally {
+        clearTimeout(timer);
+        btn.disabled = false;
+        $('[data-vi-loading]')!.hidden = true;
+      }
+    });
+
+    /* Testo dell'IA mostrato così com'è, solo impaginato: righe "1. " -> elenco numerato,
+       "- " -> elenco puntato, **grassetto**, "#" -> titoletto. Tutto creato con textContent,
+       mai come HTML (il testo arriva dall'IA). Il nome dell'attività cercata è evidenziato. */
+    function inline(testo: string, evidenzia: string | null): Node[] {
+      const nodi: Node[] = [];
+      testo.split(/(\*\*[^*]+\*\*)/g).forEach((pezzo) => {
+        if (!pezzo) return;
+        const bold = /^\*\*[^*]+\*\*$/.test(pezzo);
+        const contenuto = bold ? pezzo.slice(2, -2) : pezzo;
+        const parti = evidenzia
+          ? contenuto.split(new RegExp(`(${evidenzia.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
+          : [contenuto];
+        const frammenti = parti.filter(Boolean).map((p) => {
+          if (evidenzia && p.toLowerCase() === evidenzia.toLowerCase()) {
+            const mark = document.createElement('mark');
+            mark.textContent = p;
+            return mark;
+          }
+          return document.createTextNode(p);
+        });
+        if (bold) {
+          const strong = document.createElement('strong');
+          strong.append(...frammenti);
+          nodi.push(strong);
+        } else {
+          nodi.push(...frammenti);
+        }
+      });
+      return nodi;
+    }
+
+    function impagina(testo: string, evidenzia: string | null): Node[] {
+      const blocchi: Node[] = [];
+      let lista: HTMLOListElement | HTMLUListElement | null = null;
+      let ultimaVoce: HTMLLIElement | null = null; // per attaccarle la descrizione su più righe
+      let soloTitolo = false;                      // l'ultima voce è solo "**Nome**": la riga dopo è la sua descrizione
+      let rigaVuota = false;
+
+      for (const rigaGrezza of testo.split('\n')) {
+        const riga = rigaGrezza.trim();
+        if (!riga) { rigaVuota = true; continue; }
+
+        // Voci dell'elenco: "1. Nome…", "**1. Nome** …", "- Nome…"
+        const num = riga.match(/^(\d+)[.)]\s+(.*)$/);
+        const numGrassetto = riga.match(/^\*\*(\d+)[.)]\s*(.+?)\*\*\s*(.*)$/);
+        const punto = riga.match(/^[-•]\s+(.*)$|^\*\s+(.*)$/);
+        if (num || numGrassetto || punto) {
+          const numerata = Boolean(num || numGrassetto);
+          const contenuto = numGrassetto
+            ? `**${numGrassetto[2]}** ${numGrassetto[3]}`.trim()
+            : num ? num[2] : (punto![1] ?? punto![2]);
+          const tag = numerata ? 'OL' : 'UL';
+          if (!lista || lista.tagName !== tag) {
+            lista = document.createElement(numerata ? 'ol' : 'ul');
+            blocchi.push(lista);
+          }
+          const li = document.createElement('li');
+          // Mantiene il numero scritto dall'IA anche se l'elenco è spezzato da altre righe
+          if (numerata) li.value = Number((num ?? numGrassetto)![1]);
+          li.append(...inline(contenuto, evidenzia));
+          lista.append(li);
+          ultimaVoce = li;
+          soloTitolo = /^\*\*[^*]+\*\*$/.test(contenuto);
+          rigaVuota = false;
+          continue;
+        }
+
+        // Riga di testo subito sotto una voce (o descrizione di una voce che è solo il nome): fa parte della voce
+        const rientrata = /^\s+/.test(rigaGrezza);
+        if (ultimaVoce && (!rigaVuota || rientrata || soloTitolo)) {
+          ultimaVoce.append(document.createElement('br'), ...inline(riga, evidenzia));
+          soloTitolo = false;
+          rigaVuota = false;
+          continue;
+        }
+
+        // Altro testo: paragrafo
+        lista = null;
+        ultimaVoce = null;
+        rigaVuota = false;
+        const p = document.createElement('p');
+        if (riga.startsWith('#')) {
+          const strong = document.createElement('strong');
+          strong.append(...inline(riga.replace(/^#+\s*/, ''), evidenzia));
+          p.append(strong);
+        } else {
+          p.append(...inline(riga, evidenzia));
+        }
+        blocchi.push(p);
+      }
+
+      // Solo l'elenco: via l'introduzione prima e la conclusione dopo
+      const isLista = (n: Node) => n instanceof HTMLOListElement || n instanceof HTMLUListElement;
+      const primo = blocchi.findIndex(isLista);
+      if (primo === -1) return blocchi;
+      const ultimo = blocchi.length - 1 - [...blocchi].reverse().findIndex(isLista);
+      return blocchi.slice(primo, ultimo + 1);
+    }
+
+    function mostraRisultato(d: Risultato) {
+      const verdict = $('[data-vi-verdict]')!;
+      const cta = $<HTMLAnchorElement>('[data-vi-cta]')!;
+
+      verdict.className = 'vi-verdict';
+      if (d.consigliati === 0) {
+        verdict.textContent = "L'intelligenza artificiale non ha consigliato nessuna attività per questa ricerca.";
+        cta.textContent = 'Vuoi essere tu la prima che consiglia? Scrivimi su WhatsApp';
+      } else if (d.attivita && d.presente) {
+        verdict.classList.add('vi-verdict--yes');
+        verdict.textContent = 'Sei tra i consigliati!';
+        cta.textContent = 'Vuoi salire tra i primi? Scrivimi su WhatsApp';
+      } else if (d.attivita) {
+        verdict.classList.add('vi-verdict--no');
+        verdict.textContent = 'Non compari: i tuoi concorrenti sì.';
+        cta.textContent = 'Vuoi comparire anche tu? Scrivimi su WhatsApp';
+      } else {
+        verdict.textContent = "Ecco cosa risponde l'intelligenza artificiale:";
+        cta.textContent = 'Vuoi esserci anche tu? Scrivimi su WhatsApp';
+      }
+
+      $('[data-vi-answer]')!.replaceChildren(...impagina(d.risposta, d.presente ? d.nome_trovato : null));
+
+      $('[data-vi-note]')!.textContent =
+        `Risposta generata ora dall'intelligenza artificiale Claude, cercando sul web da ${maiuscole(d.citta)}. ` +
+        'Le IA possono rispondere in modo un po\' diverso da una volta all\'altra.' +
+        (d.rimaste > 1 ? ` Ti restano ${d.rimaste} prove oggi.` : d.rimaste === 1 ? ' Ti resta 1 prova oggi.' : '');
+
+      const esito = d.attivita ? (d.presente ? 'compaio' : 'non compaio') : 'ho visto chi consiglia';
+      const msg = `Ciao Alessandro, ho fatto la prova sul tuo sito: per "${d.servizio} ${aCitta(d.citta)}" ${esito} nelle risposte dell'intelligenza artificiale. Vorrei saperne di più.`;
+      cta.href = `${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      cta.hidden = false;
+      $('[data-vi-result]')!.hidden = false;
+    }
+
+    function mostraErrore(testo: string, servizio: string, citta: string) {
+      const el = $('[data-vi-error]')!;
+      el.textContent = testo;
+      el.hidden = false;
+      const cta = $<HTMLAnchorElement>('[data-vi-cta]')!;
+      const msg = `Ciao Alessandro, vorrei fare la prova per "${servizio} ${aCitta(citta)}": compaio nelle risposte dell'intelligenza artificiale?`;
+      cta.href = `${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      cta.textContent = 'Scrivimi su WhatsApp';
+      cta.hidden = false;
+    }
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-verifica-ia]').forEach(setup);
+</script>
 
 <style>
   .ai-question {
@@ -34,7 +357,7 @@
   }
 
   .ai-question__title {
-    margin: 0 0 24px;
+    margin: 0 0 32px;
     font-family: var(--font-display, sans-serif);
     font-size: clamp(24px, 3.4vw, 40px);
     font-weight: 700;
@@ -51,8 +374,8 @@
   }
 
   .ai-question__text {
-    max-width: 46ch;
-    margin: 0 auto;
+    max-width: 60ch;
+    margin: 48px auto 0;
     font-size: clamp(16px, 1.6vw, 20px);
     line-height: 1.5;
     color: rgba(0, 0, 0, 0.88);
@@ -64,7 +387,205 @@
     text-underline-offset: 3px;
   }
 
+  /* ================= MODULO ================= */
+  .vi-form {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #dfe1e5;
+    border-radius: 20px;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.12);
+    text-align: left;
+  }
+  .vi-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+  }
+  .vi-field--wide { grid-column: 1 / -1; }
+  .vi-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .vi-optional { font-weight: 400; color: #5f6368; }
+  .vi-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 1px solid #c8ccd2;
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-size: 16px; /* 16px: iOS non fa zoom sul campo */
+    color: #000;
+  }
+  .vi-field input::placeholder { color: #6b6b6b; }
+  .vi-field input:focus-visible {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  }
+  .vi-btn {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+  }
+  .vi-btn:hover { filter: brightness(1.1); }
+  .vi-btn:disabled { opacity: 0.6; cursor: wait; }
+  .vi-btn:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+
+  /* ================= RIQUADRO RISPOSTA ================= */
+  .vi-dialog {
+    /* margin auto: centra il riquadro nello schermo (il reset di global.css lo azzera) */
+    margin: auto;
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto; /* la risposta dell'IA può essere lunga */
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    color: #000;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  }
+  .vi-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .vi-card {
+    position: relative;
+    padding: 32px 28px 28px;
+  }
+  .vi-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 28px;
+    line-height: 1;
+    color: #3c4043;
+    cursor: pointer;
+  }
+  .vi-close:hover { background: #f1f3f4; }
+  .vi-kicker {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5f6368;
+  }
+  .vi-query {
+    margin: 0 0 20px;
+    padding-right: 32px;
+    font-family: var(--font-display, sans-serif);
+    font-size: 22px;
+    line-height: 1.3;
+    color: #1a1a1a;
+  }
+
+  .vi-loading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #3c4043;
+  }
+  .vi-loading p { margin: 0; }
+  .vi-loading[hidden] { display: none; }
+  .vi-spinner {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 3px solid #dbe5fb;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: vi-spin 0.9s linear infinite;
+  }
+  @keyframes vi-spin { to { transform: rotate(360deg); } }
+
+  .vi-verdict {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #f1f3f4;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .vi-verdict--yes { background: #e6f4ea; color: #137333; }
+  .vi-verdict--no { background: #fce8e6; color: #a50e0e; }
+
+  /* Il testo dell'IA è creato dallo script quando arriva la risposta:
+     senza :global() gli stili di questo componente non lo raggiungerebbero */
+  .vi-answer {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #1a1a1a;
+  }
+  .vi-answer :global(p) { margin: 0 0 10px; }
+  .vi-answer :global(ol),
+  .vi-answer :global(ul) { margin: 0 0 12px; padding-left: 22px; }
+  .vi-answer :global(li) { margin-bottom: 8px; }
+  .vi-answer :global(mark) {
+    padding: 0 3px;
+    border-radius: 4px;
+    background: #ceead6;
+    color: #0d5025;
+  }
+  .vi-note {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5f6368;
+  }
+  .vi-error {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #a50e0e;
+  }
+  .vi-cta {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: #25d366; /* verde WhatsApp */
+    color: #0b3d1f;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  .vi-cta:hover { filter: brightness(1.05); }
+  .vi-cta[hidden] { display: none; }
+
   @media (max-width: 600px) {
     .ai-question { padding: 64px 0; }
+    .vi-form { padding: 18px; }
+    .vi-fields { grid-template-columns: 1fr; }
+    .vi-card { padding: 28px 20px 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vi-spinner { animation-duration: 2.5s; }
   }
 </style>

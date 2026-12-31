@@ -11,6 +11,8 @@ export interface Package {
   title: string;
   subtitle: string;
   price?: string;     // es. "1.300"; se manca mostra "Preventivo su misura"
+  period?: string;    // per i canoni: es. "mese" mostra "30€/mese"
+  fixed?: boolean;    // prezzo fisso: niente "a partire da"
   note?: string;      // riga sotto il prezzo (HTML); '' per nasconderla
   features: string[]; // possono contenere link
   ideal: string;
@@ -68,8 +70,8 @@ const selected = defaultPkg ?? packages[0].id;
 
       {p.price ? (
         <p class="price">
-          <span class="price-from">a partire da</span>
-          <span class="price-num">{p.price}€</span>
+          {!p.fixed && <span class="price-from">a partire da</span>}
+          <span class="price-num">{p.price}€{p.period && <span class="price-period">/{p.period}</span>}</span>
         </p>
       ) : (
         <p class="price"><span class="price-num price-num--text">Preventivo su misura</span></p>
@@ -273,6 +275,13 @@ const selected = defaultPkg ?? packages[0].id;
   }
 
   .price-num--text { font-size: clamp(30px, 5vw, 40px); letter-spacing: -0.01em; }
+  .price-period {
+    margin-left: 2px;
+    font-size: 0.36em;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-dim);
+  }
 
   .price-note {
     margin: 0 0 28px;

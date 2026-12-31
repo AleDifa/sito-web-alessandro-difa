@@ -8,8 +8,8 @@ import Footer from '../components/Footer.astro';
 import { IDS, pageUrl, toPlainText, breadcrumbSchema, termsSchema } from '../lib/schema';
 
 // SEO: title ~55-60 caratteri, description ~150-160 caratteri
-const seoTitle = "Servizi di web design e marketing ad Ancona | Alessandro DiFa";
-const seoDescription = "Siti web, e-commerce, foto e video, gestione social, Google Maps e Power BI per aziende di Ancona e delle Marche.";
+const seoTitle = "Servizi web e marketing ad Ancona | Alessandro DiFa";
+const seoDescription = "Siti web, e-commerce, foto e video, Google Maps e Power BI per aziende di Ancona e delle Marche.";
 const path = '/servizi';
 
 /* Elenco dei servizi: alimenta sia le schede visibili sia lo schema.
@@ -58,19 +58,6 @@ const services = [
     price: 'preventivo personalizzato.',
   },
   {
-    id: 'social-media',
-    title: 'Gestione social media',
-    link: '/gestione-social-media',
-    desc: 'Gestisco Instagram, Facebook e LinkedIn al posto tuo: dalla strategia al piano editoriale, fino ai testi dei post.',
-    includes: [
-      'Scelta dei canali giusti per la tua attività',
-      'Piano editoriale: cosa pubblicare, dove e quando',
-      'Scrittura dei testi',
-      'Misurazione dei risultati',
-    ],
-    ideal: 'attività che non hanno il tempo di seguire i social con costanza.',
-  },
-  {
     id: 'google-maps',
     title: 'La tua attività su Google Maps',
     link: '/ottimizzazione-profilo-google-business',
@@ -107,7 +94,6 @@ const terms = [
   { id: 'seo', name: 'SEO', description: 'Il lavoro che fa comparire il tuo sito tra i primi risultati quando qualcuno cerca su Google. È come spostare il negozio dal vicolo alla via principale.' },
   { id: 'geo', name: 'GEO', description: 'Come la SEO, ma per ChatGPT, Gemini e gli altri assistenti IA: fa in modo che, quando qualcuno chiede un consiglio, l’IA nomini proprio te.' },
   { id: 'google-business-profile', name: 'Google Business Profile', description: 'La scheda gratuita della tua attività su Google Maps: indirizzo, orari, foto e recensioni. È il cartello che le persone vedono prima ancora di entrare.' },
-  { id: 'piano-editoriale', name: 'Piano editoriale', description: 'Il calendario dei social: cosa pubblicare, dove e in che giorno. Come la lista della spesa, così non ti chiedi ogni volta “e oggi cosa posto?”.' },
   { id: 'kpi', name: 'KPI', description: 'Il numero che ti dice se le cose vanno bene, come il contachilometri in macchina. Per esempio: quante persone ti chiedono un preventivo ogni mese.' },
   { id: 'business-intelligence', name: 'Business intelligence', description: 'Mettere in ordine i numeri della tua azienda e trasformarli in grafici facili da leggere, così decidi guardando i fatti e non andando a sensazione.' },
 ];

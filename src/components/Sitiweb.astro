@@ -38,15 +38,15 @@ const sitiPackages = [
     title: 'Sito web professionale',
     subtitle: 'Si aggiorna da solo con il tuo Instagram 📸✨',
     priceFrom: 1300,
-    note: '<span>Pagabile anche a rate</span>',
+    fixed: true,
+    note: '<span>Gestione, SEO e assistenza incluse per 1 anno</span> · pagabile anche a rate',
     serviceType: 'Realizzazione siti web professionali con SEO e GEO',
     features: [
       'I tuoi post compaiono sul sito in automatico come foto nuove',
       'Da ogni post nasce un articolo sul tuo servizio, che intercetta chi lo cerca su Google',
-      'SEO per Google e per comparire nelle risposte di ChatGPT, Gemini e Perplexity',
-      'Collegamento profili digitali a 360°: social, Maps, WhatsApp, giornali',
+      '<strong>SEO inclusa per il primo anno</strong>: aggiorno il sito con le parole chiave migliori per farti trovare su Google e nelle risposte di ChatGPT, Gemini e Perplexity',
+      'Collegamento profili digitali a 360°: social, giornali, Google Maps, WhatsApp e altro',
       'Pagina promozionale dedicata a prodotti e servizi',
-      'Assistenza 24h per sempre',
     ],
     ideal: 'attività che usano Instagram ma vogliono farsi trovare da chi non le conosce ancora. Nessuno cerca "corso di ceramica" su Instagram: lo cerca su Google.',
     cta: 'Scopri tutti i vantaggi del sito professionale',
@@ -78,21 +78,23 @@ const gestionePackage = [
     id: 'home-gestione-sito',
     tab: 'Gestione',
     kicker: 'Per chi ha già un sito',
-    title: 'Assistenza e manutenzione',
-    subtitle: 'Il tuo sito sempre aggiornato, veloce e sicuro',
+    title: 'Gestione sito con SEO inclusa',
+    subtitle: 'Ogni mese adatto il tuo sito a quello che la gente cerca su Google',
     priceFrom: 30,
-    serviceType: 'Manutenzione e gestione siti web',
-    note: '<span>Assistenza diretta con me</span> · preventivo gratuito',
+    period: 'mese',
+    fixed: true,
+    serviceType: 'Gestione, manutenzione e SEO di siti web',
+    note: '<span>SEO inclusa nel prezzo</span> · preventivo gratuito',
     features: [
-      'Manutenzione continua e aggiornamenti',
-      'Risoluzione dei bug',
+      '<strong>SEO inclusa</strong>: ogni mese studio le nuove parole chiave che cercano i tuoi clienti e aggiorno i testi del sito in base alle ricerche del momento',
       'Gestione dei contenuti del sito',
-      'Velocizzazione e rinnovo del sito',
+      'Manutenzione, aggiornamenti e risoluzione dei bug',
+      'Velocizzazione del sito',
       'Assistenza diretta su WhatsApp',
     ],
-    ideal: 'chi ha già un sito da aggiornare, velocizzare o rinnovare.',
-    cta: 'Richiedi assistenza per il sito',
-    href: whatsappLink('Ciao Alessandro, ho bisogno di assistenza per il mio sito'),
+    ideal: 'chi ha già un sito e vuole che resti aggiornato e continui a farsi trovare su Google.',
+    cta: 'Richiedi la gestione del sito',
+    href: whatsappLink('Ciao Alessandro, mi interessa la gestione del sito con la SEO inclusa'),
   },
 ].map((p) => ({ ...p, price: eur(p.priceFrom) }));
 
@@ -112,9 +114,12 @@ const schema = {
     url: p.href.startsWith('/') ? pageUrl(p.href) : homeUrl,
     priceCurrency: 'EUR',
     priceSpecification: {
-      '@type': 'PriceSpecification',
-      minPrice: p.priceFrom, // "A partire da": prezzo minimo, non fisso
+      // Canone mensile: prezzo per unità di tempo (MON = mese)
+      '@type': 'period' in p ? 'UnitPriceSpecification' : 'PriceSpecification',
+      // Prezzo fisso (senza "a partire da") oppure prezzo minimo
+      ...('fixed' in p ? { price: p.priceFrom } : { minPrice: p.priceFrom }),
       priceCurrency: 'EUR',
+      ...('period' in p && { unitCode: 'MON', unitText: p.period }),
     },
     seller: { '@id': IDS.business },
     itemOffered: {
@@ -170,6 +175,11 @@ const schema = {
           Prenota una consulenza gratuita su WhatsApp
         </a>
       </div>
+
+      <p class="price-guide">
+        Cosa fa salire o scendere il prezzo lo spiego nella guida
+        <a href="/quanto-costa-un-sito-web">quanto costa un sito web</a>.
+      </p>
     </div>
   </section>
 
@@ -260,6 +270,27 @@ const schema = {
     transition: transform 0.2s ease, background-color 0.2s ease;
   }
   .cta-main:hover { transform: translateY(-2px); color: var(--accent); }
+
+  /* Link alla guida sui prezzi, sotto la CTA */
+  .price-guide {
+    margin: 8px auto 0;
+    max-width: 560px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .price-guide a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .price-guide a:hover { color: var(--accent); }
+  .price-guide a:focus-visible {
+    outline: 2px solid var(--sea);
+    outline-offset: 3px;
+  }
 
   /* ================= FOCUS ================= */
   .cta-main:focus-visible {

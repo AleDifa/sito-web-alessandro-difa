@@ -6,18 +6,18 @@ const introLines = [
   // Frammenti di una frase, non titoli: il titolo vero della sezione è l'h2 qui sotto
   { text: "realizzazione siti web,", bold: true, nowrap: true },
   { text: "realizzazione ecommerce,", bold: true, nowrap: true },
-  { text: "fotografo prodotti,", bold: true, nowrap: true },
-  { text: "gestione social per aziende", bold: true, nowrap: true },
+  { text: "fotografo prodotti per siti", bold: true, nowrap: true },
 
   // leafStart: true -> da qui la scritta si gira e mostra il picchio
-  { text: "La mia formula:", bold: true, gapBefore: true, leafStart: true, color: "#b00a0a" },
-  { text: "Il sito web che si aggiorna da solo mentre tu usi Instagram.", bold: true, color: "#fff" },
-  { text: "Tu pubblichi foto come sempre: sul sito compaiono in automatico, da ogni post nasce un articolo e arrivano le tue recensioni Google.", bold: true, color: "#60a5fa" },
+  // Il servizio di punta: nome, cosa fa, cosa ottieni (detto senza parole tecniche)
+  { text: "Il mio sito di nuova generazione:", bold: true, gapBefore: true, leafStart: true, color: "#b00a0a" },
+  { text: "si aggiorna da solo mentre tu usi Instagram.", bold: true, color: "#fff" },
+  { text: "Pubblichi una foto come fai sempre: compare sul sito e diventa in automatico un articolo che ti fa trovare su Google.", bold: true, color: "#60a5fa" },
 ];
 ---
 
 <section class="intro-section" aria-labelledby="intro-title">
-  <h2 id="intro-title" class="sr-only">Realizzazione siti web, e-commerce, foto di prodotto e gestione social nelle Marche</h2>
+  <h2 id="intro-title" class="sr-only">Realizzazione siti web, e-commerce e foto di prodotto nelle Marche</h2>
   <div class="intro-content">
     <ScrollReveal
       lines={introLines}

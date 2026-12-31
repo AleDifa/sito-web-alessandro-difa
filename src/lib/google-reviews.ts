@@ -26,9 +26,15 @@ export const googleReviews: {
   reviews: GoogleReview[];
 } = {
   rating: 5,
-  total: 5,
+  total: 6,
   url: 'https://search.google.com/local/reviews?placeid=ChIJq4HS1XsSCEIRzKYebTKEn6k',
   reviews: [
+    {
+      author: 'Matteo Bugatti',
+      date: '2026-12-27',
+      rating: 5,
+      text: 'Competente, tecnico ed estremamente puntale sulle tempistiche preposte. Un professionista.',
+    },
     {
       author: 'Ambra Tarallo',
       date: '2026-12-21',

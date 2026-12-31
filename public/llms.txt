@@ -17,7 +17,6 @@ Informazioni essenziali:
 - [Realizzazione siti web](https://alessandrodifa.com/realizzazione-siti-web): pacchetti sito vetrina e sito professionale, prezzi, cosa è incluso, tempi e domande frequenti.
 - [Realizzazione e-commerce](https://alessandrodifa.com/realizzazione-ecommerce): negozi online con WooCommerce o Shopify, con pagamenti, spedizioni, costi ricorrenti e tempi.
 - [La tua attività su Google Maps](https://alessandrodifa.com/ottimizzazione-profilo-google-business): inserimento e ottimizzazione della scheda Google Business Profile, con foto, recensioni e SEO locale.
-- [Gestione social media](https://alessandrodifa.com/gestione-social-media): Instagram, Facebook e LinkedIn, con gestione mensile o pacchetto a numero di contenuti.
 - [Servizio fotografico e video](https://alessandrodifa.com/servizio-fotografico): foto e video di prodotti, ambienti e persone, realizzati nella sede del cliente ad Ancona e nelle Marche.
 - [Analisi dati con Power BI](https://alessandrodifa.com/analisi-dati-powerbi): dashboard e KPI a partire da Excel, CSV, database SQL e MongoDB.
 
